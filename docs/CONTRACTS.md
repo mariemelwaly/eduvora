@@ -49,6 +49,7 @@ The processing screen (Phase 2b) shows **only** these real states. It never show
 - `ActivityKind`: `visual_cards | concept_map | step_exercise | simulation | scenario | challenge`.
 - Station ids: `discovery | visual | experiment | challenge | mastery` (in `stations.ts`).
 - **Question:** which station hosts which `ActivityKind`? We'd like one shared mapping file before Phase 3.
+- **Draft in use (Phase 2a, labels only):** `src/features/progress/suggestedActivity.ts` maps concept type → activity (definition → visual_cards, relationship → concept_map, calculation → step_exercise, procedure → simulation, application → scenario; `in_progress` → challenge). Please confirm or replace it.
 
 ## 6. Sessions & demo mode: approved
 - `getSession()` returns `anonymous | demo | user`. Server code calls `requireSession()` inside `/space`.
