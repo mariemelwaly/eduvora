@@ -1,0 +1,35 @@
+{
+  "user": {
+    "displayName": "Sample Student"
+  },
+  "courses": {
+    "biology-photosynthesis": { "title": "Biology · Photosynthesis" },
+    "economics-markets": { "title": "Microeconomics · Markets and Prices" },
+    "chemistry-bonds": { "title": "Chemistry · Chemical Bonds" },
+    "statistics-intro": { "title": "Statistics · Introduction" }
+  },
+  "chapters": {
+    "bio-c1": "Light and pigments",
+    "bio-c2": "Light-dependent reactions",
+    "bio-c3": "The Calvin cycle",
+    "eco-c1": "Demand and supply",
+    "eco-c2": "Elasticity"
+  },
+  "concepts": {
+    "bio-leaf": { "title": "Leaf structure", "summary": "How the layers of a leaf are arranged to capture light and exchange gases." },
+    "bio-chlorophyll": { "title": "Chlorophyll", "summary": "The green pigment that captures light energy." },
+    "bio-spectrum": { "title": "Absorption spectrum", "summary": "Which wavelengths of light chlorophyll absorbs, and why leaves look green." },
+    "bio-photosystems": { "title": "Photosystems", "summary": "Protein complexes in the thylakoid membrane that collect light energy." },
+    "bio-electron": { "title": "Electron transport chain", "summary": "How excited electrons pass along a chain of carriers to release energy." },
+    "bio-atp": { "title": "ATP and NADPH production", "summary": "How the light reactions produce the energy carriers used by the Calvin cycle." },
+    "bio-fixation": { "title": "Carbon fixation", "summary": "How the Calvin cycle captures CO₂ and turns it into sugar." },
+    "bio-equation": { "title": "The photosynthesis equation", "summary": "Balancing 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂." },
+    "bio-limiting": { "title": "Limiting factors", "summary": "Why growers control light, CO₂ and temperature in greenhouses." },
+    "eco-demand": { "title": "The law of demand", "summary": "As price rises, the quantity demanded falls, all else being equal." },
+    "eco-curves": { "title": "Supply and demand curves", "summary": "How shifts in each curve move the market price and quantity." },
+    "eco-equilibrium": { "title": "Market equilibrium", "summary": "Finding the price where quantity supplied equals quantity demanded." },
+    "eco-elasticity": { "title": "Price elasticity of demand", "summary": "Measuring how strongly demand reacts to a change in price." },
+    "eco-determinants": { "title": "Determinants of elasticity", "summary": "Substitutes, necessity and time horizon shape elasticity." },
+    "eco-pricing": { "title": "Elasticity and pricing decisions", "summary": "Why a business may earn more by lowering, not raising, its price." }
+  }
+}
