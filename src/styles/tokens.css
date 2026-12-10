@@ -1,0 +1,92 @@
+/*
+ * EDUVORA design tokens — single source of truth.
+ * Tailwind v4 turns every `@theme` variable into a utility (e.g. --color-forest → bg-forest, text-forest).
+ *
+ * PALETTE RULE: only the five brand colors below. Variants are mixed FROM them, never new hues.
+ *
+ * CONTRAST (WCAG):
+ *   forest on cream ≈ 13:1  → body text ✅
+ *   butter on forest ≈ 10:1 → CTAs / highlights on dark ✅
+ *   sage   on forest ≈ 7:1  → secondary text on dark ✅
+ *   coral  on cream ≈ 2.5:1 → ❌ never small text; shapes, large display words, accents only
+ *   sage   on cream ≈ 1.9:1 → ❌ decorative surfaces only
+ */
+
+@theme {
+  /* ---- Brand palette ---- */
+  --color-forest: #142b25;
+  --color-cream: #f5f1e7;
+  --color-butter: #f3d65b;
+  --color-sage: #9bb8a5;
+  --color-coral: #d98265;
+
+  /* ---- Derived (mixed only from the palette) ---- */
+  --color-forest-soft: color-mix(in oklab, var(--color-forest) 86%, var(--color-sage)); /* raised dark surface */
+  --color-ink-muted: color-mix(in oklab, var(--color-forest) 74%, var(--color-cream)); /* secondary text on cream (~7:1) */
+  --color-line: color-mix(in oklab, var(--color-forest) 13%, var(--color-cream)); /* hairlines on cream */
+  --color-line-dark: color-mix(in oklab, var(--color-cream) 14%, var(--color-forest)); /* hairlines on forest */
+  --color-paper: color-mix(in oklab, var(--color-cream) 55%, white); /* lifted card on cream */
+  --color-sage-wash: color-mix(in oklab, var(--color-sage) 28%, var(--color-cream));
+  --color-butter-wash: color-mix(in oklab, var(--color-butter) 30%, var(--color-cream));
+  --color-coral-wash: color-mix(in oklab, var(--color-coral) 22%, var(--color-cream));
+  --color-coral-deep: color-mix(in oklab, var(--color-coral) 62%, var(--color-forest)); /* coral readable as text on cream */
+
+  /* ---- Typography ---- */
+  /* Not `inline` on purpose: Arabic overrides these variables at runtime (see globals.css). */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid display scale. Line-height & tracking read runtime vars so Arabic can relax them. */
+  --text-display-2xl: clamp(3.1rem, 1.2rem + 8.2vw, 9.75rem);
+  --text-display-2xl--line-height: var(--leading-display);
+  --text-display-2xl--letter-spacing: var(--tracking-display);
+  --text-display-xl: clamp(2.5rem, 1.4rem + 4.8vw, 6.5rem);
+  --text-display-xl--line-height: var(--leading-display);
+  --text-display-xl--letter-spacing: var(--tracking-display);
+  --text-display-lg: clamp(2rem, 1.3rem + 2.9vw, 4.25rem);
+  --text-display-lg--line-height: var(--leading-heading);
+  --text-display-lg--letter-spacing: var(--tracking-heading);
+  --text-display-md: clamp(1.5rem, 1.15rem + 1.3vw, 2.35rem);
+  --text-display-md--line-height: var(--leading-heading);
+  --text-display-md--letter-spacing: var(--tracking-heading);
+  --text-lead: clamp(1.075rem, 0.98rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  /* ---- Shape ---- */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.5rem;
+
+  /* ---- Elevation (forest-tinted, never grey) ---- */
+  --shadow-soft: 0 1px 2px rgb(20 43 37 / 0.05), 0 10px 30px -14px rgb(20 43 37 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(20 43 37 / 0.06), 0 28px 60px -24px rgb(20 43 37 / 0.35);
+
+  /* ---- Motion ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  --animate-grow: grow 1.1s var(--ease-out-expo) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Runtime typography knobs (overridden for Arabic in globals.css). */
+:root {
+  --leading-display: 0.9;
+  --tracking-display: -0.045em;
+  --leading-heading: 1.02;
+  --tracking-heading: -0.03em;
+}

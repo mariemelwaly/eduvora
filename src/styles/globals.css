@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  ::selection {
+    background: var(--color-butter);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-butter);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* ---------- Arabic ----------
+   * Space Grotesk and Inter have no Arabic glyphs → IBM Plex Sans Arabic for everything.
+   * Arabic is cursive: letter-spacing breaks the joins, and it needs taller line-height.
+   */
+  html:lang(ar) {
+    --font-display: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+    --leading-display: 1.25;
+    --tracking-display: 0;
+    --leading-heading: 1.3;
+    --tracking-heading: 0;
+  }
+  html:lang(ar) * {
+    letter-spacing: 0 !important;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
