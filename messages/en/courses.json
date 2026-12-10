@@ -48,5 +48,10 @@
     "failedAt": "Stopped at: {step}",
     "failedHint": "Scanned documents need selectable text. Try exporting the original document as a PDF, then upload it again.",
     "failedCta": "Upload a different file"
+  },
+  "notFound": {
+    "title": "We couldn't find this course",
+    "body": "It may have been removed, or the link is incorrect.",
+    "cta": "Back to my courses"
   }
 }

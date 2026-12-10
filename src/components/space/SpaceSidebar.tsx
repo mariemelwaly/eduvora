@@ -53,7 +53,9 @@ export async function SpaceSidebar() {
           <SpaceIcon name="settings" />
           {t("settings")}
         </NavLink>
-        <LanguageSwitcher className="mx-1 w-fit" />
+        <Suspense fallback={<Skeleton className="mx-1 h-11 w-[7.5rem] rounded-full" />}>
+          <LanguageSwitcher className="mx-1 w-fit" />
+        </Suspense>
         <Suspense fallback={<Skeleton className="h-13 w-full" />}>
           <AccountArea placement="up" />
         </Suspense>

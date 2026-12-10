@@ -1,39 +1,32 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { Link, usePathname } from "@/i18n/navigation";
-import { routes } from "@/config/brand";
+import { Suspense, type ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { ActiveNavLink } from "./ActiveNavLink";
 
-/** True when `href` is the current page or one of its children (Overview only matches exactly). */
-export function useIsActive(href: string) {
-  const pathname = usePathname();
-  if (href === routes.space.overview) return pathname === href;
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-/** Navigation link with an active state, exposed to assistive tech via aria-current. */
-export function NavLink({
-  href,
-  children,
-  className,
-  activeClassName,
-  inactiveClassName,
-}: {
+type Props = {
   href: string;
   children: ReactNode;
   className?: string;
   activeClassName: string;
   inactiveClassName?: string;
-}) {
-  const active = useIsActive(href);
+};
+
+/**
+ * Navigation link with an active state (aria-current="page").
+ * The pathname is URL data, so under Cache Components it must be read inside <Suspense>:
+ * the static shell contains the same link without the active state, then the active version
+ * streams in. The link works either way.
+ */
+export function NavLink(props: Props) {
   return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(className, active ? activeClassName : inactiveClassName)}
+    <Suspense
+      fallback={
+        <Link href={props.href} className={cn(props.className, props.inactiveClassName)}>
+          {props.children}
+        </Link>
+      }
     >
-      {children}
-    </Link>
+      <ActiveNavLink {...props} />
+    </Suspense>
   );
 }
