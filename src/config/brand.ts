@@ -16,5 +16,16 @@ export const brand = {
 /** Internal routes used by calls-to-action. Keep them here so pages can move without hunting links. */
 export const routes = {
   home: "/",
-  start: "/dashboard",
+  /** "Start Exploring" → sign-up (approved Phase 2a decision). */
+  start: "/sign-up",
+  signIn: "/sign-in",
+  signUp: "/sign-up",
+  space: {
+    overview: "/space",
+    courses: "/space/courses",
+    course: (id: string) => `/space/courses/${encodeURIComponent(id)}`,
+    upload: "/space/upload",
+    progress: "/space/progress",
+    settings: "/space/settings",
+  },
 } as const;

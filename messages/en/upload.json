@@ -1,0 +1,46 @@
+{
+  "meta": "Upload PDF",
+  "title": "Upload a PDF",
+  "subtitle": "Add a course and choose the language you want to learn it in.",
+  "dropzone": {
+    "label": "Choose a PDF course file",
+    "title": "Drop your PDF here",
+    "or": "or",
+    "browse": "Choose a file",
+    "rules": "PDF only · up to {size} MB",
+    "dragging": "Release to add your PDF"
+  },
+  "file": {
+    "size": "{size} MB",
+    "remove": "Remove file",
+    "replace": "Choose another file",
+    "ready": "Ready to analyze"
+  },
+  "errors": {
+    "not_pdf": "This file isn't a PDF. Please choose a .pdf file.",
+    "too_large": "This file is larger than {size} MB.",
+    "empty": "This file is empty."
+  },
+  "fields": {
+    "title": "Course title",
+    "titleHint": "We suggested a title from the file name — feel free to change it.",
+    "language": "Learning language",
+    "languageHint": "Explanations and activities will be generated in this language."
+  },
+  "analyze": "Analyze course",
+  "unavailable": {
+    "title": "Course analysis isn't connected yet",
+    "body": "It arrives with the backend integration. Your file stays on this device and has not been uploaded."
+  },
+  "pipeline": {
+    "title": "What happens when you analyze",
+    "intro": "Once analysis is connected, EDUVORA will:",
+    "steps": {
+      "uploading": "Upload your PDF securely to your private space",
+      "extracting": "Extract the text, keeping every page number",
+      "identifying_chapters": "Identify the chapters of the course",
+      "analyzing_concepts": "Find the key concepts and their types",
+      "generating_activities": "Build the right activity for each concept"
+    }
+  }
+}

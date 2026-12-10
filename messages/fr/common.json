@@ -16,6 +16,7 @@
     "features": "Fonctionnalités",
     "stations": "Monde d'apprentissage",
     "adaptive": "Apprentissage adaptatif",
+    "login": "Se connecter",
     "start": "Commencer l'exploration",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
@@ -32,12 +33,6 @@
     "languages": "Langues",
     "madeBy": "Conçu et développé par {team} pour {event}.",
     "rights": "© {year} {brand}. Tous droits réservés."
-  },
-  "placeholder": {
-    "eyebrow": "Prochaine étape",
-    "dashboardTitle": "Votre espace d'apprentissage arrive bientôt.",
-    "dashboardBody": "Le tableau de bord est la prochaine phase d'EDUVORA. En attendant, découvrez l'aperçu du monde d'apprentissage sur la page d'accueil.",
-    "back": "Retour à l'accueil"
   },
   "notFound": {
     "eyebrow": "Erreur 404",

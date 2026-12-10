@@ -1,0 +1,45 @@
+{
+  "meta": "Vue d'ensemble",
+  "greeting": "Bon retour, {name}",
+  "subtitle": "Voici où vous en êtes aujourd'hui.",
+  "continue": {
+    "title": "Reprendre l'apprentissage",
+    "progress": "{value} % maîtrisé",
+    "cta": "Ouvrir dans le cours"
+  },
+  "quick": {
+    "title": "Actions rapides",
+    "upload": "Importer un PDF",
+    "uploadHint": "Transformer un nouveau cours en leçons",
+    "courses": "Mes cours",
+    "coursesHint": "{count, plural, one {# cours} other {# cours}} dans votre bibliothèque"
+  },
+  "snapshot": {
+    "title": "Votre progression",
+    "viewAll": "Voir ma progression"
+  },
+  "recommended": {
+    "title": "Recommandé ensuite",
+    "reasons": {
+      "continue": "Reprenez là où vous vous êtes arrêté.",
+      "needs_review": "Ce concept mérite d'être revu.",
+      "next_in_path": "La prochaine étape de votre parcours."
+    },
+    "cta": "Aller au concept"
+  },
+  "activity": {
+    "title": "Activité récente",
+    "events": {
+      "course_added": "Ajout de {course}",
+      "course_ready": "{course} est prêt à être exploré",
+      "concept_started": "Début de « {concept} »",
+      "concept_mastered": "« {concept} » maîtrisé",
+      "challenge_completed": "Défi terminé sur « {concept} »"
+    }
+  },
+  "empty": {
+    "title": "Votre espace attend son premier cours",
+    "body": "Importez un cours en PDF et EDUVORA le transformera en concepts, leçons et défis.",
+    "cta": "Importer votre premier PDF"
+  }
+}

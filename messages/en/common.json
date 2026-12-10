@@ -16,6 +16,7 @@
     "features": "Features",
     "stations": "Learning world",
     "adaptive": "Adaptive learning",
+    "login": "Log in",
     "start": "Start Exploring",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -32,12 +33,6 @@
     "languages": "Languages",
     "madeBy": "Designed and built by {team} for {event}.",
     "rights": "© {year} {brand}. All rights reserved."
-  },
-  "placeholder": {
-    "eyebrow": "Coming next",
-    "dashboardTitle": "Your learning space is on its way.",
-    "dashboardBody": "The dashboard is the next phase of EDUVORA. In the meantime, explore the preview of the learning world on the home page.",
-    "back": "Back to home"
   },
   "notFound": {
     "eyebrow": "Error 404",

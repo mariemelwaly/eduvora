@@ -18,6 +18,7 @@ export async function Navbar() {
     { href: `#${sectionIds.adaptive}`, label: t("nav.adaptive") },
   ];
   const cta: NavItem = { href: routes.start, label: t("nav.start") };
+  const login: NavItem = { href: routes.signIn, label: t("nav.login") };
 
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-cream/80 backdrop-blur-md supports-[backdrop-filter]:bg-cream/70">
@@ -43,6 +44,12 @@ export async function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
+          <Link
+            href={login.href}
+            className="rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 hover:bg-forest/[0.06]"
+          >
+            {login.label}
+          </Link>
           <ButtonLink href={cta.href} variant="primary" arrow>
             {cta.label}
           </ButtonLink>
@@ -51,6 +58,7 @@ export async function Navbar() {
         <MobileMenu
           items={items}
           cta={cta}
+          login={login}
           openLabel={t("nav.openMenu")}
           closeLabel={t("nav.closeMenu")}
         />

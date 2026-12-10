@@ -1,0 +1,45 @@
+{
+  "meta": "نظرة عامة",
+  "greeting": "مرحبًا بعودتك، {name}",
+  "subtitle": "هذا ما وصلت إليه اليوم.",
+  "continue": {
+    "title": "تابع التعلّم",
+    "progress": "مُتقَن بنسبة {value}٪",
+    "cta": "افتح في الدرس"
+  },
+  "quick": {
+    "title": "إجراءات سريعة",
+    "upload": "ارفع ملف PDF",
+    "uploadHint": "حوّل درسًا جديدًا إلى أنشطة",
+    "courses": "دروسي",
+    "coursesHint": "{count, plural, zero {لا دروس} one {درس واحد} two {درسان} few {# دروس} many {# درسًا} other {# درس}} في مكتبتك"
+  },
+  "snapshot": {
+    "title": "تقدّمك",
+    "viewAll": "اعرض تقدّمي"
+  },
+  "recommended": {
+    "title": "المقترح التالي",
+    "reasons": {
+      "continue": "تابع من حيث توقّفت.",
+      "needs_review": "هذا المفهوم يحتاج إلى نظرة ثانية.",
+      "next_in_path": "الخطوة التالية في مسارك."
+    },
+    "cta": "انتقل إلى المفهوم"
+  },
+  "activity": {
+    "title": "النشاط الأخير",
+    "events": {
+      "course_added": "أُضيف {course}",
+      "course_ready": "{course} جاهز للاستكشاف",
+      "concept_started": "بدأت «{concept}»",
+      "concept_mastered": "أتقنت «{concept}»",
+      "challenge_completed": "أكملت تحدّيًا حول «{concept}»"
+    }
+  },
+  "empty": {
+    "title": "مساحتك جاهزة لأول درس",
+    "body": "ارفع درسًا بصيغة PDF وستحوّله EDUVORA إلى مفاهيم وأنشطة وتحديات.",
+    "cta": "ارفع أول ملف PDF"
+  }
+}

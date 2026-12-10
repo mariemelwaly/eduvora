@@ -8,7 +8,18 @@ import { routing, type Locale } from "./routing";
  * Message namespaces. Each namespace is one JSON file per locale:
  * `messages/<locale>/<namespace>.json`. Add a namespace here when you add a file.
  */
-export const namespaces = ["common", "landing"] as const;
+export const namespaces = [
+  "common",
+  "landing",
+  "auth",
+  "space",
+  "overview",
+  "courses",
+  "upload",
+  "progress",
+  "settings",
+] as const;
+export type Namespace = (typeof namespaces)[number];
 
 async function loadMessages(locale: Locale) {
   const entries = await Promise.all(

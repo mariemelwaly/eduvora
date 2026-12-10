@@ -1,0 +1,31 @@
+{
+  "meta": "Settings",
+  "title": "Settings",
+  "subtitle": "Your profile and learning preferences.",
+  "unavailable": "Available with your account",
+  "profile": {
+    "title": "Profile",
+    "name": "Display name",
+    "email": "Email",
+    "emailDemo": "No email — demo account"
+  },
+  "language": {
+    "title": "Language",
+    "interface": "Interface language",
+    "interfaceHint": "Changes the language of EDUVORA right away.",
+    "learning": "Default learning language",
+    "learningHint": "Used for new courses unless you choose another language when uploading."
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Minimize animations across EDUVORA.",
+    "threeD": "3D learning world",
+    "threeDHint": "Turn off to always use the 2D version."
+  },
+  "demo": {
+    "title": "Demo session",
+    "body": "You're using a temporary demo account with sample data. Nothing is saved, and the session ends after 2 hours.",
+    "leave": "Leave demo"
+  }
+}

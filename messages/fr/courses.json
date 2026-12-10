@@ -1,0 +1,52 @@
+{
+  "meta": "Mes cours",
+  "title": "Mes cours",
+  "subtitle": "Tous les cours que vous avez ajoutés, au même endroit.",
+  "toolbar": {
+    "search": "Rechercher des cours",
+    "searchPlaceholder": "Rechercher par titre",
+    "sort": "Trier par",
+    "sortRecent": "Plus récents",
+    "sortTitle": "Titre (A–Z)",
+    "sortProgress": "Progression"
+  },
+  "count": "{count, plural, one {# cours} other {# cours}}",
+  "noResults": "Aucun cours ne correspond à « {query} ».",
+  "card": {
+    "chapters": "{count, plural, one {# chapitre} other {# chapitres}}",
+    "concepts": "{count, plural, one {# concept} other {# concepts}}",
+    "mastered": "{mastered} concepts maîtrisés sur {total}",
+    "added": "Ajouté le {date}",
+    "currentStep": "Étape : {step}",
+    "open": "Ouvrir le cours"
+  },
+  "empty": {
+    "title": "Aucun cours pour l'instant",
+    "body": "Importez votre premier PDF pour commencer votre bibliothèque.",
+    "cta": "Importer un PDF"
+  },
+  "detail": {
+    "back": "Tous les cours",
+    "sourceFile": "Fichier source",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "added": "Ajouté le {date}",
+    "language": "Langue d'apprentissage",
+    "chapter": "Chapitre {index}",
+    "conceptsIn": "{count, plural, one {# concept} other {# concepts}}",
+    "masteredCount": "{mastered}/{total} maîtrisés",
+    "source": "Source",
+    "summaryTitle": "Structure du cours",
+    "laterTitle": "Les leçons interactives arrivent bientôt",
+    "laterBody": "Le monde d'apprentissage, les leçons et les défis de ce cours arriveront dans une prochaine phase d'EDUVORA. En attendant, vous pouvez consulter sa structure et la progression d'exemple.",
+    "processingTitle": "Ce cours est encore en cours d'analyse",
+    "processingBody": "EDUVORA parcourt le PDF. Voici où en est l'analyse :",
+    "processingDemo": "En mode démo, cet état est un exemple : il n'avance pas.",
+    "stepDone": "Terminé",
+    "stepCurrent": "En cours",
+    "stepPending": "En attente",
+    "failedTitle": "Ce PDF n'a pas pu être analysé",
+    "failedAt": "Arrêt à l'étape : {step}",
+    "failedHint": "Les documents numérisés doivent contenir du texte sélectionnable. Essayez d'exporter le document d'origine en PDF, puis importez-le à nouveau.",
+    "failedCta": "Importer un autre fichier"
+  }
+}

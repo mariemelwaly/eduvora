@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{page} · EDUVORA"
+  },
+  "nav": {
+    "label": "مساحة التعلّم",
+    "overview": "نظرة عامة",
+    "courses": "دروسي",
+    "upload": "رفع ملف PDF",
+    "progress": "تقدّمي",
+    "settings": "الإعدادات"
+  },
+  "demo": {
+    "badge": "حساب تجريبي",
+    "banner": "أنت تستكشف بيانات نموذجية. لا يُحفظ أي شيء تقوم به، وهذا ليس حسابًا حقيقيًا.",
+    "leave": "الخروج من التجربة",
+    "sample": "بيانات نموذجية"
+  },
+  "account": {
+    "menu": "قائمة الحساب",
+    "settings": "الإعدادات",
+    "leave": "الخروج من التجربة"
+  },
+  "loading": "جارٍ التحميل…",
+  "conceptTypes": {
+    "definition": "تعريف",
+    "relationship": "علاقة",
+    "calculation": "حساب",
+    "procedure": "عملية",
+    "application": "تطبيق"
+  },
+  "mastery": {
+    "not_started": "لم يبدأ",
+    "in_progress": "قيد التعلّم",
+    "mastered": "مُتقَن",
+    "needs_review": "يحتاج إلى مراجعة"
+  },
+  "courseStatus": {
+    "ready": "جاهز",
+    "processing": "قيد التحليل",
+    "failed": "فشل التحليل"
+  },
+  "steps": {
+    "uploading": "الرفع",
+    "extracting": "استخراج النص",
+    "identifying_chapters": "تحديد الفصول",
+    "analyzing_concepts": "تحليل المفاهيم",
+    "generating_activities": "إنشاء الأنشطة"
+  },
+  "errors": {
+    "unreadable_pdf": "تعذّر فتح ملف PDF.",
+    "no_text_found": "لم يُعثر على نص قابل للقراءة — على الأرجح أن هذا الملف صورة ممسوحة ضوئيًا.",
+    "file_too_large": "حجم الملف أكبر من المسموح به.",
+    "analysis_failed": "تعذّر تحليل المحتوى."
+  },
+  "activityKinds": {
+    "visual_cards": "بطاقات بصرية",
+    "concept_map": "خريطة مفاهيم",
+    "step_exercise": "تمرين خطوة بخطوة",
+    "simulation": "محاكاة",
+    "scenario": "سيناريو واقعي",
+    "challenge": "تحدٍّ"
+  },
+  "languages": {
+    "en": "الإنجليزية",
+    "fr": "الفرنسية",
+    "ar": "العربية"
+  },
+  "percent": "{value}٪",
+  "pageSingle": "ص. {page}",
+  "pageRange": "ص. {from}–{to}"
+}

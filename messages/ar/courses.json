@@ -1,0 +1,52 @@
+{
+  "meta": "دروسي",
+  "title": "دروسي",
+  "subtitle": "كل الدروس التي أضفتها، في مكان واحد.",
+  "toolbar": {
+    "search": "ابحث في الدروس",
+    "searchPlaceholder": "ابحث بالعنوان",
+    "sort": "رتّب حسب",
+    "sortRecent": "الأحدث",
+    "sortTitle": "العنوان (أ–ي)",
+    "sortProgress": "التقدّم"
+  },
+  "count": "{count, plural, zero {لا دروس} one {درس واحد} two {درسان} few {# دروس} many {# درسًا} other {# درس}}",
+  "noResults": "لا يوجد درس يطابق «{query}».",
+  "card": {
+    "chapters": "{count, plural, zero {لا فصول} one {فصل واحد} two {فصلان} few {# فصول} many {# فصلًا} other {# فصل}}",
+    "concepts": "{count, plural, zero {لا مفاهيم} one {مفهوم واحد} two {مفهومان} few {# مفاهيم} many {# مفهومًا} other {# مفهوم}}",
+    "mastered": "أُتقن {mastered} من {total} مفاهيم",
+    "added": "أُضيف في {date}",
+    "currentStep": "الآن: {step}",
+    "open": "افتح الدرس"
+  },
+  "empty": {
+    "title": "لا توجد دروس بعد",
+    "body": "ارفع أول ملف PDF لتبدأ مكتبتك.",
+    "cta": "ارفع ملف PDF"
+  },
+  "detail": {
+    "back": "كل الدروس",
+    "sourceFile": "الملف المصدر",
+    "pages": "{count, plural, zero {لا صفحات} one {صفحة واحدة} two {صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}}",
+    "added": "أُضيف في {date}",
+    "language": "لغة التعلّم",
+    "chapter": "الفصل {index}",
+    "conceptsIn": "{count, plural, zero {لا مفاهيم} one {مفهوم واحد} two {مفهومان} few {# مفاهيم} many {# مفهومًا} other {# مفهوم}}",
+    "masteredCount": "{mastered}/{total} مُتقَنة",
+    "source": "المصدر",
+    "summaryTitle": "بنية الدرس",
+    "laterTitle": "الدروس التفاعلية في الطريق",
+    "laterBody": "يصل عالم التعلّم والأنشطة والتحديات الخاصة بهذا الدرس في مرحلة لاحقة من EDUVORA. حاليًا يمكنك مراجعة بنيته والتقدّم النموذجي.",
+    "processingTitle": "ما زال هذا الدرس قيد التحليل",
+    "processingBody": "تعمل EDUVORA على ملف PDF. هذا ما وصل إليه التحليل:",
+    "processingDemo": "في الوضع التجريبي هذه الحالة نموذجية: لا تتقدّم.",
+    "stepDone": "اكتمل",
+    "stepCurrent": "قيد التنفيذ",
+    "stepPending": "في الانتظار",
+    "failedTitle": "تعذّر تحليل ملف PDF هذا",
+    "failedAt": "توقّف عند: {step}",
+    "failedHint": "تحتاج المستندات الممسوحة ضوئيًا إلى نص قابل للتحديد. جرّب تصدير المستند الأصلي بصيغة PDF ثم ارفعه من جديد.",
+    "failedCta": "ارفع ملفًا آخر"
+  }
+}

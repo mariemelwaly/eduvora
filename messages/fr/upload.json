@@ -1,0 +1,46 @@
+{
+  "meta": "Importer un PDF",
+  "title": "Importer un PDF",
+  "subtitle": "Ajoutez un cours et choisissez la langue dans laquelle vous voulez l'apprendre.",
+  "dropzone": {
+    "label": "Choisir un fichier de cours PDF",
+    "title": "Déposez votre PDF ici",
+    "or": "ou",
+    "browse": "Choisir un fichier",
+    "rules": "PDF uniquement · jusqu'à {size} Mo",
+    "dragging": "Relâchez pour ajouter votre PDF"
+  },
+  "file": {
+    "size": "{size} Mo",
+    "remove": "Retirer le fichier",
+    "replace": "Choisir un autre fichier",
+    "ready": "Prêt à être analysé"
+  },
+  "errors": {
+    "not_pdf": "Ce fichier n'est pas un PDF. Choisissez un fichier .pdf.",
+    "too_large": "Ce fichier dépasse {size} Mo.",
+    "empty": "Ce fichier est vide."
+  },
+  "fields": {
+    "title": "Titre du cours",
+    "titleHint": "Nous avons proposé un titre à partir du nom du fichier — modifiez-le librement.",
+    "language": "Langue d'apprentissage",
+    "languageHint": "Les explications et les activités seront générées dans cette langue."
+  },
+  "analyze": "Analyser le cours",
+  "unavailable": {
+    "title": "L'analyse des cours n'est pas encore connectée",
+    "body": "Elle arrivera avec l'intégration du backend. Votre fichier reste sur cet appareil et n'a pas été envoyé."
+  },
+  "pipeline": {
+    "title": "Ce qui se passe lors de l'analyse",
+    "intro": "Une fois l'analyse connectée, EDUVORA va :",
+    "steps": {
+      "uploading": "Importer votre PDF en toute sécurité dans votre espace privé",
+      "extracting": "Extraire le texte en conservant chaque numéro de page",
+      "identifying_chapters": "Identifier les chapitres du cours",
+      "analyzing_concepts": "Repérer les concepts clés et leur type",
+      "generating_activities": "Créer l'activité adaptée à chaque concept"
+    }
+  }
+}

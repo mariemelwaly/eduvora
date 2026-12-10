@@ -10,12 +10,13 @@ export type NavItem = { href: string; label: string };
 type MobileMenuProps = {
   items: NavItem[];
   cta: NavItem;
+  login: NavItem;
   openLabel: string;
   closeLabel: string;
 };
 
 /** Small-screen navigation. Labels arrive already translated from the server Navbar. */
-export function MobileMenu({ items, cta, openLabel, closeLabel }: MobileMenuProps) {
+export function MobileMenu({ items, cta, login, openLabel, closeLabel }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -76,11 +77,14 @@ export function MobileMenu({ items, cta, openLabel, closeLabel }: MobileMenuProp
             </a>
           ))}
         </nav>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-          <LanguageSwitcher />
+        <div className="mt-10 grid gap-3">
           <ButtonLink href={cta.href} variant="primary" size="lg" arrow onClick={() => setOpen(false)}>
             {cta.label}
           </ButtonLink>
+          <ButtonLink href={login.href} variant="outline" size="lg" onClick={() => setOpen(false)}>
+            {login.label}
+          </ButtonLink>
+          <LanguageSwitcher className="mt-4 justify-self-start" />
         </div>
       </div>
     </div>

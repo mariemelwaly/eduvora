@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{page} · EDUVORA"
+  },
+  "nav": {
+    "label": "Learning space",
+    "overview": "Overview",
+    "courses": "My Courses",
+    "upload": "Upload PDF",
+    "progress": "My Progress",
+    "settings": "Settings"
+  },
+  "demo": {
+    "badge": "Demo account",
+    "banner": "You're exploring sample data. Nothing you do is saved, and this isn't a real account.",
+    "leave": "Leave demo",
+    "sample": "Sample data"
+  },
+  "account": {
+    "menu": "Account menu",
+    "settings": "Settings",
+    "leave": "Leave demo"
+  },
+  "loading": "Loading…",
+  "conceptTypes": {
+    "definition": "Definition",
+    "relationship": "Relationship",
+    "calculation": "Calculation",
+    "procedure": "Process",
+    "application": "Application"
+  },
+  "mastery": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "mastered": "Mastered",
+    "needs_review": "Needs review"
+  },
+  "courseStatus": {
+    "ready": "Ready",
+    "processing": "Processing",
+    "failed": "Failed"
+  },
+  "steps": {
+    "uploading": "Uploading",
+    "extracting": "Extracting text",
+    "identifying_chapters": "Identifying chapters",
+    "analyzing_concepts": "Analyzing concepts",
+    "generating_activities": "Generating activities"
+  },
+  "errors": {
+    "unreadable_pdf": "The PDF file couldn't be opened.",
+    "no_text_found": "No readable text was found — this PDF is probably a scan.",
+    "file_too_large": "The file is larger than the allowed size.",
+    "analysis_failed": "The content couldn't be analyzed."
+  },
+  "activityKinds": {
+    "visual_cards": "Visual cards",
+    "concept_map": "Concept map",
+    "step_exercise": "Step-by-step exercise",
+    "simulation": "Simulation",
+    "scenario": "Real-world scenario",
+    "challenge": "Challenge"
+  },
+  "languages": {
+    "en": "English",
+    "fr": "French",
+    "ar": "Arabic"
+  },
+  "percent": "{value}%",
+  "pageSingle": "p. {page}",
+  "pageRange": "pp. {from}–{to}"
+}

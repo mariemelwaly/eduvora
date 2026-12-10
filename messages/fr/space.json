@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{page} · EDUVORA"
+  },
+  "nav": {
+    "label": "Espace d'apprentissage",
+    "overview": "Vue d'ensemble",
+    "courses": "Mes cours",
+    "upload": "Importer un PDF",
+    "progress": "Ma progression",
+    "settings": "Paramètres"
+  },
+  "demo": {
+    "badge": "Compte de démonstration",
+    "banner": "Vous explorez des données d'exemple. Rien n'est enregistré, et ce n'est pas un vrai compte.",
+    "leave": "Quitter la démo",
+    "sample": "Données d'exemple"
+  },
+  "account": {
+    "menu": "Menu du compte",
+    "settings": "Paramètres",
+    "leave": "Quitter la démo"
+  },
+  "loading": "Chargement…",
+  "conceptTypes": {
+    "definition": "Définition",
+    "relationship": "Relation",
+    "calculation": "Calcul",
+    "procedure": "Processus",
+    "application": "Application"
+  },
+  "mastery": {
+    "not_started": "Pas commencé",
+    "in_progress": "En cours",
+    "mastered": "Maîtrisé",
+    "needs_review": "À revoir"
+  },
+  "courseStatus": {
+    "ready": "Prêt",
+    "processing": "En analyse",
+    "failed": "Échec"
+  },
+  "steps": {
+    "uploading": "Import",
+    "extracting": "Extraction du texte",
+    "identifying_chapters": "Identification des chapitres",
+    "analyzing_concepts": "Analyse des concepts",
+    "generating_activities": "Création des activités"
+  },
+  "errors": {
+    "unreadable_pdf": "Le fichier PDF n'a pas pu être ouvert.",
+    "no_text_found": "Aucun texte lisible n'a été trouvé — ce PDF est probablement une numérisation.",
+    "file_too_large": "Le fichier dépasse la taille autorisée.",
+    "analysis_failed": "Le contenu n'a pas pu être analysé."
+  },
+  "activityKinds": {
+    "visual_cards": "Cartes visuelles",
+    "concept_map": "Carte de concepts",
+    "step_exercise": "Exercice pas à pas",
+    "simulation": "Simulation",
+    "scenario": "Scénario concret",
+    "challenge": "Défi"
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français",
+    "ar": "Arabe"
+  },
+  "percent": "{value} %",
+  "pageSingle": "p. {page}",
+  "pageRange": "p. {from}–{to}"
+}

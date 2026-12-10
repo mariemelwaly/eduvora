@@ -1,0 +1,25 @@
+{
+  "meta": "My Progress",
+  "title": "My Progress",
+  "subtitle": "See what you've mastered — and what needs another look.",
+  "total": "{count, plural, one {# concept} other {# concepts}} in total",
+  "byCourse": {
+    "title": "By course",
+    "average": "{value}% average mastery",
+    "open": "Open course"
+  },
+  "groups": {
+    "title": "Concepts by status",
+    "empty": "Nothing here yet."
+  },
+  "attempts": {
+    "title": "Recent attempts",
+    "correct": "Correct",
+    "incorrect": "Incorrect"
+  },
+  "next": {
+    "title": "Recommended next activity",
+    "activity": "Suggested activity: {activity}",
+    "cta": "Go to concept"
+  }
+}
