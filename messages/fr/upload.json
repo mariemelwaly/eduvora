@@ -13,7 +13,6 @@
   "file": {
     "size": "{size} Mo",
     "remove": "Retirer le fichier",
-    "replace": "Choisir un autre fichier",
     "ready": "Prêt à être analysé"
   },
   "errors": {
