@@ -43,5 +43,12 @@ export default getRequestConfig(async () => {
     locale: candidate,
     timeZone: "UTC",
     messages: await loadMessages(candidate),
+    // Shared formats: use `format.dateTime(date, "short")` everywhere for consistency.
+    // Latin digits in every locale, matching page references like "ص. 14".
+    formats: {
+      dateTime: {
+        short: { day: "numeric", month: "short", year: "numeric", numberingSystem: "latn" },
+      },
+    },
   };
 });
