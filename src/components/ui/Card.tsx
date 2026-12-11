@@ -28,7 +28,7 @@ export function Card({
 /** Card heading row: title + optional trailing link/action. */
 export function CardHeader({ title, action, id }: { title: ReactNode; action?: ReactNode; id?: string }) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <h2 id={id} className="font-display text-lg font-bold">
         {title}
       </h2>

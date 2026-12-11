@@ -55,7 +55,6 @@ export function AccountMenu({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={t("account.menu")}
         onClick={() => setOpen((v) => !v)}
         className={cn(
           "flex w-full items-center gap-3 rounded-md p-2 text-start transition-colors hover:bg-forest/[0.05]",
@@ -69,6 +68,8 @@ export function AccountMenu({
           <span className="truncate text-sm font-semibold">{displayName}</span>
           {isDemo && <span className="text-xs text-ink-muted">{t("demo.badge")}</span>}
         </span>
+        {/* Name = visible text first, then the purpose (WCAG 2.5.3). */}
+        <span className="sr-only"> – {t("account.menu")}</span>
       </button>
 
       <div

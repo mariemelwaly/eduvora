@@ -50,7 +50,6 @@ export function LanguageSwitcher({
             lang={locale}
             onClick={() => select(locale)}
             aria-pressed={active}
-            aria-label={t(locale)}
             title={t(locale)}
             className={cn(
               "h-8 min-w-9 rounded-full px-2.5 text-xs font-semibold transition-colors duration-300",
@@ -62,7 +61,9 @@ export function LanguageSwitcher({
                 : "hover:bg-current/[0.07]",
             )}
           >
+            {/* Accessible name = visible code + full name ("EN English"), per WCAG 2.5.3. */}
             {shortLabels[locale]}
+            <span className="sr-only"> {t(locale)}</span>
           </button>
         );
       })}

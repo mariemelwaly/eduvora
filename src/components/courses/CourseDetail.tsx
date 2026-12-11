@@ -15,6 +15,7 @@ import {
   SampleLabel,
   masteryBar,
 } from "@/components/space/ConceptBits";
+import { ScrollToHash } from "./ScrollToHash";
 import { processingSteps, type ConceptProgress, type Course, type ID } from "@/types/domain";
 
 /* ------------------------------------------------------------------ header */
@@ -76,6 +77,7 @@ export async function ReadyCourse({
 
   return (
     <div className="grid gap-8">
+      <ScrollToHash />
       {/* Honest note: the interactive learning experience is a later phase. */}
       <section
         aria-labelledby="later-title"

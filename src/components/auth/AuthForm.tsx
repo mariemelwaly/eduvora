@@ -30,7 +30,7 @@ export async function AuthForm({ mode }: { mode: Mode }) {
       </Notice>
 
       <form className="grid gap-5">
-        <fieldset disabled className="grid gap-5">
+        <fieldset disabled className="grid min-w-0 gap-5">
           {mode === "signUp" && (
             <Field label={t("signUp.name")}>
               {(ids) => <TextInput id={ids.id} name="name" autoComplete="name" aria-describedby={ids.describedBy} />}

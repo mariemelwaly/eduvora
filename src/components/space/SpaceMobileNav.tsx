@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { routes } from "@/config/brand";
+import { brand, routes } from "@/config/brand";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/layout/Logo";
 import { Skeleton } from "@/components/ui/Card";
@@ -14,7 +14,7 @@ export async function SpaceTopBar() {
   const t = await getTranslations("space.nav");
   return (
     <div className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-cream/85 px-5 backdrop-blur-md sm:px-8 lg:hidden">
-      <Link href={routes.space.overview} aria-label={t("overview")} className="rounded-lg">
+      <Link href={routes.space.overview} aria-label={`${brand.name} – ${t("overview")}`} className="rounded-lg">
         <Logo />
       </Link>
       <Suspense fallback={<Skeleton className="size-11 rounded-full" />}>

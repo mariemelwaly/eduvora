@@ -38,7 +38,7 @@ export async function ProfileSection() {
   return (
     <Card aria-labelledby="profile-title">
       <CardHeader id="profile-title" title={t("title")} action={isDemo ? <Unavailable /> : undefined} />
-      <fieldset disabled={isDemo} className="grid gap-5 sm:grid-cols-2">
+      <fieldset disabled={isDemo} className="grid min-w-0 gap-5 sm:grid-cols-2">
         <Field label={t("name")}>
           {(ids) => <TextInput id={ids.id} aria-describedby={ids.describedBy} defaultValue={profile.displayName} />}
         </Field>

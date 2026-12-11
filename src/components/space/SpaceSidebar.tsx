@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { routes } from "@/config/brand";
+import { brand, routes } from "@/config/brand";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
@@ -21,7 +21,7 @@ export async function SpaceSidebar() {
 
   return (
     <aside className="sticky top-0 hidden h-dvh flex-col border-e border-line bg-paper px-4 py-6 lg:flex">
-      <Link href={routes.space.overview} className="mb-8 w-fit rounded-lg px-2" aria-label={t("overview")}>
+      <Link href={routes.space.overview} className="mb-8 w-fit rounded-lg px-2" aria-label={`${brand.name} – ${t("overview")}`}>
         <Logo />
       </Link>
 
