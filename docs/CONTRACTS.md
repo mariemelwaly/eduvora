@@ -11,6 +11,7 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 | Upload limits | `src/config/upload.ts` | Member 3 | 🔴 **Awaiting confirmation by Member 3** |
 | Concept types & station ids | `ConceptType` in `domain.ts`, `components/landing/preview/stations.ts` | Member 2 | 🟡 Draft: review by Member 2 |
 | Sessions & demo mode | `src/features/session/` | Member 1 ↔ Member 3 | 🟢 Approved (product owner) |
+| Suggested activity per concept (labels only) | `src/features/progress/suggestedActivity.ts` | Members 2 & 3 | 🟡 **Draft: not confirmed by the team** |
 
 ---
 
