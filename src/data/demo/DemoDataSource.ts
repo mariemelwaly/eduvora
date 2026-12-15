@@ -117,6 +117,7 @@ export class DemoDataSource implements LearningDataSource {
       lastStudiedAt: c.lastStudiedAt,
       ...(c.processingStep && { processing: { jobId: `demo-job-${c.id}`, step: c.processingStep } }),
       ...(c.failure && { failure: c.failure }),
+      isSample: true,
     };
   }
 

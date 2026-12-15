@@ -2,16 +2,18 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
-import { DEMO_COOKIE, DEMO_COOKIE_VALUE } from "./constants";
+import { DEMO_COOKIE, DEMO_COOKIE_VALUE, WORKSPACE_COOKIE, WORKSPACE_ID_PATTERN } from "./constants";
 
 /**
  * Who is looking at the personal space.
- *  - "demo": visitor chose "Continue with Demo Account" — sample data only, nothing saved.
+ *  - "demo": visitor chose "Continue with Demo Account" — sample courses, plus the PDFs they upload
+ *    and their progress, kept in a temporary workspace (`workspaceId`, null for sessions started
+ *    before workspaces existed).
  *  - "user": a real Supabase session (Phase 2b, Member 3). Not implemented yet.
  */
 export type Session =
   | { kind: "anonymous" }
-  | { kind: "demo" }
+  | { kind: "demo"; workspaceId: string | null }
   | { kind: "user"; userId: string };
 
 /**
@@ -23,7 +25,10 @@ export async function getSession(): Promise<Session> {
   if (real) return real;
 
   const jar = await cookies();
-  if (jar.get(DEMO_COOKIE)?.value === DEMO_COOKIE_VALUE) return { kind: "demo" };
+  if (jar.get(DEMO_COOKIE)?.value === DEMO_COOKIE_VALUE) {
+    const ws = jar.get(WORKSPACE_COOKIE)?.value;
+    return { kind: "demo", workspaceId: ws && WORKSPACE_ID_PATTERN.test(ws) ? ws : null };
+  }
 
   return { kind: "anonymous" };
 }

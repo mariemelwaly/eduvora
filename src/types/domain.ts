@@ -46,6 +46,19 @@ export type CourseSummary = {
   processing?: { jobId: ID; step: ProcessingStep };
   /** Present when status === "failed". */
   failure?: { step: ProcessingStep; code: ProcessingErrorCode };
+  /** true for the fixed demo sample courses (read-only, no lessons). */
+  isSample?: boolean;
+  /** How a real course was analyzed. Absent on sample courses. */
+  analysis?: CourseAnalysisInfo;
+};
+
+/** "claude" = AI analysis; "local" = offline fallback analyzer (no API key or AI unavailable). */
+export type AnalysisEngine = "claude" | "local";
+
+export type CourseAnalysisInfo = {
+  engine: AnalysisEngine;
+  /** Pages actually sent to analysis (may be fewer than pageCount for very long PDFs). */
+  pagesAnalyzed: number;
 };
 
 export type Course = CourseSummary & {
@@ -73,6 +86,30 @@ export type Concept = {
   type: ConceptType;
   sourcePages: PageRange;
 };
+
+/* ---------------------------------------------------------------- lessons */
+
+/** One multiple-choice question. answerIndex never leaves the server. */
+export type QuizQuestion = {
+  id: ID;
+  prompt: string;
+  choices: string[];
+  answerIndex: number;
+  /** Why the answer is right, grounded in the PDF. */
+  explanation: string;
+};
+
+/** Generated learning content for one concept. */
+export type Lesson = {
+  conceptId: ID;
+  activityKind: ActivityKind;
+  explanation: string;
+  keyPoints: string[];
+  quiz: QuizQuestion[];
+};
+
+/** What the browser receives: the quiz without answers. */
+export type PublicLesson = Omit<Lesson, "quiz"> & { quiz: Array<Omit<QuizQuestion, "answerIndex" | "explanation">> };
 
 /* --------------------------------------------------------------- progress */
 
