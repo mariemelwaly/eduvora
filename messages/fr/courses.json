@@ -57,7 +57,7 @@
     "sampleBody": "Les cours d’exemple montrent comment EDUVORA organise un PDF. Importez votre propre PDF pour obtenir des leçons interactives et une vraie progression.",
     "sampleCta": "Importer un PDF",
     "engine": {
-      "claude": "Analysé avec l’IA Claude",
+      "gemini": "Analysé avec l’IA Gemini",
       "local": "Analysé hors ligne (mode simple)"
     },
     "partial": "Ce PDF est long : les {count} premières pages ont été analysées.",

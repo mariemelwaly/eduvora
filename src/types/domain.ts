@@ -52,8 +52,8 @@ export type CourseSummary = {
   analysis?: CourseAnalysisInfo;
 };
 
-/** "claude" = AI analysis; "local" = offline fallback analyzer (no API key or AI unavailable). */
-export type AnalysisEngine = "claude" | "local";
+/** "gemini" = AI analysis (Google Gemini); "local" = offline fallback analyzer (no API key or AI unavailable). */
+export type AnalysisEngine = "gemini" | "local";
 
 export type CourseAnalysisInfo = {
   engine: AnalysisEngine;

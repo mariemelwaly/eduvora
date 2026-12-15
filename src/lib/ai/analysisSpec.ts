@@ -1,7 +1,6 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
 import { suggestedActivity } from "@/features/progress/suggestedActivity";
-import type { ConceptType, LearningLanguage } from "@/types/domain";
+import type { AnalysisEngine, ConceptType, LearningLanguage } from "@/types/domain";
 import {
   MAX_CHAPTERS,
   MAX_CONCEPTS_PER_CHAPTER,
@@ -15,30 +14,25 @@ import {
 } from "./types";
 
 /*
- * AI ANALYSIS with Claude (Messages API, structured JSON output).
+ * PROVIDER-NEUTRAL AI ANALYSIS: prompts, JSON schemas, the two-call flow and output validation.
  *   call 1  outline: chapters + concepts with page references       → identifying_chapters / analyzing_concepts
  *   call 2  lessons: explanation, key points, quiz — one per chapter → generating_activities (in parallel)
- * Everything the model returns is validated and clamped before it is stored.
+ * A provider (see geminiAnalyzer.ts) only supplies `askJson`. Everything the model returns is
+ * validated and clamped before it is stored.
  */
 
-const MODEL = process.env.EDUVORA_CLAUDE_MODEL || "claude-opus-5-5";
+/** Sends one prompt and returns the model's JSON, constrained by `schema`. Throws on any failure. */
+export type AskJson = <T>(system: string, user: string, schema: Record<string, unknown>) => Promise<T>;
+
 const CONCEPT_TYPES: ConceptType[] = ["definition", "relationship", "calculation", "procedure", "application"];
 const LANGUAGE_NAMES: Record<LearningLanguage, string> = { en: "English", fr: "French", ar: "Modern Standard Arabic" };
 
-/** True when the server has Claude credentials and AI wasn't switched off (EDUVORA_AI=local). */
-export function isClaudeConfigured() {
-  if (process.env.EDUVORA_AI === "local") return false;
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
-}
-
-let client: Anthropic | null = null;
-function getClient() {
-  // Fail fast so the offline analyzer can take over; analysis runs in the background anyway.
-  client ??= new Anthropic({ timeout: 180_000, maxRetries: 1 });
-  return client;
-}
-
-export async function analyzeWithClaude(input: AnalysisInput, onStep: OnStep): Promise<AnalysisResult> {
+export async function runAnalysis(
+  input: AnalysisInput,
+  onStep: OnStep,
+  askJson: AskJson,
+  engine: AnalysisEngine,
+): Promise<AnalysisResult> {
   const document = input.pages.map((text, i) => `<page number="${i + 1}">\n${text}\n</page>`).join("\n");
   const pageCount = input.pages.length;
   const language = LANGUAGE_NAMES[input.language];
@@ -61,7 +55,7 @@ export async function analyzeWithClaude(input: AnalysisInput, onStep: OnStep): P
 
   await onStep("analyzing_concepts");
   const chapters = normalizeOutline(outline, pageCount);
-  if (chapters.length === 0) throw new Error("Claude returned no usable concepts");
+  if (chapters.length === 0) throw new Error("The AI returned no usable concepts");
 
   /* ---- call 2: lessons, one request per chapter */
   await onStep("generating_activities");
@@ -90,31 +84,7 @@ export async function analyzeWithClaude(input: AnalysisInput, onStep: OnStep): P
     }),
   );
 
-  return { engine: "claude", chapters, lessons };
-}
-
-/* ------------------------------------------------------------------ api */
-
-async function askJson<T>(system: string, user: string, schema: Record<string, unknown>): Promise<T> {
-  const response = await getClient().beta.messages.create({
-    model: MODEL,
-    max_tokens: 16000,
-    // On a policy decline, the API re-runs the request on a fallback model it picks.
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "medium", format: { type: "json_schema", schema } },
-    system,
-    messages: [{ role: "user", content: user }],
-  });
-  if (response.stop_reason === "refusal") throw new Error("Claude declined to analyze this document");
-  if (response.stop_reason === "max_tokens") throw new Error("Claude response was cut off (max_tokens)");
-  const text = response.content.find((b) => b.type === "text");
-  if (!text || text.type !== "text") throw new Error("Claude returned no text");
-  return JSON.parse(text.text) as T;
-}
-
-function escapeAttr(s: string) {
-  return s.replace(/[<>"&]/g, " ");
+  return { engine, chapters, lessons };
 }
 
 /* --------------------------------------------------------------- schemas */
@@ -214,7 +184,7 @@ function normalizeLessons(raw: LessonsOut, chapter: DraftChapter): DraftLesson[]
       }))
       .filter((q) => q.prompt && q.choices.length >= 2 && Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.choices.length)
       .slice(0, QUESTIONS_PER_LESSON + 1);
-    if (!found || quiz.length === 0) throw new Error(`Claude returned no valid lesson for "${concept.title}"`);
+    if (!found || quiz.length === 0) throw new Error(`The AI returned no valid lesson for "${concept.title}"`);
     return {
       activityKind: suggestedActivity(concept.type, undefined),
       explanation: clean(found.explanation, 2000) || concept.summary,
@@ -222,4 +192,8 @@ function normalizeLessons(raw: LessonsOut, chapter: DraftChapter): DraftLesson[]
       quiz,
     };
   });
+}
+
+function escapeAttr(s: string) {
+  return s.replace(/[<>"&]/g, " ");
 }

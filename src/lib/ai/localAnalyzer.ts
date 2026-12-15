@@ -14,7 +14,7 @@ import {
 } from "./types";
 
 /*
- * OFFLINE FALLBACK ANALYZER — used when Claude isn't configured or fails.
+ * OFFLINE FALLBACK ANALYZER — used when Gemini isn't configured or fails.
  * Pure text heuristics: headings → chapters, definitional sentences → concepts,
  * quizzes built only from sentences of the PDF itself (never invented facts).
  * Deterministic, instant, no network. Quality is lower than the AI analysis, and the UI says so.

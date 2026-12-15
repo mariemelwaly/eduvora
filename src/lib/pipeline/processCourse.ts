@@ -1,5 +1,5 @@
 import "server-only";
-import { analyzeWithClaude, isClaudeConfigured } from "@/lib/ai/claudeAnalyzer";
+import { analyzeWithGemini, isGeminiConfigured } from "@/lib/ai/geminiAnalyzer";
 import { analyzeLocally } from "@/lib/ai/localAnalyzer";
 import type { AnalysisInput, AnalysisResult, OnStep } from "@/lib/ai/types";
 import { PdfReadError, extractPdfPages } from "@/lib/pdf/extract";
@@ -22,7 +22,7 @@ const MAX_ANALYZED_CHARS = 400_000;
  */
 export async function processCourse(workspaceId: string, courseId: ID, title: string, language: AnalysisInput["language"]) {
   let current: ProcessingStep = "extracting";
-  // Steps only move forward, even when the offline analyzer takes over after Claude fails.
+  // Steps only move forward, even when the offline analyzer takes over after the AI fails.
   const onStep: OnStep = async (step) => {
     if (processingSteps.indexOf(step) <= processingSteps.indexOf(current)) return;
     current = step;
@@ -45,10 +45,10 @@ export async function processCourse(workspaceId: string, courseId: ID, title: st
 
     let result: AnalysisResult;
     try {
-      result = isClaudeConfigured() ? await analyzeWithClaude(input, onStep) : await analyzeLocally(input, onStep);
+      result = isGeminiConfigured() ? await analyzeWithGemini(input, onStep) : await analyzeLocally(input, onStep);
     } catch (e) {
-      if (!isClaudeConfigured()) throw e;
-      console.error(`[eduvora] Claude analysis failed for ${courseId}, using the offline analyzer:`, e);
+      if (!isGeminiConfigured()) throw e;
+      console.error(`[eduvora] Gemini analysis failed for ${courseId}, using the offline analyzer:`, e);
       result = await analyzeLocally(input, onStep);
     }
 

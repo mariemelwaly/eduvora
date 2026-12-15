@@ -57,7 +57,7 @@
     "sampleBody": "Sample courses show how EDUVORA organizes a PDF. Upload your own PDF to get interactive lessons and real progress.",
     "sampleCta": "Upload a PDF",
     "engine": {
-      "claude": "Analyzed with Claude AI",
+      "gemini": "Analyzed with Gemini AI",
       "local": "Analyzed offline (basic mode)"
     },
     "partial": "This PDF is long: the first {count} pages were analyzed.",

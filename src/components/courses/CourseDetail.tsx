@@ -49,7 +49,7 @@ export async function CourseHeader({ course }: { course: Course }) {
       {course.analysis && (
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
-            <GeoGlyph kind={course.analysis.engine === "claude" ? "sphere" : "cube"} color="sage" className="size-4" />
+            <GeoGlyph kind={course.analysis.engine === "gemini" ? "sphere" : "cube"} color="sage" className="size-4" />
             {t(`engine.${course.analysis.engine}`)}
           </span>
           {course.pageCount !== null && course.analysis.pagesAnalyzed < course.pageCount && (
