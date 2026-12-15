@@ -22,7 +22,7 @@ import {
 
 type Line = { text: string; page: number };
 
-const CHAPTER_RE = /^(chapter|chapitre|unit|unité|part|partie|module|lesson|leçon|الفصل|الوحدة|الباب|الدرس)\b/i;
+const CHAPTER_RE = /^(chapter|chapitre|unit|unité|part|partie|module|lesson|leçon|الفصل|الوحدة|الباب|الدرس)(?![\p{L}])/iu;
 const NUMBERED_RE = /^(\d{1,2}(\.\d{1,2}){0,2}|[IVX]{1,4})[.)]?\s+\S/;
 
 export async function analyzeLocally(input: AnalysisInput, onStep: OnStep): Promise<AnalysisResult> {
