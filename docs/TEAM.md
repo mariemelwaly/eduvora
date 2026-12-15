@@ -31,10 +31,12 @@ npm run i18n:check   # every locale must have exactly the English keys (messages
 | `/[locale]/space` | Overview | Session required |
 | `/[locale]/space/courses` | My Courses (search, sort) | Session required |
 | `/[locale]/space/courses/[courseId]` | Course detail (ready / processing / failed views) | Session required; unknown or foreign id → in-space 404 |
-| `/[locale]/space/upload` | Upload PDF (local validation only; Analyze disabled) | Session required |
+| `/[locale]/space/upload` | Upload PDF → `POST /api/courses` → analysis | Session required |
+| `/[locale]/space/courses/[courseId]/learn/[conceptId]` | Lesson + quiz (focus mode), uploaded courses only | Session required |
+| `/[locale]/space/courses/[courseId]/world` | 3D Learning World of a course (focus mode) | Session required |
+| `/api/courses` (POST), `/api/courses/[courseId]` (GET status) | Upload API / processing status | Demo workspace required |
 | `/[locale]/space/progress` | My Progress | Session required |
 | `/[locale]/space/settings` | Settings (mostly disabled in demo) | Session required |
-| `/[locale]/space/(focus)/…` | Focus-mode layout for lessons — **Phase 3, no pages yet** | Session required |
 | `/[locale]/dashboard` | Redirects to `/space` (old link) | — |
 
 Paths are built from `routes` in `src/config/brand.ts`; don't type them by hand.
@@ -43,7 +45,8 @@ Paths are built from `routes` in `src/config/brand.ts`; don't type them by hand.
 
 ```
 page / component  →  src/features/*  (queries)  →  src/data/index.ts getDataSource(session, locale)
-                                                     ├─ "demo"  → DemoDataSource (read-only sample data)
+                                                     ├─ "demo"  → WorkspaceDataSource (uploaded courses + progress,
+                                                     │            JSON files in .data/) wrapping DemoDataSource (samples)
                                                      └─ "user"  → throws until Supabase exists (Member 3)
 ```
 

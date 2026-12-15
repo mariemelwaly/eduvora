@@ -10,7 +10,8 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 | Processing pipeline states | `processingSteps` in `domain.ts` | Member 3 | 🟡 Draft: review by Member 3 |
 | Upload limits | `src/config/upload.ts` | Member 3 | 🔴 **Awaiting confirmation by Member 3** |
 | Concept types & station ids | `ConceptType` in `domain.ts`, `components/landing/preview/stations.ts` | Member 2 | 🟡 Draft: review by Member 2 |
-| Sessions & demo mode | `src/features/session/` | Member 1 ↔ Member 3 | 🟢 Approved (product owner) |
+| Sessions & demo mode | `src/features/session/` | Member 1 ↔ Member 3 | 🟡 Changed for the MVP (demo workspace, §6) — re-approve |
+| Lessons, quiz, mastery rules | `Lesson`/`QuizQuestion` in `domain.ts`, `src/features/learning/mastery.ts` | All | 🟡 Draft (MVP, Dec 15) |
 | Suggested activity per concept (labels only) | `src/features/progress/suggestedActivity.ts` | Members 2 & 3 | 🟡 **Draft: not confirmed by the team** |
 
 ---
@@ -37,7 +38,8 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 
 The processing screen (Phase 2b) shows **only** these real states. It never shows invented percentages.
 
-**For Member 3:** how will the UI receive updates: polling an API route, or Supabase Realtime on `processing_jobs`?
+**MVP (Dec 15):** polling. `GET /api/courses/:id` returns `{ status, step, failure }`; the course page polls it every 2 s
+(`ProcessingWatcher`). A job that doesn't move for 10 minutes is reported as `failed / analysis_failed`.
 
 ## 4. Upload limits: ⚠️ provisional
 - PDF only (`application/pdf`, `.pdf`).
@@ -66,6 +68,13 @@ The processing screen (Phase 2b) shows **only** these real states. It never show
   - implement `getRealSession()` in `session.ts` and `hasRealSession()` in `src/proxy.ts` with `@supabase/ssr`;
   - real data security comes from **Supabase Row-Level Security**: every table has a `user_id`, and every policy is `user_id = auth.uid()`;
   - Storage paths start with the user id.
+
+**MVP change (Dec 15) — demo workspace:**
+- entering the demo also sets `eduvora_ws` (HttpOnly, 2 h): a random UUID that scopes the PDFs a visitor
+  uploads and the progress they make. It is a **storage key, not an identity**;
+- a demo session with a workspace gets `WorkspaceDataSource`: the visitor's own courses (read/write through the
+  upload API and the quiz server action only) plus the read-only sample courses;
+- "Leave demo" deletes the workspace. Real accounts still go through Supabase as described above.
 
 ## 7. Demo data
 - It lives only in `src/data/demo/`, with its translated text in `src/data/demo/content/{en,fr,ar}.json`.

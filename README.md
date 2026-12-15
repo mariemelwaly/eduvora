@@ -12,8 +12,8 @@ the path adapts to the learner's results.
 |---|---|
 | 1 · Setup, design system, i18n (EN / FR / AR + RTL), landing page with 3D hero | ✅ Done |
 | 2a · Personal learning space (frontend, demo mode) | ✅ Done — see below |
-| 2b · Real accounts (Supabase), PDF upload & analysis (Member 3) | ⏳ Not started |
-| 3 · Learning World and lessons in focus mode (Members 1 & 2) | ⏳ Not started |
+| 2b-MVP · PDF upload, analysis (Claude + offline fallback), lessons, real progress, 3D world | ✅ Done (demo workspaces) — see below |
+| 2b · Real accounts (Supabase) | ⏳ Not started |
 
 ### Phase 2a: what works
 
@@ -55,11 +55,36 @@ the path adapts to the learner's results.
 - Every page is translated (EN/FR/AR), works right-to-left in Arabic, and is responsive.
 - Verified against WCAG 2.1 AA with automated checks (axe-core) at phone, tablet and desktop widths.
 
+### MVP (Dec 15): the end-to-end loop
+
+**Upload a PDF → analysis → course → lessons → progress → 3D world**, inside a demo session:
+
+1. **Upload** (`/space/upload`): the browser checks the file, `POST /api/courses` checks it again
+   (type, size, `%PDF-` signature) and stores it in the visitor's **demo workspace**.
+2. **Analysis** runs in the background (`after()`), and the course page follows the real steps:
+   - text extraction per page (`unpdf`, positions-based so Arabic reads correctly); scans fail with "no text found";
+   - **Claude** (`claude-opus-5-5`, structured JSON) builds the outline (chapters, concepts, types, source pages),
+     then a lesson per concept (explanation, key points, 3-question quiz) — chapters in parallel;
+   - **offline analyzer** when there's no `ANTHROPIC_API_KEY` or Claude fails: headings → chapters,
+     definitions → concepts, quizzes made only of sentences from the PDF. The course says which engine ran.
+3. **Lessons** (`/space/courses/:id/learn/:conceptId`, focus mode): quizzes are graded **on the server**
+   (answers never reach the browser) and update mastery: ≥ 80 % → mastered, < 50 % → needs review.
+4. **Progress**, **Overview** recommendations, "continue learning" and recent activity use the real attempts,
+   next to the sample courses.
+5. **3D Learning World** (`/space/courses/:id/world`): one station per concept (shape = concept type,
+   color = mastery, the suggested next one pulses); select a station to open its lesson. Static 2D twin
+   without WebGL or with reduced motion.
+
+Demo workspaces are JSON files under `.data/` (git-ignored), deleted when the visitor leaves the demo.
+Check the whole loop with `npm run smoke` while the server runs (EN, FR and AR fixture PDFs in `scripts/fixtures/`).
+
 ### Known limitations
 
-- **No real accounts or saved data.** Everything in the space is fixed, read-only **sample data**, labelled "Sample data". The demo cookie is not authentication.
-- **No PDF analysis.** Upload only checks the file locally. The **25 MB limit is provisional** until Member 3 confirms the backend limit.
-- **Lessons aren't built yet.** "Open in course" and "Go to concept" link to the concept on its course page. The interactive lessons come in Phase 3.
+- **No real accounts.** Uploaded courses and progress live in a temporary demo workspace (a random-id cookie, not authentication) on the server's disk. Fine for a single self-hosted server; **not for serverless hosting** (ephemeral disk) — that needs Supabase behind the same functions (`src/lib/store/workspaceStore.ts`).
+- **Analysis runs in the server process** (`after()`): a restart during analysis loses that job; it is shown as failed after 10 minutes. The **25 MB limit is provisional**. Very long PDFs are analyzed up to 120 pages / 400 k characters, and the course says so.
+- **Offline analyzer quality is basic** (heuristics). Use Claude for the demo whenever there is internet.
+- **Sample courses have no lessons** (their concepts link to the course page); their progress is fixed sample data.
+- **Production build needs internet** for Google Fonts (`next/font/google`). Build before going offline.
 - **Suggested activities are a draft.** The "Suggested activity" label uses a concept-type → activity mapping that the team hasn't confirmed (see `docs/CONTRACTS.md`).
 - **Unknown course URLs return HTTP 200.** They show the "course not found" page, but Next.js has already started sending the page, so the status is 200 rather than 404. A `noindex` tag is added automatically.
 - **The demo "processing" course never advances.** It's a fixed example of that state.
@@ -85,13 +110,14 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Requires Node 20+. Copy `.env.example` to `.env.local` when backend phases begin.
-To explore the personal space, open **Log in → Continue with Demo Account**.
+Requires Node 20+. Copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY` for AI analysis
+(without it, the offline analyzer is used). Restart the dev server after changing `.env.local`.
+To explore the personal space, open **Log in → Continue with Demo Account**, then **Upload PDF**.
 
 ## Stack
 
 Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
-three.js + React Three Fiber + Drei. Planned: Supabase, PDF.js, Claude / OpenAI.
+three.js + React Three Fiber + Drei · unpdf (PDF.js) · Claude API (`@anthropic-ai/sdk`). Planned: Supabase.
 
 ## Docs
 
