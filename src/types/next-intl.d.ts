@@ -3,6 +3,7 @@ import type auth from "../../messages/en/auth.json";
 import type common from "../../messages/en/common.json";
 import type courses from "../../messages/en/courses.json";
 import type landing from "../../messages/en/landing.json";
+import type lesson from "../../messages/en/lesson.json";
 import type overview from "../../messages/en/overview.json";
 import type progress from "../../messages/en/progress.json";
 import type settings from "../../messages/en/settings.json";
@@ -27,6 +28,7 @@ declare module "next-intl" {
       upload: typeof upload;
       progress: typeof progress;
       settings: typeof settings;
+      lesson: typeof lesson;
     };
   }
 }

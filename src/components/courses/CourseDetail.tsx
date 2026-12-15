@@ -15,6 +15,7 @@ import {
   SampleLabel,
   masteryBar,
 } from "@/components/space/ConceptBits";
+import { ProcessingWatcher } from "./ProcessingWatcher";
 import { ScrollToHash } from "./ScrollToHash";
 import { processingSteps, type ConceptProgress, type Course, type ID } from "@/types/domain";
 
@@ -45,6 +46,17 @@ export async function CourseHeader({ course }: { course: Course }) {
         <CourseStatusPill status={course.status} />
         <h1 className="text-display-md">{course.title}</h1>
       </div>
+      {course.analysis && (
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
+            <GeoGlyph kind={course.analysis.engine === "claude" ? "sphere" : "cube"} color="sage" className="size-4" />
+            {t(`engine.${course.analysis.engine}`)}
+          </span>
+          {course.pageCount !== null && course.analysis.pagesAnalyzed < course.pageCount && (
+            <span className="text-ink-muted">{t("partial", { count: course.analysis.pagesAnalyzed })}</span>
+          )}
+        </p>
+      )}
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
         {facts.map((f, i) => (
           <li key={i}>
@@ -74,22 +86,37 @@ export async function ReadyCourse({
   isDemo: boolean;
 }) {
   const t = await getTranslations("courses.detail");
+  const sample = course.isSample === true;
+  const path = course.chapters.flatMap((ch) => ch.concepts);
+  const started = path.some((c) => (progressByConcept.get(c.id)?.attemptCount ?? 0) > 0);
+  // Where "Start/Continue learning" goes: first concept that isn't mastered yet (else the first one).
+  const nextConcept = path.find((c) => progressByConcept.get(c.id)?.status !== "mastered") ?? path[0];
 
   return (
     <div className="grid gap-8">
       <ScrollToHash />
-      {/* Honest note: the interactive learning experience is a later phase. */}
       <section
-        aria-labelledby="later-title"
-        className="on-dark relative isolate flex gap-5 overflow-hidden rounded-lg bg-forest p-6 text-cream sm:p-7"
+        aria-labelledby="learn-title"
+        className="on-dark relative isolate flex flex-wrap items-center gap-5 overflow-hidden rounded-lg bg-forest p-6 text-cream sm:p-7"
       >
         <GeoGlyph kind="torus" color="butter" className="size-10 shrink-0" />
-        <div className="grid gap-1.5">
-          <h2 id="later-title" className="font-display text-lg font-bold">
-            {t("laterTitle")}
+        <div className="grid min-w-0 flex-1 basis-72 gap-1.5">
+          <h2 id="learn-title" className="font-display text-lg font-bold">
+            {t(sample ? "sampleTitle" : "lessonsTitle")}
           </h2>
-          <p className="max-w-2xl text-sm text-cream/80">{t("laterBody")}</p>
+          <p className="max-w-2xl text-sm text-cream/80">{t(sample ? "sampleBody" : "lessonsBody")}</p>
         </div>
+        {sample ? (
+          <ButtonLink href={routes.space.upload} variant="accent" arrow>
+            {t("sampleCta")}
+          </ButtonLink>
+        ) : (
+          nextConcept && (
+            <ButtonLink href={routes.space.learn(course.id, nextConcept.id)} variant="accent" arrow>
+              {t(started ? "continueLearning" : "startLearning")}
+            </ButtonLink>
+          )
+        )}
       </section>
 
       <section aria-labelledby="structure-title" className="grid gap-5">
@@ -97,7 +124,7 @@ export async function ReadyCourse({
           <h2 id="structure-title" className="font-display text-xl font-bold">
             {t("summaryTitle")}
           </h2>
-          <SampleLabel show={isDemo} />
+          <SampleLabel show={isDemo && sample} />
         </div>
 
         <ol className="grid gap-5">
@@ -142,17 +169,36 @@ export async function ReadyCourse({
                             <h4 className="font-semibold">{concept.title}</h4>
                             <p className="text-sm text-ink-muted">{concept.summary}</p>
                           </div>
-                          {progress && (
-                            <div className="grid content-start gap-2">
-                              <MasteryPill status={progress.status} />
-                              <ProgressBar
-                                value={progress.masteryPercent}
-                                label={concept.title}
-                                tone={masteryBar[progress.status]}
-                                size="sm"
-                              />
-                            </div>
-                          )}
+                          <div className="grid content-start gap-2">
+                            {progress && (
+                              <>
+                                <MasteryPill status={progress.status} />
+                                <ProgressBar
+                                  value={progress.masteryPercent}
+                                  label={concept.title}
+                                  tone={masteryBar[progress.status]}
+                                  size="sm"
+                                />
+                              </>
+                            )}
+                            {!sample && (
+                              <ButtonLink
+                                href={routes.space.learn(course.id, concept.id)}
+                                variant={progress?.status === "mastered" ? "ghost" : "outline"}
+                                className="mt-1 w-fit"
+                                arrow
+                              >
+                                {t(
+                                  progress?.status === "mastered"
+                                    ? "relearn"
+                                    : progress?.status === "needs_review"
+                                      ? "review"
+                                      : "learn",
+                                )}
+                                <span className="sr-only">: {concept.title}</span>
+                              </ButtonLink>
+                            )}
+                          </div>
                         </li>
                       );
                     })}
@@ -202,10 +248,12 @@ export async function ProcessingCourse({ course, isDemo }: { course: Course; isD
           );
         })}
       </ol>
-      {isDemo && (
+      {isDemo && course.isSample ? (
         <Notice tone="info" icon={<InfoIcon />}>
           {t("processingDemo")}
         </Notice>
+      ) : (
+        <ProcessingWatcher courseId={course.id} step={course.processing?.step ?? null} />
       )}
     </Card>
   );

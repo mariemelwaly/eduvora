@@ -24,6 +24,9 @@ export const routes = {
     overview: "/space",
     courses: "/space/courses",
     course: (id: string) => `/space/courses/${encodeURIComponent(id)}`,
+    /** Focus-mode lesson for one concept. */
+    learn: (courseId: string, conceptId: string) =>
+      `/space/courses/${encodeURIComponent(courseId)}/learn/${encodeURIComponent(conceptId)}`,
     upload: "/space/upload",
     progress: "/space/progress",
     settings: "/space/settings",

@@ -18,7 +18,9 @@
   "errors": {
     "not_pdf": "Ce fichier n'est pas un PDF. Choisissez un fichier .pdf.",
     "too_large": "Ce fichier dépasse {size} Mo.",
-    "empty": "Ce fichier est vide."
+    "empty": "Ce fichier est vide.",
+    "server": "L’import a échoué. Veuillez réessayer.",
+    "no_session": "Votre session de démo est terminée. Relancez la démo pour importer un PDF."
   },
   "fields": {
     "title": "Titre du cours",
@@ -33,7 +35,7 @@
   },
   "pipeline": {
     "title": "Ce qui se passe lors de l'analyse",
-    "intro": "Une fois l'analyse connectée, EDUVORA va :",
+    "intro": "Quand vous analysez un cours, EDUVORA va :",
     "steps": {
       "uploading": "Importer votre PDF en toute sécurité dans votre espace privé",
       "extracting": "Extraire le texte en conservant chaque numéro de page",
@@ -41,5 +43,7 @@
       "analyzing_concepts": "Repérer les concepts clés et leur type",
       "generating_activities": "Créer l'activité adaptée à chaque concept"
     }
-  }
+  },
+  "uploading": "Import en cours…",
+  "privacy": "Votre PDF est stocké dans votre espace de démo temporaire et supprimé quand vous quittez la démo."
 }

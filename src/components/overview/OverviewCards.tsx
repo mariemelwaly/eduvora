@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { routes } from "@/config/brand";
+import { conceptHref } from "@/features/learning/links";
 import { Link } from "@/i18n/navigation";
 import { getRecentActivity } from "@/features/activity/queries";
 import { getCourses } from "@/features/courses/queries";
@@ -13,7 +14,6 @@ import { SpaceIcon } from "@/components/space/SpaceIcon";
 import { ConceptTypeTag, PageRef, SampleLabel, masteryBar } from "@/components/space/ConceptBits";
 import type { MasteryStatus } from "@/types/domain";
 
-const conceptHref = (courseId: string, conceptId: string) => `${routes.space.course(courseId)}#concept-${conceptId}`;
 
 const cardLink =
   "inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline";

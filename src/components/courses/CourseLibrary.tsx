@@ -105,9 +105,9 @@ function CourseCard({ course, index, isDemo }: { course: LibraryCourse; index: n
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill tone={statusTone[course.status]}>{space(`courseStatus.${course.status}`)}</StatusPill>
-          {isDemo && course.status === "ready" && (
+          {isDemo && course.isSample && (
             <StatusPill dot={false} className="border border-dashed border-forest/25 bg-transparent">
-              {space("demo.sample")}
+              {space("demo.sampleCourse")}
             </StatusPill>
           )}
         </div>

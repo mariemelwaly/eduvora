@@ -12,9 +12,10 @@
   },
   "demo": {
     "badge": "Compte de démonstration",
-    "banner": "Vous explorez des données d'exemple. Rien n'est enregistré, et ce n'est pas un vrai compte.",
+    "banner": "Vous êtes dans un espace de démonstration. Des cours d’exemple sont inclus ; les PDF que vous importez et votre progression sont conservés uniquement jusqu’à ce que vous quittiez la démo.",
     "leave": "Quitter la démo",
-    "sample": "Données d'exemple"
+    "sample": "Inclut des données d’exemple",
+    "sampleCourse": "Cours d’exemple"
   },
   "account": {
     "menu": "Menu du compte",

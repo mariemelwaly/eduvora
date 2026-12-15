@@ -36,8 +36,6 @@
     "masteredCount": "{mastered}/{total} maîtrisés",
     "source": "Source",
     "summaryTitle": "Structure du cours",
-    "laterTitle": "Les leçons interactives arrivent bientôt",
-    "laterBody": "Le monde d'apprentissage, les leçons et les défis de ce cours arriveront dans une prochaine phase d'EDUVORA. En attendant, vous pouvez consulter sa structure et la progression d'exemple.",
     "processingTitle": "Ce cours est encore en cours d'analyse",
     "processingBody": "EDUVORA parcourt le PDF. Voici où en est l'analyse :",
     "processingDemo": "En mode démo, cet état est un exemple : il n'avance pas.",
@@ -47,7 +45,24 @@
     "failedTitle": "Ce PDF n'a pas pu être analysé",
     "failedAt": "Arrêt à l'étape : {step}",
     "failedHint": "Les documents numérisés doivent contenir du texte sélectionnable. Essayez d'exporter le document d'origine en PDF, puis importez-le à nouveau.",
-    "failedCta": "Importer un autre fichier"
+    "failedCta": "Importer un autre fichier",
+    "lessonsTitle": "Vos leçons interactives sont prêtes",
+    "lessonsBody": "Chaque concept a une courte leçon et un quiz construits à partir de votre PDF. Vos réponses orientent les recommandations d’EDUVORA.",
+    "startLearning": "Commencer à apprendre",
+    "continueLearning": "Continuer",
+    "learn": "Apprendre",
+    "review": "Réviser",
+    "relearn": "Revoir",
+    "sampleTitle": "Ceci est un cours d’exemple",
+    "sampleBody": "Les cours d’exemple montrent comment EDUVORA organise un PDF. Importez votre propre PDF pour obtenir des leçons interactives et une vraie progression.",
+    "sampleCta": "Importer un PDF",
+    "engine": {
+      "claude": "Analysé avec l’IA Claude",
+      "local": "Analysé hors ligne (mode simple)"
+    },
+    "partial": "Ce PDF est long : les {count} premières pages ont été analysées.",
+    "processingLive": "Cette page se met à jour toute seule à chaque étape terminée.",
+    "processingStuck": "Recherche de mises à jour…"
   },
   "notFound": {
     "title": "Ce cours est introuvable",

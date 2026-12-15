@@ -14,7 +14,7 @@ export const uploadRules = {
 export const maxFileSizeBytes = uploadRules.maxFileSizeMB * 1024 * 1024;
 
 /**
- * Whether "Analyze course" can be used. Stays false until the real upload & processing
- * backend exists (Phase 2b). Never flip this to fake processing.
+ * Whether "Analyze course" can be used. On since the upload API (/api/courses) and the analysis
+ * pipeline exist. Never use it to fake processing.
  */
-export const analysisAvailable = false;
+export const analysisAvailable = true;

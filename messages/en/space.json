@@ -12,9 +12,10 @@
   },
   "demo": {
     "badge": "Demo account",
-    "banner": "You're exploring sample data. Nothing you do is saved, and this isn't a real account.",
+    "banner": "You're in a demo workspace. Sample courses are included; the PDFs you upload and your progress are kept only until you leave the demo.",
     "leave": "Leave demo",
-    "sample": "Sample data"
+    "sample": "Includes sample data",
+    "sampleCourse": "Sample course"
   },
   "account": {
     "menu": "Account menu",

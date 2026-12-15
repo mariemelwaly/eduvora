@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { routes } from "@/config/brand";
+import { conceptHref } from "@/features/learning/links";
 import { Link } from "@/i18n/navigation";
 import { getLearningContext } from "@/features/context";
 import {
@@ -18,7 +19,6 @@ import type { MasteryStatus } from "@/types/domain";
 
 const order: MasteryStatus[] = ["mastered", "in_progress", "needs_review", "not_started"];
 const dot = { forest: "bg-forest/40", sage: "bg-sage", butter: "bg-butter", coral: "bg-coral" };
-const conceptHref = (courseId: string, conceptId: string) => `${routes.space.course(courseId)}#concept-${conceptId}`;
 
 /* ------------------------------------------------------------------ summary */
 

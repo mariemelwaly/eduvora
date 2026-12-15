@@ -2,7 +2,9 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type DragEvent } from "react";
+import { routes } from "@/config/brand";
 import { analysisAvailable, uploadRules } from "@/config/upload";
+import { useRouter } from "@/i18n/navigation";
 import { titleFromFileName, validateCourseFile, type FileProblem } from "@/features/upload/rules";
 import { routing } from "@/i18n/routing";
 import { buttonClasses } from "@/components/ui/Button";
@@ -12,11 +14,10 @@ import { SpaceIcon } from "@/components/space/SpaceIcon";
 import { cn } from "@/lib/cn";
 
 /**
- * Upload form — Phase 2a.
- * Choosing and validating a PDF works entirely in the browser. Nothing is sent anywhere:
- * the Analyze button stays disabled until Member 3's upload/analysis API exists
- * (`analysisAvailable` in src/config/upload.ts). The server must re-validate the file then.
+ * Upload form. The browser validates for instant feedback; POST /api/courses validates again,
+ * stores the PDF and starts the analysis, then we go to the course page, which follows the steps.
  */
+type ServerProblem = FileProblem | "server" | "no_session";
 export function UploadForm() {
   const t = useTranslations("upload");
   const languages = useTranslations("space.languages");
@@ -27,6 +28,9 @@ export function UploadForm() {
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState<string>(locale);
   const [dragging, setDragging] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverProblem, setServerProblem] = useState<ServerProblem | null>(null);
+  const router = useRouter();
   const refocus = useRef(false);
   const errorId = useId();
   const unavailableId = useId();
@@ -66,8 +70,38 @@ export function UploadForm() {
 
   const sizeMB = (bytes: number) => (bytes / (1024 * 1024)).toFixed(1);
 
+  const submit = async () => {
+    if (!analysisAvailable || !file || !title.trim() || submitting) return;
+    setSubmitting(true);
+    setServerProblem(null);
+    const body = new FormData();
+    body.set("file", file);
+    body.set("title", title.trim());
+    body.set("language", language);
+    try {
+      const res = await fetch("/api/courses", { method: "POST", body });
+      const data = (await res.json().catch(() => ({}))) as { courseId?: string; error?: string };
+      if (res.ok && data.courseId) {
+        router.push(routes.space.course(data.courseId));
+        return; // keep the button busy while the next page loads
+      }
+      const known: ServerProblem[] = ["not_pdf", "too_large", "empty", "no_session"];
+      setServerProblem(known.includes(data.error as ServerProblem) ? (data.error as ServerProblem) : "server");
+    } catch {
+      setServerProblem("server");
+    }
+    setSubmitting(false);
+  };
+
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid gap-6" noValidate>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+      className="grid gap-6"
+      noValidate
+    >
       {/* The input itself is the keyboard path (focusable, labelled); the zone adds drag & drop. */}
       <div
         onDragOver={(e) => {
@@ -159,13 +193,22 @@ export function UploadForm() {
         </Notice>
       )}
 
+      {serverProblem && (
+        <Notice tone="error" role="alert" icon={<InfoIcon />}>
+          {t(`errors.${serverProblem}`, { size: String(uploadRules.maxFileSizeMB) })}
+        </Notice>
+      )}
+
+      {analysisAvailable && file && <p className="text-sm text-ink-muted">{t("privacy")}</p>}
+
       <button
         type="submit"
-        disabled={!analysisAvailable || !file || !title.trim()}
+        disabled={!analysisAvailable || !file || !title.trim() || submitting}
         aria-describedby={!analysisAvailable ? unavailableId : undefined}
+        aria-busy={submitting || undefined}
         className={buttonClasses({ size: "lg", className: "w-full sm:w-fit" })}
       >
-        {t("analyze")}
+        {submitting ? t("uploading") : t("analyze")}
       </button>
     </form>
   );

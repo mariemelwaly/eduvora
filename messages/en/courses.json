@@ -36,8 +36,6 @@
     "masteredCount": "{mastered}/{total} mastered",
     "source": "Source",
     "summaryTitle": "Course structure",
-    "laterTitle": "Interactive lessons are on their way",
-    "laterBody": "The learning world, lessons and challenges for this course arrive in a later phase of EDUVORA. For now, you can review its structure and sample progress.",
     "processingTitle": "This course is still being analyzed",
     "processingBody": "EDUVORA is working through the PDF. Here is where the analysis stands:",
     "processingDemo": "In demo mode this state is a sample: it doesn't advance.",
@@ -47,7 +45,24 @@
     "failedTitle": "This PDF couldn't be analyzed",
     "failedAt": "Stopped at: {step}",
     "failedHint": "Scanned documents need selectable text. Try exporting the original document as a PDF, then upload it again.",
-    "failedCta": "Upload a different file"
+    "failedCta": "Upload a different file",
+    "lessonsTitle": "Your interactive lessons are ready",
+    "lessonsBody": "Each concept has a short lesson and a quiz built from your PDF. Your answers shape what EDUVORA recommends next.",
+    "startLearning": "Start learning",
+    "continueLearning": "Continue learning",
+    "learn": "Learn",
+    "review": "Review",
+    "relearn": "Revisit",
+    "sampleTitle": "This is a sample course",
+    "sampleBody": "Sample courses show how EDUVORA organizes a PDF. Upload your own PDF to get interactive lessons and real progress.",
+    "sampleCta": "Upload a PDF",
+    "engine": {
+      "claude": "Analyzed with Claude AI",
+      "local": "Analyzed offline (basic mode)"
+    },
+    "partial": "This PDF is long: the first {count} pages were analyzed.",
+    "processingLive": "This page updates by itself as each step finishes.",
+    "processingStuck": "Checking for updates…"
   },
   "notFound": {
     "title": "We couldn't find this course",
