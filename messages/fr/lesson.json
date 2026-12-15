@@ -24,5 +24,15 @@
   "finish": "Retour au cours",
   "retake": "Refaire le quiz",
   "error": "Une erreur s’est produite. Veuillez réessayer.",
-  "sessionEnded": "Votre session de démo est terminée. Relancez la démo pour continuer."
+  "sessionEnded": "Votre session de démo est terminée. Relancez la démo pour continuer.",
+  "world": {
+    "meta": "Monde d’apprentissage",
+    "title": "Monde d’apprentissage",
+    "intro": "Chaque concept du cours est une station de votre parcours. Sa forme indique le type de concept ; sa couleur, votre niveau de maîtrise.",
+    "hint": "Faites glisser pour explorer. Sélectionnez une station pour ouvrir sa leçon.",
+    "label": "Carte 3D des {count} stations de {course}",
+    "stationsTitle": "Stations",
+    "recommended": "Suggéré ensuite",
+    "openStation": "Ouvrir"
+  }
 }

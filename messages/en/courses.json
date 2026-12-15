@@ -62,7 +62,8 @@
     },
     "partial": "This PDF is long: the first {count} pages were analyzed.",
     "processingLive": "This page updates by itself as each step finishes.",
-    "processingStuck": "Checking for updates…"
+    "processingStuck": "Checking for updates…",
+    "exploreWorld": "Explore the 3D world"
   },
   "notFound": {
     "title": "We couldn't find this course",

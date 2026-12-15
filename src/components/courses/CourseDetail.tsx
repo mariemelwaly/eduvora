@@ -106,17 +106,22 @@ export async function ReadyCourse({
           </h2>
           <p className="max-w-2xl text-sm text-cream/80">{t(sample ? "sampleBody" : "lessonsBody")}</p>
         </div>
-        {sample ? (
-          <ButtonLink href={routes.space.upload} variant="accent" arrow>
-            {t("sampleCta")}
-          </ButtonLink>
-        ) : (
-          nextConcept && (
-            <ButtonLink href={routes.space.learn(course.id, nextConcept.id)} variant="accent" arrow>
-              {t(started ? "continueLearning" : "startLearning")}
+        <div className="flex flex-wrap gap-3">
+          {sample ? (
+            <ButtonLink href={routes.space.upload} variant="accent" arrow>
+              {t("sampleCta")}
             </ButtonLink>
-          )
-        )}
+          ) : (
+            nextConcept && (
+              <ButtonLink href={routes.space.learn(course.id, nextConcept.id)} variant="accent" arrow>
+                {t(started ? "continueLearning" : "startLearning")}
+              </ButtonLink>
+            )
+          )}
+          <ButtonLink href={routes.space.world(course.id)} variant="outline">
+            {t("exploreWorld")}
+          </ButtonLink>
+        </div>
       </section>
 
       <section aria-labelledby="structure-title" className="grid gap-5">
