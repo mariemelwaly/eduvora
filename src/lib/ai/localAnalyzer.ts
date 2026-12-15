@@ -1,6 +1,7 @@
 import "server-only";
 import { suggestedActivity } from "@/features/progress/suggestedActivity";
 import type { ConceptType, LearningLanguage } from "@/types/domain";
+import { activityFromText, cardsActivity, compact, isHeadingLine, similar } from "./textActivities";
 import {
   MAX_CHAPTERS,
   MAX_CONCEPTS_PER_CHAPTER,
@@ -32,15 +33,18 @@ export async function analyzeLocally(input: AnalysisInput, onStep: OnStep): Prom
   const sections = findChapters(lines, input.pages.length);
 
   await onStep("analyzing_concepts");
+  const isTitle = (l: Line, i: number, all: Line[]) => isHeadingLine(l.text, i === 0 || all[i - 1].page !== l.page);
+  const body = (ls: Line[]) => ls.filter((l, i) => !isTitle(l, i, ls));
   const chapters: DraftChapter[] = sections
-    .map((s) => ({ title: s.title, pages: s.pages, concepts: findConcepts(s.lines) }))
+    .map((s) => ({ title: s.title, pages: s.pages, concepts: findConcepts(body(s.lines)) }))
     .filter((c) => c.concepts.length > 0);
   if (chapters.length === 0) throw new Error("local analyzer: no concepts found");
 
   await onStep("generating_activities");
   const all = chapters.flatMap((c) => c.concepts);
+  const bodyLines = body(lines);
   const lessons = chapters.map((ch) =>
-    ch.concepts.map((concept) => buildLesson(concept, all, lines, input.language)),
+    ch.concepts.map((concept) => buildLesson(concept, ch.concepts, all, bodyLines, input.language)),
   );
 
   return { engine: "local", chapters, lessons };
@@ -215,30 +219,51 @@ const T: Record<LearningLanguage, { describes: (c: string) => string; whichConce
   },
 };
 
-function buildLesson(concept: DraftConcept, all: DraftConcept[], lines: Line[], lang: LearningLanguage): DraftLesson {
+function buildLesson(
+  concept: DraftConcept,
+  chapterConcepts: DraftConcept[],
+  all: DraftConcept[],
+  lines: Line[],
+  lang: LearningLanguage,
+): DraftLesson {
   const t = T[lang];
-  const context = sentencesOf(lines.filter((l) => l.page >= concept.pages.from && l.page <= concept.pages.to + 1));
-  const start = Math.max(0, context.findIndex((s) => s.text === concept.summary));
-  const around = context.slice(start, start + 4).map((s) => s.text);
+  const context = sentencesOf(lines.filter((l) => l.page >= concept.pages.from && l.page <= concept.pages.to + 1)).map((s) => s.text);
+  const start = Math.max(0, context.indexOf(concept.summary));
+  // The concept's passage ends where another concept's defining sentence begins.
+  const otherSummaries = new Set(all.filter((c) => c !== concept).map((c) => c.summary));
+  const end = context.findIndex((s, i) => i > start && otherSummaries.has(s));
+  const around = context.slice(start, end === -1 ? start + 5 : Math.min(end, start + 5));
+  const bigIdea = compact(concept.summary, 15);
   const others = all.filter((c) => c !== concept);
+  // Neighbours from the same chapter first: they're the ones a learner confuses.
+  const related = [...chapterConcepts.filter((c) => c !== concept), ...others.filter((c) => !chapterConcepts.includes(c))].map(
+    (c) => ({ title: c.title, bigIdea: compact(c.summary, 15) }),
+  );
+
+  // Key points: the sentences AFTER the defining one, condensed, never repeating the big idea.
+  const keyPoints = around
+    .slice(1)
+    .map((s) => compact(s, 12))
+    .filter((k, i, list) => !similar(k, bigIdea) && list.findIndex((o) => similar(o, k)) === i)
+    .slice(0, 3);
+
+  const activity =
+    activityFromText(concept.type, { title: concept.title, bigIdea }, around, related, lang) ??
+    cardsActivity({ title: concept.title, bigIdea }, around, related);
+
   const quiz: DraftQuestion[] = [];
+  // Q1: which short description is this concept? (big ideas, not full sentences)
+  const wrongIdeas = related.map((r) => r.bigIdea).filter((b) => !similar(b, bigIdea));
+  if (wrongIdeas.length > 0) quiz.push(mcq(t.describes(concept.title), bigIdea, pick(wrongIdeas, 3), concept.summary, t, concept));
 
-  // Q1: the real summary vs. summaries of other concepts.
-  const wrongSummaries = others.map((c) => c.summary).filter((s) => s !== concept.summary);
-  if (wrongSummaries.length > 0) {
-    quiz.push(
-      mcq(t.describes(concept.title), shorten(concept.summary), pick(wrongSummaries, 3).map((w) => shorten(w)), concept.summary, t, concept),
-    );
+  // Q2: the big idea with the term hidden → which concept?
+  if (related.length > 0) {
+    const masked = bigIdea.replace(new RegExp(escapeRegExp(concept.title), "gi"), "___");
+    quiz.push(mcq(`${t.whichConcept}\n“${masked}”`, concept.title, pick(related.map((r) => r.title), 3), concept.summary, t, concept));
   }
 
-  // Q2: the passage with the title masked → which concept?
-  if (others.length > 0) {
-    const masked = concept.summary.replace(new RegExp(escapeRegExp(concept.title), "gi"), "___");
-    quiz.push(mcq(`${t.whichConcept}\n“${shorten(masked, 220)}”`, concept.title, pick(others.map((c) => c.title), 3), concept.summary, t, concept));
-  }
-
-  // Q3: fill the blank with a long word from a nearby sentence.
-  const fillFrom = around[1] ?? around[0] ?? concept.summary;
+  // Q3: complete a short sentence from the course with its key word.
+  const fillFrom = [...around.slice(1), concept.summary].filter((s) => s.split(/\s+/).length <= 25)[0] ?? concept.summary;
   const word = [...fillFrom.matchAll(/\p{L}{6,}/gu)]
     .filter((m) => m.index > 0)
     .map((m) => m[0])
@@ -248,17 +273,18 @@ function buildLesson(concept: DraftConcept, all: DraftConcept[], lines: Line[], 
   );
   if (word && decoys.length >= 2) {
     const blanked = fillFrom.replace(new RegExp(`(?<!\\p{L})${escapeRegExp(word)}(?!\\p{L})`, "u"), "_____");
-    quiz.push(mcq(`${t.fill}\n“${shorten(blanked, 220)}”`, word, pick(decoys, 3), fillFrom, t, concept));
+    quiz.push(mcq(`${t.fill}\n“${shorten(blanked, 200)}”`, word, pick(decoys, 3), fillFrom, t, concept));
   }
 
-  if (quiz.length === 0) {
-    quiz.push(mcq(t.describes(concept.title), shorten(concept.summary), [t.noneSentence], concept.summary, t, concept));
-  }
+  if (quiz.length === 0) quiz.push(mcq(t.describes(concept.title), bigIdea, [t.noneSentence], concept.summary, t, concept));
 
   return {
     activityKind: suggestedActivity(concept.type, undefined),
-    explanation: around.join(" ") || concept.summary,
-    keyPoints: around.slice(0, 3).map((s) => shorten(s, 160)),
+    bigIdea,
+    activity,
+    keyPoints,
+    // Offline, the only full explanation is the PDF itself: it's shown as the source passage.
+    explanation: "",
     quiz,
   };
 }
@@ -280,7 +306,7 @@ function mcq(
     prompt,
     choices: rotated,
     answerIndex: rotated.indexOf(correct),
-    explanation: `${t.from(pages)} “${shorten(source, 260)}”`,
+    explanation: `${t.from(pages)} “${compact(source, 25)}”`,
   };
 }
 

@@ -1,10 +1,12 @@
 import "server-only";
 import { suggestedActivity } from "@/features/progress/suggestedActivity";
-import type { AnalysisEngine, ConceptType, LearningLanguage } from "@/types/domain";
+import type { AnalysisEngine, ConceptType, LearningLanguage, LessonActivity, LessonActivityKind } from "@/types/domain";
+import { activityFromText, bodyText, cardsActivity, compact, similar, splitSentences } from "./textActivities";
 import {
   MAX_CHAPTERS,
   MAX_CONCEPTS_PER_CHAPTER,
   QUESTIONS_PER_LESSON,
+  ACTIVITY_FOR_TYPE,
   type AnalysisInput,
   type AnalysisResult,
   type DraftChapter,
@@ -66,21 +68,32 @@ export async function runAnalysis(
         .map((text, i) => `<page number="${chapter.pages.from + i}">\n${text}\n</page>`)
         .join("\n");
       const list = chapter.concepts
-        .map((c, i) => `${i}. ${c.title} (${c.type}, pages ${c.pages.from}–${c.pages.to}): ${c.summary}`)
+        .map(
+          (c, i) =>
+            `${i}. ${c.title} (${c.type}, pages ${c.pages.from}–${c.pages.to}) → activity.kind = "${ACTIVITY_FOR_TYPE[c.type]}": ${c.summary}`,
+        )
         .join("\n");
       const raw = await askJson<LessonsOut>(
         [
-          `You write short interactive lessons for EDUVORA from a chapter of a course PDF.`,
-          `For EACH concept listed (use its index as conceptIndex), write:`,
-          `- "explanation": a clear explanation for a student, 3–5 sentences, grounded in the chapter text;`,
-          `- "keyPoints": 3 short takeaways;`,
-          `- "quiz": exactly ${QUESTIONS_PER_LESSON} multiple-choice questions with 4 choices each, one correct ("answerIndex", 0-based), testing understanding rather than recall of wording; plausible wrong choices; "explanation" says why the answer is right and cites the page ("p. N").`,
-          `Only use facts from the chapter text. Write everything in ${language}.`,
+          `You design short, visual, interactive lessons for EDUVORA from a chapter of a course PDF.`,
+          `EDUVORA is NOT a reader: learners discover each concept through an activity, and only read more on demand. Keep every visible text very short.`,
+          `For EACH concept listed (use its index as conceptIndex):`,
+          `- "bigIdea": the concept in ONE sentence of at most 15 words.`,
+          `- "activity": fill ONLY the fields of the kind given for that concept; leave the other fields empty ("" or []):`,
+          `  • cards (definitions): "cards" = 2–4 cards {term, meaning ≤ 15 words, example ≤ 15 words taken from the text or ""}; the first card is the concept itself, the others are terms it is easily confused with or made of.`,
+          `  • chain (relationships): "links" = 2–4 ordered cause→effect links {cause ≤ 10 words, effect ≤ 12 words}; each effect may be the next cause.`,
+          `  • worked (calculations): "problem" = a concrete question with the numbers/data from the text (≤ 25 words), "steps" = 2–5 short solving steps (≤ 15 words each), "result" = the final answer.`,
+          `  • steps (procedures): "steps" = 3–7 steps in the correct order, ≤ 12 words each (the app shuffles them into an ordering challenge).`,
+          `  • scenario (applications): "situation" = a realistic situation ≤ 35 words, "question" ≤ 15 words, "options" = 3–4 options {text ≤ 12 words, correct (exactly one true), feedback ≤ 20 words}.`,
+          `- "keyPoints": 2–3 takeaways, ≤ 12 words each, that ADD to the big idea (no repetition).`,
+          `- "explanation": the complete explanation (3–6 sentences) for learners who ask "explain more". Keep every important fact from the text here.`,
+          `- "quiz": exactly ${QUESTIONS_PER_LESSON} multiple-choice questions testing understanding: prompt ≤ 25 words, 4 choices ≤ 12 words each, one correct ("answerIndex", 0-based), plausible wrong choices; "explanation" ≤ 25 words saying why, citing the page ("p. N").`,
+          `Only use facts from the chapter text — never invent data, numbers or examples. Write everything in ${language}.`,
         ].join("\n"),
         `<chapter title="${escapeAttr(chapter.title)}">\n${excerpt}\n</chapter>\n<concepts>\n${list}\n</concepts>`,
         lessonsSchema,
       );
-      return normalizeLessons(raw, chapter);
+      return normalizeLessons(raw, chapter, input);
     }),
   );
 
@@ -98,9 +111,23 @@ type Outline = {
   }>;
 };
 
+type RawActivity = {
+  kind: string;
+  cards: Array<{ term: string; meaning: string; example: string }>;
+  links: Array<{ cause: string; effect: string }>;
+  problem: string;
+  steps: string[];
+  result: string;
+  situation: string;
+  question: string;
+  options: Array<{ text: string; correct: boolean; feedback: string }>;
+};
+
 type LessonsOut = {
   lessons: Array<{
     conceptIndex: number;
+    bigIdea: string;
+    activity: RawActivity;
     explanation: string;
     keyPoints: string[];
     quiz: Array<{ prompt: string; choices: string[]; answerIndex: number; explanation: string }>;
@@ -131,14 +158,30 @@ const outlineSchema = obj({
   },
 });
 
+const strs = { type: "array", items: str };
+/** One flat object for every activity kind: simpler for structured output than a union. */
+const activitySchema = obj({
+  kind: { type: "string", enum: ["cards", "chain", "worked", "steps", "scenario"] },
+  cards: { type: "array", items: obj({ term: str, meaning: str, example: str }) },
+  links: { type: "array", items: obj({ cause: str, effect: str }) },
+  problem: str,
+  steps: strs,
+  result: str,
+  situation: str,
+  question: str,
+  options: { type: "array", items: obj({ text: str, correct: { type: "boolean" }, feedback: str }) },
+});
+
 const lessonsSchema = obj({
   lessons: {
     type: "array",
     items: obj({
       conceptIndex: int,
+      bigIdea: str,
+      activity: activitySchema,
+      keyPoints: strs,
       explanation: str,
-      keyPoints: { type: "array", items: str },
-      quiz: { type: "array", items: obj({ prompt: str, choices: { type: "array", items: str }, answerIndex: int, explanation: str }) },
+      quiz: { type: "array", items: obj({ prompt: str, choices: strs, answerIndex: int, explanation: str }) },
     }),
   },
 });
@@ -172,26 +215,85 @@ function normalizeOutline(outline: Outline, pageCount: number): DraftChapter[] {
     .filter((ch) => ch.title && ch.concepts.length > 0);
 }
 
-function normalizeLessons(raw: LessonsOut, chapter: DraftChapter): DraftLesson[] {
+function normalizeLessons(raw: LessonsOut, chapter: DraftChapter, input: AnalysisInput): DraftLesson[] {
   return chapter.concepts.map((concept, index) => {
     const found = raw.lessons?.find((l) => l.conceptIndex === index);
     const quiz: DraftQuestion[] = (found?.quiz ?? [])
       .map((q) => ({
-        prompt: clean(q.prompt, 400),
-        choices: (q.choices ?? []).map((c) => clean(c, 240)).filter(Boolean).slice(0, 4),
+        prompt: clean(q.prompt, 300),
+        choices: (q.choices ?? []).map((c) => clean(c, 160)).filter(Boolean).slice(0, 4),
         answerIndex: Number(q.answerIndex),
-        explanation: clean(q.explanation, 600),
+        explanation: clean(q.explanation, 300),
       }))
       .filter((q) => q.prompt && q.choices.length >= 2 && Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.choices.length)
       .slice(0, QUESTIONS_PER_LESSON + 1);
     if (!found || quiz.length === 0) throw new Error(`The AI returned no valid lesson for "${concept.title}"`);
+
+    const bigIdea = compact(clean(found.bigIdea, 200) || concept.summary, 18);
+    const expected = ACTIVITY_FOR_TYPE[concept.type];
+    // The activity must be the kind that fits the concept; otherwise rebuild it from the PDF text.
+    let activity = parseActivity(found.activity, expected);
+    if (!activity) {
+      const sentences = input.pages.slice(concept.pages.from - 1, concept.pages.to).flatMap((page) => splitSentences(bodyText(page)));
+      const related = chapter.concepts.filter((c) => c !== concept).map((c) => ({ title: c.title, bigIdea: compact(c.summary, 15) }));
+      activity =
+        activityFromText(concept.type, { title: concept.title, bigIdea }, sentences, related, input.language) ??
+        cardsActivity({ title: concept.title, bigIdea }, sentences, related);
+    }
+
     return {
       activityKind: suggestedActivity(concept.type, undefined),
+      bigIdea,
+      activity,
+      keyPoints: (found.keyPoints ?? [])
+        .map((k) => clean(k, 160))
+        .filter((k) => k && !similar(k, bigIdea))
+        .slice(0, 3),
       explanation: clean(found.explanation, 2000) || concept.summary,
-      keyPoints: (found.keyPoints ?? []).map((k) => clean(k, 240)).filter(Boolean).slice(0, 5),
       quiz,
     };
   });
+}
+
+/** Validates the model's activity for the expected kind. null → unusable. */
+function parseActivity(raw: RawActivity | undefined, expected: LessonActivityKind): LessonActivity | null {
+  if (!raw || raw.kind !== expected) return null;
+  const text = (v: unknown, max = 200) => clean(v, max);
+  switch (expected) {
+    case "cards": {
+      const cards = (raw.cards ?? [])
+        .map((c) => ({ term: text(c.term, 80), meaning: text(c.meaning), example: text(c.example) }))
+        .filter((c) => c.term && c.meaning)
+        .map(({ example, ...c }) => (example ? { ...c, example } : c))
+        .slice(0, 4);
+      return cards.length >= 1 ? { kind: "cards", cards } : null;
+    }
+    case "chain": {
+      const links = (raw.links ?? []).map((l) => ({ cause: text(l.cause), effect: text(l.effect) })).filter((l) => l.cause && l.effect).slice(0, 4);
+      return links.length >= 1 ? { kind: "chain", links } : null;
+    }
+    case "worked": {
+      const steps = (raw.steps ?? []).map((st) => text(st)).filter(Boolean).slice(0, 5);
+      const problem = text(raw.problem, 300);
+      const result = text(raw.result);
+      return problem && result && steps.length >= 1 ? { kind: "worked", problem, steps, result } : null;
+    }
+    case "steps": {
+      const steps = (raw.steps ?? []).map((st) => text(st)).filter(Boolean).slice(0, 7);
+      return steps.length >= 3 ? { kind: "steps", steps, orderable: true } : null;
+    }
+    case "scenario": {
+      const options = (raw.options ?? [])
+        .map((o) => ({ text: text(o.text, 160), correct: o.correct === true, feedback: text(o.feedback, 240) }))
+        .filter((o) => o.text)
+        .slice(0, 4);
+      const situation = text(raw.situation, 400);
+      const question = text(raw.question);
+      return situation && question && options.length >= 2 && options.filter((o) => o.correct).length === 1
+        ? { kind: "scenario", situation, question, options }
+        : null;
+    }
+  }
 }
 
 function escapeAttr(s: string) {

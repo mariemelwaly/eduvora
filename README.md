@@ -67,8 +67,13 @@ the path adapts to the learner's results.
      then a lesson per concept (explanation, key points, 3-question quiz) — chapters in parallel;
    - **offline analyzer** when there's no `GEMINI_API_KEY` or Gemini fails: headings → chapters,
      definitions → concepts, quizzes made only of sentences from the PDF. The course says which engine ran.
-3. **Lessons** (`/space/courses/:id/learn/:conceptId`, focus mode): quizzes are graded **on the server**
+3. **Lessons** (`/space/courses/:id/learn/:conceptId`, focus mode) are a short sequence, one screen at a time:
+   **Big idea** (one sentence) → **Explore** (an activity that fits the concept type: flip cards for definitions,
+   cause → effect chain for relationships, worked example for calculations, step player + ordering challenge for
+   procedures, scenario for applications) → **Check** (quiz) → **Remember**. The full explanation and the verbatim
+   PDF passage are one tap away ("Explain more", "See it in your PDF"). Quizzes are graded **on the server**
    (answers never reach the browser) and update mastery: ≥ 80 % → mastered, < 50 % → needs review.
+   Activities are practice with instant feedback and don't change mastery.
 4. **Progress**, **Overview** recommendations, "continue learning" and recent activity use the real attempts,
    next to the sample courses.
 5. **3D Learning World** (`/space/courses/:id/world`): one station per concept (shape = concept type,

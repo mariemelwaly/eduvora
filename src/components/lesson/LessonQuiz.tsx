@@ -12,6 +12,8 @@ import type { MasteryStatus, PublicLesson } from "@/types/domain";
 
 type Graded = Extract<AnswerResult, { ok: true }>;
 
+export type QuizSummary = { correct: number; total: number; mastery: { percent: number; status: MasteryStatus } | null };
+
 /**
  * One question at a time: choose → "Check answer" (graded on the server) → feedback with the
  * PDF-grounded explanation → next. The end screen shows the score and the concept's new mastery.
@@ -22,12 +24,15 @@ export function LessonQuiz({
   questions,
   nextHref,
   courseHref,
+  onDone,
 }: {
   courseId: string;
   conceptId: string;
   questions: PublicLesson["quiz"];
   nextHref: string | null;
   courseHref: string;
+  /** Inside the lesson flow: the end screen offers "Continue" (to the recap) instead of navigation. */
+  onDone?: (summary: QuizSummary) => void;
 }) {
   const t = useTranslations("lesson");
   const space = useTranslations("space");
@@ -105,7 +110,16 @@ export function LessonQuiz({
           </div>
         )}
         <div className="flex flex-wrap gap-3 pt-2">
-          {nextHref ? (
+          {onDone ? (
+            <button
+              type="button"
+              onClick={() => onDone({ correct, total: questions.length, mastery: lastMastery })}
+              className={buttonClasses({})}
+            >
+              <span>{t("flow.quizDone")}</span>
+              <ArrowIcon />
+            </button>
+          ) : nextHref ? (
             <Link href={nextHref} className={buttonClasses({})}>
               <span>{t("next")}</span>
               <ArrowIcon />
@@ -136,7 +150,7 @@ export function LessonQuiz({
         {t("question", { index: String(index + 1), total: String(questions.length) })}
       </p>
       <fieldset className="grid gap-3" aria-labelledby={legendId} disabled={graded !== null || pending}>
-        <h3 id={legendId} ref={questionRef} tabIndex={-1} className="font-semibold whitespace-pre-line outline-none">
+        <h3 id={legendId} ref={questionRef} tabIndex={-1} dir="auto" className="font-semibold whitespace-pre-line outline-none">
           {question.prompt}
         </h3>
         {question.choices.map((text, i) => {
@@ -164,7 +178,9 @@ export function LessonQuiz({
                 onChange={() => setChoice(i)}
                 className="mt-1 accent-forest"
               />
-              <span className="flex-1">{text}</span>
+              <span dir="auto" className="flex-1">
+                {text}
+              </span>
             </label>
           );
         })}
@@ -182,7 +198,11 @@ export function LessonQuiz({
         >
           <p className="font-semibold">{graded.correct ? t("correct") : t("incorrect")}</p>
           {!graded.correct && <p>{t("rightAnswer", { answer: question.choices[graded.answerIndex] })}</p>}
-          {graded.explanation && <p className="text-forest/80">{graded.explanation}</p>}
+          {graded.explanation && (
+            <p dir="auto" className="text-forest/80">
+              {graded.explanation}
+            </p>
+          )}
         </div>
       )}
 

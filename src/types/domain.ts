@@ -99,17 +99,50 @@ export type QuizQuestion = {
   explanation: string;
 };
 
-/** Generated learning content for one concept. */
+/**
+ * The interactive activity at the heart of a lesson. Its kind follows the concept type:
+ *   definition → cards       flip cards: term → short meaning (+ example from the PDF)
+ *   relationship → chain     cause → effect links revealed one at a time
+ *   calculation → worked     a worked example: steps revealed one by one, then the result
+ *   procedure → steps        a step player, then a "put the steps in order" challenge
+ *   application → scenario   a situation from the course; pick the idea/action that applies
+ * Activities are practice: they give instant feedback in the browser and don't affect mastery
+ * (only the server-graded quiz does).
+ */
+export type LessonActivity =
+  | { kind: "cards"; cards: Array<{ term: string; meaning: string; example?: string }> }
+  | { kind: "chain"; links: Array<{ cause: string; effect: string }> }
+  | { kind: "worked"; problem: string; steps: string[]; result: string }
+  | { kind: "steps"; steps: string[]; /** true when the order matters (procedures) → order challenge */ orderable: boolean }
+  | { kind: "scenario"; situation: string; question: string; options: Array<{ text: string; correct: boolean; feedback: string }> };
+
+export type LessonActivityKind = LessonActivity["kind"];
+
+/** Generated learning content for one concept (content model v2). */
 export type Lesson = {
   conceptId: ID;
   activityKind: ActivityKind;
-  explanation: string;
+  /** v2. Absent on lessons stored before the interactive model (upgraded when read). */
+  version?: 2;
+  /** The concept in one short sentence (≤ ~15 words). */
+  bigIdea?: string;
+  activity?: LessonActivity;
+  /** Short takeaways (≤ ~12 words each), different from the big idea. */
   keyPoints: string[];
+  /** Full explanation, shown on demand ("Explain more"). Empty when only the PDF passage exists. */
+  explanation: string;
+  /** Verbatim passage from the PDF, shown on demand ("See it in your PDF"). */
+  source?: { pages: PageRange; excerpt: string };
   quiz: QuizQuestion[];
 };
 
-/** What the browser receives: the quiz without answers. */
-export type PublicLesson = Omit<Lesson, "quiz"> & { quiz: Array<Omit<QuizQuestion, "answerIndex" | "explanation">> };
+/** What the browser receives: every v2 field filled in, and the quiz without answers. */
+export type PublicLesson = Omit<Lesson, "quiz" | "version" | "bigIdea" | "activity" | "source"> & {
+  bigIdea: string;
+  activity: LessonActivity | null;
+  source: { pages: PageRange; excerpt: string } | null;
+  quiz: Array<Omit<QuizQuestion, "answerIndex" | "explanation">>;
+};
 
 /* --------------------------------------------------------------- progress */
 

@@ -1,7 +1,7 @@
 import "server-only";
 import { getLearningContext } from "@/features/context";
 import { getLearningState, getStoredCourse } from "@/lib/store/workspaceStore";
-import type { Chapter, Concept, ConceptProgress, Course, ID, PublicLesson } from "@/types/domain";
+import type { Chapter, Concept, ConceptProgress, Course, ID, Lesson, PublicLesson } from "@/types/domain";
 
 export type LessonView = {
   course: Course;
@@ -39,7 +39,7 @@ export async function getLessonView(courseId: ID, conceptId: ID): Promise<Lesson
     course,
     chapter,
     concept,
-    lesson: toPublic(lesson),
+    lesson: toPublic(lesson, concept),
     progress: learning.progress.find((p) => p.courseId === courseId && p.conceptId === conceptId) ?? null,
     answered: learning.answers[`${courseId}/${conceptId}`] ?? {},
     previous: path[index - 1] ?? null,
@@ -48,10 +48,35 @@ export async function getLessonView(courseId: ID, conceptId: ID): Promise<Lesson
   };
 }
 
-/** Strips answers and explanations: the browser only learns them after answering. */
-function toPublic(lesson: PublicLesson & { quiz: Array<{ answerIndex?: number; explanation?: string }> }): PublicLesson {
+/**
+ * What the browser receives. Strips quiz answers/explanations (they arrive only after answering),
+ * and upgrades lessons stored before content model v2 so old courses keep working:
+ * big idea = first sentence of the explanation, key points become a step-through activity,
+ * the old explanation stays available on demand.
+ */
+function toPublic(lesson: Lesson, concept: Concept): PublicLesson {
+  const quiz = lesson.quiz.map(({ id, prompt, choices }) => ({ id, prompt, choices }));
+  if (lesson.version === 2 && lesson.bigIdea && lesson.activity) {
+    return {
+      conceptId: lesson.conceptId,
+      activityKind: lesson.activityKind,
+      bigIdea: lesson.bigIdea,
+      activity: lesson.activity,
+      keyPoints: lesson.keyPoints,
+      explanation: lesson.explanation,
+      source: lesson.source && lesson.source.excerpt ? lesson.source : null,
+      quiz,
+    };
+  }
+  const firstSentence = lesson.explanation.split(/(?<=[.!?؟])\s+/)[0] ?? concept.summary;
   return {
-    ...lesson,
-    quiz: lesson.quiz.map(({ id, prompt, choices }) => ({ id, prompt, choices })),
+    conceptId: lesson.conceptId,
+    activityKind: lesson.activityKind,
+    bigIdea: firstSentence.length <= 160 ? firstSentence : concept.summary,
+    activity: lesson.keyPoints.length > 0 ? { kind: "steps", steps: lesson.keyPoints, orderable: false } : null,
+    keyPoints: [],
+    explanation: lesson.explanation,
+    source: null,
+    quiz,
   };
 }

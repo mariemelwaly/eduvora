@@ -4,10 +4,7 @@
   "position": "Concept {index} of {total}",
   "source": "Source",
   "activity": "Activity",
-  "explanationTitle": "Explanation",
-  "keyPointsTitle": "Key points",
   "quizTitle": "Check your understanding",
-  "quizIntro": "Choose an answer, then check it. You'll see the explanation right away.",
   "question": "Question {index} of {total}",
   "check": "Check answer",
   "checking": "Checking…",
@@ -34,5 +31,61 @@
     "stationsTitle": "Stations",
     "recommended": "Suggested next",
     "openStation": "Open"
+  },
+  "flow": {
+    "steps": {
+      "idea": "Big idea",
+      "explore": "Explore",
+      "check": "Check",
+      "recap": "Remember"
+    },
+    "stepOf": "Step {index} of {total}: {name}",
+    "explainMore": "Explain more",
+    "seeInPdf": "See it in your PDF ({pages})",
+    "cards": {
+      "hint": "Tap each card to flip it.",
+      "explored": "{count} of {total} explored",
+      "example": "Example",
+      "front": "Show the meaning",
+      "backSide": "Show the term"
+    },
+    "chain": {
+      "hint": "Each cause leads to an effect. What happens?",
+      "reveal": "What happens?",
+      "leadsTo": "leads to"
+    },
+    "worked": {
+      "hint": "Try it yourself first, then reveal one step at a time.",
+      "problem": "Problem",
+      "nextStep": "Show the next step",
+      "showResult": "Show the result",
+      "result": "Result",
+      "step": "Step {index}"
+    },
+    "sequence": {
+      "watch": "Follow the steps",
+      "step": "Step {index} of {total}",
+      "next": "Next step",
+      "previous": "Previous step",
+      "tryOrder": "Your turn: put the steps in order",
+      "orderHint": "Tap the steps in the order they happen.",
+      "yourOrder": "Your order",
+      "left": "Steps to place",
+      "check": "Check my order",
+      "perfect": "Perfect order!",
+      "partial": "{count} of {total} in the right place. Try again!",
+      "retry": "Try again",
+      "rewatch": "Watch again",
+      "undo": "Undo last"
+    },
+    "scenario": {
+      "hint": "Read the situation, then choose.",
+      "tryAgain": "Try another answer"
+    },
+    "recapTitle": "What to remember",
+    "recapEmpty": "You explored this concept. Ready for the next one?",
+    "quizDone": "Continue",
+    "continue": "Continue",
+    "backStep": "Back"
   }
 }

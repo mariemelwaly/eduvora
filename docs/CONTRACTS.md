@@ -76,6 +76,16 @@ The processing screen (Phase 2b) shows **only** these real states. It never show
   upload API and the quiz server action only) plus the read-only sample courses;
 - "Leave demo" deletes the workspace. Real accounts still go through Supabase as described above.
 
+## Lessons: content model v2 (Dec 15, draft)
+- `Lesson` (`domain.ts`): `bigIdea`, `activity` (`LessonActivity`: cards | chain | worked | steps | scenario),
+  `keyPoints`, `explanation` (shown on demand), `source` (verbatim PDF passage + pages, extracted by us, never
+  model-written), `quiz`. Activity kind per concept type: `ACTIVITY_FOR_TYPE` in `src/lib/ai/types.ts`.
+- Lessons stored before v2 (no `version: 2`) are upgraded when read (`toPublic` in `features/learning/queries.ts`);
+  files are never rewritten.
+- AI output is validated per kind; an invalid or wrong-kind activity is rebuilt from the PDF text
+  (`src/lib/ai/textActivities.ts`). Activities are ungraded practice (their answers reach the browser);
+  only the quiz is graded on the server and drives mastery.
+
 ## 7. Demo data
 - It lives only in `src/data/demo/`, with its translated text in `src/data/demo/content/{en,fr,ar}.json`.
 - It's read-only, and every demo screen carries a visible demo label.

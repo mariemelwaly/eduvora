@@ -1,6 +1,7 @@
 import "server-only";
 import { analyzeWithGemini, isGeminiConfigured } from "@/lib/ai/geminiAnalyzer";
 import { analyzeLocally } from "@/lib/ai/localAnalyzer";
+import { findSourcePassage } from "@/lib/ai/textActivities";
 import type { AnalysisInput, AnalysisResult, OnStep } from "@/lib/ai/types";
 import { PdfReadError, extractPdfPages } from "@/lib/pdf/extract";
 import {
@@ -52,7 +53,7 @@ export async function processCourse(workspaceId: string, courseId: ID, title: st
       result = await analyzeLocally(input, onStep);
     }
 
-    const { chapters, lessons } = toCourseContent(result);
+    const { chapters, lessons } = toCourseContent(result, analyzed);
     await updateCourse(workspaceId, courseId, (s) => {
       return {
         lessons,
@@ -96,7 +97,7 @@ function limitPages(pages: string[]) {
 }
 
 /** Gives the analyzer's drafts stable ids: ch1…, k1…, q1…. */
-function toCourseContent(result: AnalysisResult): { chapters: Chapter[]; lessons: Record<ID, Lesson> } {
+function toCourseContent(result: AnalysisResult, pages: string[]): { chapters: Chapter[]; lessons: Record<ID, Lesson> } {
   const lessons: Record<ID, Lesson> = {};
   let conceptNo = 0;
   const chapters: Chapter[] = result.chapters.map((draft, c) => {
@@ -112,8 +113,13 @@ function toCourseContent(result: AnalysisResult): { chapters: Chapter[]; lessons
         lessons[id] = {
           conceptId: id,
           activityKind: lesson.activityKind,
-          explanation: lesson.explanation,
+          version: 2,
+          bigIdea: lesson.bigIdea,
+          activity: lesson.activity,
           keyPoints: lesson.keyPoints,
+          explanation: lesson.explanation,
+          // Verbatim from the extracted PDF text (never model-written), for "See it in your PDF".
+          source: findSourcePassage(pages, concept.title, concept.pages),
           quiz: lesson.quiz.map((q, i) => ({ id: `q${i + 1}`, ...q })),
         };
         return { id, chapterId, title: concept.title, summary: concept.summary, type: concept.type, sourcePages: concept.pages };

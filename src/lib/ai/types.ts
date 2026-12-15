@@ -1,4 +1,4 @@
-import type { ActivityKind, AnalysisEngine, ConceptType, LearningLanguage, PageRange } from "@/types/domain";
+import type { ActivityKind, AnalysisEngine, ConceptType, LearningLanguage, LessonActivity, LessonActivityKind, PageRange } from "@/types/domain";
 
 /** What an analyzer receives: page texts (index 0 = page 1), already trimmed to the analysis limit. */
 export type AnalysisInput = {
@@ -33,8 +33,10 @@ export type DraftQuestion = {
 
 export type DraftLesson = {
   activityKind: ActivityKind;
-  explanation: string;
+  bigIdea: string;
+  activity: LessonActivity;
   keyPoints: string[];
+  explanation: string;
   quiz: DraftQuestion[];
 };
 
@@ -48,3 +50,12 @@ export type AnalysisResult = {
 export const MAX_CHAPTERS = 8;
 export const MAX_CONCEPTS_PER_CHAPTER = 5;
 export const QUESTIONS_PER_LESSON = 3;
+
+/** Which activity genuinely fits each kind of concept. */
+export const ACTIVITY_FOR_TYPE: Record<ConceptType, LessonActivityKind> = {
+  definition: "cards",
+  relationship: "chain",
+  calculation: "worked",
+  procedure: "steps",
+  application: "scenario",
+};
