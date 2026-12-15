@@ -14,7 +14,6 @@ import { SpaceIcon } from "@/components/space/SpaceIcon";
 import { ConceptTypeTag, PageRef, SampleLabel, masteryBar } from "@/components/space/ConceptBits";
 import type { MasteryStatus } from "@/types/domain";
 
-
 const cardLink =
   "inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline";
 
