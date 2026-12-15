@@ -25,7 +25,8 @@ import type {
  * disk is ephemeral: replace with a database (Supabase) behind the same functions.
  */
 
-const DATA_DIR = path.resolve(process.env.EDUVORA_DATA_DIR ?? ".data");
+// Runtime-only path: keep the bundler from tracing the whole project into the server output.
+const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.EDUVORA_DATA_DIR ?? ".data");
 
 /** A processing job that hasn't moved for this long is considered dead (server restarted, crash). */
 const STALE_JOB_MS = 10 * 60 * 1000;
