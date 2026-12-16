@@ -10,6 +10,10 @@ import {
   ProgressSummaryRow,
   RecentAttempts,
 } from "@/components/progress/ProgressSections";
+import { LocalProgressView } from "@/components/progress/LocalProgressView";
+import { getLearningContext } from "@/features/context";
+import { getLocalProgressCourses } from "@/features/progress/queries";
+import { ClientMessages } from "@/i18n/ClientMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("progress");
@@ -23,16 +27,37 @@ export default async function ProgressPage() {
     <div className="grid gap-8">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <Suspense fallback={<ProgressSkeleton />}>
-        <div className="grid gap-10">
-          <ProgressSummaryRow />
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
-            <ProgressByCourse />
-            <NextActivity />
-          </div>
-          <ConceptGroups />
-          <RecentAttempts />
-        </div>
+        <ProgressContent />
       </Suspense>
+    </div>
+  );
+}
+
+/**
+ * Demo → the sample progress (server). Real backend → progress from THIS browser's quiz results
+ * (the backend doesn't track progress yet), the same results the Learning World shows.
+ */
+async function ProgressContent() {
+  const { isDemo } = await getLearningContext();
+
+  if (!isDemo) {
+    const courses = await getLocalProgressCourses();
+    return (
+      <ClientMessages namespaces={["space", "progress"]}>
+        <LocalProgressView courses={courses} />
+      </ClientMessages>
+    );
+  }
+
+  return (
+    <div className="grid gap-10">
+      <ProgressSummaryRow />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <ProgressByCourse />
+        <NextActivity />
+      </div>
+      <ConceptGroups />
+      <RecentAttempts />
     </div>
   );
 }

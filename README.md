@@ -29,7 +29,8 @@ With `NEXT_PUBLIC_API_URL` set in `.env.local`, the space uses **real data** fro
 - **Lesson** (`/space/courses/[id]/learn/[conceptId]`): step by step — Big idea → Explore (an activity that fits
   the concept type: flip cards, cause→effect chain, worked example, put steps in order, scenario) → Check
   (3-question quiz) → Remember. "Explain more" and "See it in your PDF" (a passage the backend found in the PDF).
-  Mastery: ≥ 80 % correct = mastered, < 50 % = needs review. Saved in this browser only (no progress API yet).
+  Mastery: ≥ 80 % correct = mastered, < 50 % = needs review. Saved in this browser only (no progress API yet),
+  and shown everywhere: Learning World, Overview, My Courses, the course page and My Progress.
   Courses made before lessons v2 show their summary and quiz only.
 - **My Courses, course pages, Overview, My Progress** read the backend on every request, so a refresh reloads
   everything with `GET /api/documents/:id`.
@@ -78,7 +79,9 @@ With `NEXT_PUBLIC_API_URL` set in `.env.local`, the space uses **real data** fro
 ### Known limitations
 
 - **No real accounts yet.** Visitors enter as a **guest** (the same 2-hour cookie as the demo; not authentication). Every guest sees **all** courses on the backend, and anyone who knows a course id can open it.
-- **Progress is stored in the browser only.** Quiz results live in `localStorage`, so My Progress and the Overview don't count them yet (everything shows "Not started").
+- **Progress is stored in the browser only.** Quiz results live in `localStorage`: every page reads them
+  (Overview, My Courses, course page, My Progress, Learning World), but they don't follow you to another
+  browser or device until the backend stores progress.
 - **No concept types or page numbers for real courses.** The backend doesn't generate them yet, so those labels are hidden (they still show in sample data). The course title comes from the file name.
 - **Upload limit:** 10 MB, matching the backend.
 - **Suggested activities are a draft.** The "Suggested activity" label uses a concept-type → activity mapping that the team hasn't confirmed (see `docs/CONTRACTS.md`).

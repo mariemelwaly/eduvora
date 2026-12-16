@@ -100,3 +100,28 @@ export function useCourseResults(courseId: string): CourseResults {
     () => EMPTY,
   );
 }
+
+/* --------------------------------------------------- several courses at once (My Progress) */
+
+const EMPTY_ALL: Record<string, CourseResults> = {};
+let allCache: { key: string; value: Record<string, CourseResults> } = { key: "", value: EMPTY_ALL };
+
+function readAll(courseIds: string[]): Record<string, CourseResults> {
+  const key = courseIds.join("|");
+  const next: Record<string, CourseResults> = {};
+  for (const id of courseIds) next[id] = read(id);
+  // Same object back while nothing changed (read() already caches each course).
+  const prev = allCache.value;
+  if (allCache.key === key && courseIds.every((id) => prev[id] === next[id])) return prev;
+  allCache = { key, value: next };
+  return next;
+}
+
+/** Results of several courses, keyed by course id. Empty on the server and on first paint. */
+export function useAllCourseResults(courseIds: string[]): Record<string, CourseResults> {
+  return useSyncExternalStore(
+    subscribe,
+    () => readAll(courseIds),
+    () => EMPTY_ALL,
+  );
+}

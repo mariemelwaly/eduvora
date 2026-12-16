@@ -16,6 +16,7 @@ import {
   masteryBar,
 } from "@/components/space/ConceptBits";
 import { ScrollToHash } from "./ScrollToHash";
+import { LocalChapterMastered, LocalConceptMastery } from "./LocalConceptProgress";
 import { processingSteps, type ConceptProgress, type Course, type ID } from "@/types/domain";
 
 /* ------------------------------------------------------------------ header */
@@ -121,9 +122,14 @@ export async function ReadyCourse({
                     <p className="flex flex-wrap gap-x-4 text-sm text-ink-muted">
                       <PageRef pages={chapter.pages} />
                       <span>{t("conceptsIn", { count: chapter.concepts.length })}</span>
-                      <span>
-                        {t("masteredCount", { mastered: String(mastered), total: String(chapter.concepts.length) })}
-                      </span>
+                      {isDemo ? (
+                        <span>
+                          {t("masteredCount", { mastered: String(mastered), total: String(chapter.concepts.length) })}
+                        </span>
+                      ) : (
+                        // Real backend: mastery from this browser's quiz results (see LocalConceptProgress).
+                        <LocalChapterMastered courseId={course.id} conceptIds={chapter.concepts.map((c) => c.id)} />
+                      )}
                     </p>
                   </div>
                   <ul className="divide-y divide-line">
@@ -160,7 +166,10 @@ export async function ReadyCourse({
                               )}
                             </p>
                           </div>
-                          {progress && (
+                          {!isDemo && (
+                            <LocalConceptMastery courseId={course.id} conceptId={concept.id} label={concept.title} />
+                          )}
+                          {isDemo && progress && (
                             <div className="grid content-start gap-2">
                               <MasteryPill status={progress.status} />
                               <ProgressBar

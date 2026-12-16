@@ -73,7 +73,7 @@ export async function ContinueLearningCard() {
         </div>
         <Link
           href={conceptHref(item.courseId, item.concept.id)}
-          className="group inline-flex h-12 w-fit items-center gap-2.5 rounded-full bg-butter px-6 font-semibold text-forest shadow-soft transition-shadow hover:shadow-lift"
+          className="group inline-flex h-12 w-fit shrink-0 items-center gap-2.5 rounded-full bg-butter px-6 font-semibold whitespace-nowrap text-forest shadow-soft transition-shadow hover:shadow-lift"
         >
           {t("cta")}
           <ArrowIcon className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
