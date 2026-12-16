@@ -1,6 +1,8 @@
 import "server-only";
 import { suggestedActivity } from "@/features/progress/suggestedActivity";
 import type { AnalysisEngine, ConceptType, LearningLanguage, LessonActivity, LessonActivityKind } from "@/types/domain";
+import { checkQuestion } from "@/lib/grounding/validate";
+import { indexDocument, rangeScope, type DocIndex } from "@/lib/grounding/support";
 import { activityFromText, bodyText, cardsActivity, compact, similar, splitSentences } from "./textActivities";
 import {
   MAX_CHAPTERS,
@@ -24,7 +26,7 @@ import {
  */
 
 /** Sends one prompt and returns the model's JSON, constrained by `schema`. Throws on any failure. */
-export type AskJson = <T>(system: string, user: string, schema: Record<string, unknown>) => Promise<T>;
+export type AskJson = <T>(system: string, user: string, schema: Record<string, unknown>, attachment?: { pdf: Uint8Array }) => Promise<T>;
 
 const CONCEPT_TYPES: ConceptType[] = ["definition", "relationship", "calculation", "procedure", "application"];
 const LANGUAGE_NAMES: Record<LearningLanguage, string> = { en: "English", fr: "French", ar: "Modern Standard Arabic" };
@@ -34,8 +36,20 @@ export async function runAnalysis(
   onStep: OnStep,
   askJson: AskJson,
   engine: AnalysisEngine,
+  pdf?: Uint8Array,
 ): Promise<AnalysisResult> {
-  const document = input.pages.map((text, i) => `<page number="${i + 1}">\n${text}\n</page>`).join("\n");
+  const pageInfo = (i: number) => input.document?.pages[i];
+  const note = (i: number) => {
+    const p = pageInfo(i);
+    if (!p) return "";
+    if (p.status === "scanned") return ` note="scanned page: no text layer"`;
+    if (p.status === "unreadable") return ` note="unreadable text"`;
+    if (p.figures > 0) return ` note="contains ${p.figures} picture(s) whose content is not in this text"`;
+    return "";
+  };
+  const document = input.pages.map((text, i) => `<page number="${i + 1}"${note(i)}>\n${text}\n</page>`).join("\n");
+  // Pictures and scans are not in the text: send the PDF itself so the model can see them.
+  const attach = pdf && input.document?.pages.some((p) => p.figures > 0 || p.status === "scanned") ? { pdf } : undefined;
   const pageCount = input.pages.length;
   const language = LANGUAGE_NAMES[input.language];
 
@@ -48,16 +62,21 @@ export async function runAnalysis(
       `For every chapter and concept give the 1-based PDF page range where it appears (pages 1 to ${pageCount}).`,
       `Concept "type": definition (what something is), relationship (how things affect each other), calculation (formulas, numeric work, complexity), procedure (ordered steps, algorithms, processes), application (using ideas in real situations).`,
       `"summary": 1–2 sentences, faithful to the PDF — never add facts that aren't in it.`,
+      `"quote": copy EXACTLY, character for character, the sentence of the PDF text that defines or introduces the concept (it is checked against the PDF; a concept whose quote isn't found is not shown).`,
+      `Base every concept on the text. Content seen only in pictures may be used for a concept only if the text mentions it.`,
       `Write every title and summary in ${language}, even if the PDF is in another language.`,
       `Skip tables of contents, exercises lists, bibliographies and administrative text.`,
     ].join("\n"),
     `<course>\n${document}\n</course>`,
     outlineSchema,
+    attach,
   );
 
   await onStep("analyzing_concepts");
   const chapters = normalizeOutline(outline, pageCount);
   if (chapters.length === 0) throw new Error("The AI returned no usable concepts");
+
+  const index = input.document ? indexDocument(input.document) : null;
 
   /* ---- call 2: lessons, one request per chapter */
   await onStep("generating_activities");
@@ -82,22 +101,85 @@ export async function runAnalysis(
           `- "activity": fill ONLY the fields of the kind given for that concept; leave the other fields empty ("" or []):`,
           `  • cards (definitions): "cards" = 2–4 cards {term, meaning ≤ 15 words, example ≤ 15 words taken from the text or ""}; the first card is the concept itself, the others are terms it is easily confused with or made of.`,
           `  • chain (relationships): "links" = 2–4 ordered cause→effect links {cause ≤ 10 words, effect ≤ 12 words}; each effect may be the next cause.`,
-          `  • worked (calculations): "problem" = a concrete question with the numbers/data from the text (≤ 25 words), "steps" = 2–5 short solving steps (≤ 15 words each), "result" = the final answer.`,
+          `  • worked (calculations): ONLY a worked example or exercise that is IN the text, with its own numbers: "problem" (≤ 25 words), "steps" = 2–5 solving steps (≤ 15 words each), "result" = the answer the text gives. No example in the text → leave it empty.`,
           `  • steps (procedures): "steps" = 3–7 steps in the correct order, ≤ 12 words each (the app shuffles them into an ordering challenge).`,
-          `  • scenario (applications): "situation" = a realistic situation ≤ 35 words, "question" ≤ 15 words, "options" = 3–4 options {text ≤ 12 words, correct (exactly one true), feedback ≤ 20 words}.`,
+          `  • scenario (applications): "situation" = an example or case described IN the text (≤ 35 words; never invent one), "question" ≤ 15 words, "options" = 3–4 options {text ≤ 12 words, correct (exactly one true), feedback ≤ 20 words}.`,
           `- "keyPoints": 2–3 takeaways, ≤ 12 words each, that ADD to the big idea (no repetition).`,
           `- "explanation": the complete explanation (3–6 sentences) for learners who ask "explain more". Keep every important fact from the text here.`,
-          `- "quiz": exactly ${QUESTIONS_PER_LESSON} multiple-choice questions testing understanding: prompt ≤ 25 words, 4 choices ≤ 12 words each, one correct ("answerIndex", 0-based), plausible wrong choices; "explanation" ≤ 25 words saying why, citing the page ("p. N").`,
-          `Only use facts from the chapter text — never invent data, numbers or examples. Write everything in ${language}.`,
+          `- "quiz": exactly ${QUESTIONS_PER_LESSON} multiple-choice questions testing understanding: prompt ≤ 25 words, 4 choices ≤ 12 words each, exactly ONE correct ("answerIndex", 0-based); wrong choices must be clearly false according to the text (never another true statement about the concept); "quote" = the sentence of the text, copied EXACTLY, that proves the right answer; "explanation" ≤ 25 words saying why, citing the page ("p. N").`,
+          `- "evidence": 1–5 sentences copied EXACTLY from the chapter text that everything you wrote for this concept is based on.`,
+          `Only use facts from the chapter text — never invent data, numbers, formulas or examples. Every number and formula you write must appear in the text exactly. Content is checked against the PDF: anything unsupported is removed. Write everything in ${language}.`,
         ].join("\n"),
         `<chapter title="${escapeAttr(chapter.title)}">\n${excerpt}\n</chapter>\n<concepts>\n${list}\n</concepts>`,
         lessonsSchema,
       );
-      return normalizeLessons(raw, chapter, input);
+      const lessons = normalizeLessons(raw, chapter, input);
+      return index ? repairQuizzes(lessons, chapter, excerpt, index, input, askJson, language) : lessons;
     }),
   );
 
   return { engine, chapters, lessons };
+}
+
+/* ----------------------------------------------------------- repair round */
+
+/**
+ * Concepts left with fewer than 2 verifiable questions get ONE more request, which lists exactly
+ * why the previous ones were rejected. Whatever is still unverifiable is removed later by grounding.
+ */
+async function repairQuizzes(
+  lessons: DraftLesson[],
+  chapter: DraftChapter,
+  excerpt: string,
+  index: DocIndex,
+  input: AnalysisInput,
+  askJson: AskJson,
+  language: string,
+): Promise<DraftLesson[]> {
+  const weak: Array<{ k: number; reasons: string[] }> = [];
+  lessons.forEach((lesson, k) => {
+    const concept = chapter.concepts[k];
+    const ctx = { title: concept.title, conceptScope: rangeScope(index, concept.pages.from, concept.pages.to), index, language: input.language };
+    const reasons: string[] = [];
+    let ok = 0;
+    for (const q of lesson.quiz) {
+      const v = checkQuestion(q, ctx);
+      if (v.ok) ok++;
+      else reasons.push(`"${q.prompt.slice(0, 80)}": ${v.why}`);
+    }
+    if (ok < 2) weak.push({ k, reasons });
+  });
+  if (weak.length === 0) return lessons;
+  try {
+    const raw = await askJson<{ quizzes: Array<{ conceptIndex: number; quiz: LessonsOut["lessons"][number]["quiz"] }> }>(
+      [
+        `You write multiple-choice questions for EDUVORA from a chapter of a course PDF. Previous questions were rejected by an automatic check against the PDF; the reasons are listed.`,
+        `For each concept listed, write ${QUESTIONS_PER_LESSON} new questions: exactly one right answer that the text states; wrong choices clearly false according to the text;`,
+        `"quote" = the sentence of the text, copied EXACTLY, that proves the right answer; numbers and formulas exactly as in the text. Write in ${language}.`,
+      ].join("\n"),
+      `<chapter>\n${excerpt}\n</chapter>\n<concepts>\n${weak
+        .map(({ k, reasons }) => `${k}. ${chapter.concepts[k].title}\n   rejected: ${reasons.join(" | ") || "no question"}`)
+        .join("\n")}\n</concepts>`,
+      repairSchema,
+    );
+    return lessons.map((lesson, k) => {
+      const fresh = raw.quizzes?.find((x) => x.conceptIndex === k);
+      if (!fresh || !weak.some((w) => w.k === k)) return lesson;
+      const extra = (fresh.quiz ?? [])
+        .map((q) => ({
+          prompt: clean(q.prompt, 300),
+          choices: (q.choices ?? []).map((c) => clean(c, 160)).filter(Boolean).slice(0, 4),
+          answerIndex: Number(q.answerIndex),
+          explanation: clean(q.explanation, 300),
+          evidence: q.quote ? { quote: clean(q.quote, 600), pages: chapter.concepts[k].pages } : undefined,
+        }))
+        .filter((q) => q.prompt && q.choices.length >= 2 && Number.isInteger(q.answerIndex));
+      return { ...lesson, quiz: [...lesson.quiz, ...extra] };
+    });
+  } catch (e) {
+    console.error("[eduvora] quiz repair request failed:", e);
+    return lessons;
+  }
 }
 
 /* --------------------------------------------------------------- schemas */
@@ -107,7 +189,7 @@ type Outline = {
     title: string;
     fromPage: number;
     toPage: number;
-    concepts: Array<{ title: string; summary: string; type: string; fromPage: number; toPage: number }>;
+    concepts: Array<{ title: string; summary: string; quote?: string; type: string; fromPage: number; toPage: number }>;
   }>;
 };
 
@@ -130,7 +212,8 @@ type LessonsOut = {
     activity: RawActivity;
     explanation: string;
     keyPoints: string[];
-    quiz: Array<{ prompt: string; choices: string[]; answerIndex: number; explanation: string }>;
+    evidence?: string[];
+    quiz: Array<{ prompt: string; choices: string[]; answerIndex: number; quote?: string; explanation: string }>;
   }>;
 };
 
@@ -152,13 +235,19 @@ const outlineSchema = obj({
       toPage: int,
       concepts: {
         type: "array",
-        items: obj({ title: str, summary: str, type: { type: "string", enum: CONCEPT_TYPES }, fromPage: int, toPage: int }),
+        items: obj({ title: str, summary: str, quote: str, type: { type: "string", enum: CONCEPT_TYPES }, fromPage: int, toPage: int }),
       },
     }),
   },
 });
 
 const strs = { type: "array", items: str };
+const repairSchema = obj({
+  quizzes: {
+    type: "array",
+    items: obj({ conceptIndex: int, quiz: { type: "array", items: obj({ prompt: str, choices: strs, answerIndex: int, quote: str, explanation: str }) } }),
+  },
+});
 /** One flat object for every activity kind: simpler for structured output than a union. */
 const activitySchema = obj({
   kind: { type: "string", enum: ["cards", "chain", "worked", "steps", "scenario"] },
@@ -181,7 +270,8 @@ const lessonsSchema = obj({
       activity: activitySchema,
       keyPoints: strs,
       explanation: str,
-      quiz: { type: "array", items: obj({ prompt: str, choices: strs, answerIndex: int, explanation: str }) },
+      evidence: strs,
+      quiz: { type: "array", items: obj({ prompt: str, choices: strs, answerIndex: int, quote: str, explanation: str }) },
     }),
   },
 });
@@ -207,6 +297,7 @@ function normalizeOutline(outline: Outline, pageCount: number): DraftChapter[] {
         .map((c) => ({
           title: clean(c.title, 120),
           summary: clean(c.summary, 600),
+          quote: clean(c.quote, 600) || undefined,
           type: (CONCEPT_TYPES as string[]).includes(c.type) ? (c.type as ConceptType) : "definition",
           pages: pageRange(c.fromPage, c.toPage, pageCount),
         }))
@@ -224,6 +315,7 @@ function normalizeLessons(raw: LessonsOut, chapter: DraftChapter, input: Analysi
         choices: (q.choices ?? []).map((c) => clean(c, 160)).filter(Boolean).slice(0, 4),
         answerIndex: Number(q.answerIndex),
         explanation: clean(q.explanation, 300),
+        evidence: q.quote ? { quote: clean(q.quote, 600), pages: concept.pages } : undefined,
       }))
       .filter((q) => q.prompt && q.choices.length >= 2 && Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.choices.length)
       .slice(0, QUESTIONS_PER_LESSON + 1);
@@ -251,6 +343,10 @@ function normalizeLessons(raw: LessonsOut, chapter: DraftChapter, input: Analysi
         .slice(0, 3),
       explanation: clean(found.explanation, 2000) || concept.summary,
       quiz,
+      evidence: [concept.quote, ...(found.evidence ?? [])]
+        .map((e) => clean(e, 600))
+        .filter(Boolean)
+        .map((quote) => ({ quote, pages: chapter.pages })),
     };
   });
 }

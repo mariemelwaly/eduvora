@@ -116,5 +116,13 @@
     "backStep": "Retour",
     "toWorld": "Voir dans votre monde"
   },
-  "worldLink": "Monde"
+  "worldLink": "Monde",
+  "verification": {
+    "verified": "Vérifié dans votre PDF",
+    "partialTitle": "Une partie du contenu généré a été retirée",
+    "partialBody": "{count, plural, one {# élément n’a pas été trouvé dans votre PDF et a été retiré.} other {# éléments n’ont pas été trouvés dans votre PDF et ont été retirés.}} Tout ce qui est affiché ici a été vérifié dans votre PDF.",
+    "unverifiedTitle": "Ce concept n’a pas pu être vérifié",
+    "unverifiedBody": "EDUVORA n’a pas pu vérifier la leçon générée dans votre PDF : seul le passage de votre PDF est affiché. Lisez {pages} dans votre PDF.",
+    "noQuiz": "Aucune question n’a pu être vérifiée pour ce concept : il n’a pas de quiz. Lisez {pages} dans votre PDF."
+  }
 }

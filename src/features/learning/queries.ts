@@ -56,16 +56,18 @@ export async function getLessonView(courseId: ID, conceptId: ID): Promise<Lesson
  */
 function toPublic(lesson: Lesson, concept: Concept): PublicLesson {
   const quiz = lesson.quiz.map(({ id, prompt, choices }) => ({ id, prompt, choices }));
-  if (lesson.version === 2 && lesson.bigIdea && lesson.activity) {
+  // v2 lessons may have no activity: grounding removes one it can't verify (the lesson skips that step).
+  if (lesson.version === 2 && lesson.bigIdea) {
     return {
       conceptId: lesson.conceptId,
       activityKind: lesson.activityKind,
       bigIdea: lesson.bigIdea,
-      activity: lesson.activity,
+      activity: lesson.activity ?? null,
       keyPoints: lesson.keyPoints,
       explanation: lesson.explanation,
       source: lesson.source && lesson.source.excerpt ? lesson.source : null,
       quiz,
+      verification: lesson.verification ?? null,
     };
   }
   const firstSentence = lesson.explanation.split(/(?<=[.!?؟])\s+/)[0] ?? concept.summary;
@@ -78,5 +80,6 @@ function toPublic(lesson: Lesson, concept: Concept): PublicLesson {
     explanation: lesson.explanation,
     source: null,
     quiz,
+    verification: null,
   };
 }

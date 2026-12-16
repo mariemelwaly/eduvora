@@ -11,7 +11,14 @@ import { pageRange, splitSentences, type Sentence } from "./text";
  */
 
 export type Example = { problem: string; steps: string[]; result: string; pages: PageRange; text: string };
-export type Exercise = { n: string; statement: string; answer: string | null; pages: PageRange };
+export type Exercise = {
+  n: string;
+  statement: string;
+  answer: string | null;
+  /** The solution entry exactly as printed ("Exercice 1 : 1/6."): the evidence for the answer. */
+  answerQuote: string | null;
+  pages: PageRange;
+};
 
 const SOLUTION_MARK = /^(?:solution|réponse|correction|answer|الحل|الجواب)\s*[:：]\s*/iu;
 const STEP_MARK = /^(?:step|étape|etape|الخطوة)\s*\d+\s*[:：.]/iu;
@@ -61,13 +68,13 @@ export function parseExample(blocks: PdfBlock[]): Example | null {
 /** Exercises of a practice section, each with its answer from the solutions part when present. */
 export function parseExercises(practice: Practice): Exercise[] {
   const split = (blocks: PdfBlock[]) => {
-    const out: Array<{ n: string; text: string; page: number }> = [];
+    const out: Array<{ n: string; text: string; raw: string; page: number }> = [];
     for (const b of blocks) {
       const marks = [...b.text.matchAll(EXERCISE_MARK)];
       marks.forEach((m, i) => {
         const start = (m.index ?? 0) + m[0].length;
         const end = i + 1 < marks.length ? marks[i + 1].index : b.text.length;
-        out.push({ n: m[1], text: b.text.slice(start, end).trim(), page: b.page });
+        out.push({ n: m[1], text: b.text.slice(start, end).trim(), raw: b.text.slice(m.index ?? 0, end).trim(), page: b.page });
       });
     }
     return out;
@@ -79,6 +86,7 @@ export function parseExercises(practice: Practice): Exercise[] {
       n: e.n,
       statement: e.text,
       answer: a ? a.text.replace(/[.。]\s*$/, "").trim() : null,
+      answerQuote: a ? a.raw : null,
       pages: pageRange(a ? [e.page, a.page] : [e.page]),
     };
   });

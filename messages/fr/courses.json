@@ -64,7 +64,31 @@
     "processingLive": "Cette page se met à jour toute seule à chaque étape terminée.",
     "processingStuck": "Recherche de mises à jour…",
     "exploreWorld": "Explorer le monde 3D",
-    "viewInWorld": "Voir dans le monde"
+    "viewInWorld": "Voir dans le monde",
+    "check": {
+      "title": "Vérifié dans votre PDF",
+      "intro": "Chaque affirmation et chaque question affichée par EDUVORA a été recherchée dans votre PDF. Voici le résultat de cette vérification.",
+      "verified": "{statements, plural, one {# affirmation} other {# affirmations}} et {questions, plural, one {# question de quiz} other {# questions de quiz}} ont été trouvées dans votre PDF.",
+      "rejected": "{count, plural, one {# élément généré n’a pas été trouvé dans votre PDF et a été retiré.} other {# éléments générés n’ont pas été trouvés dans votre PDF et ont été retirés.}}",
+      "corrected": "{count, plural, one {# référence de page a été corrigée.} other {# références de page ont été corrigées.}}",
+      "unverified": "{count, plural, one {# concept n’a pas pu être vérifié : seul son passage de votre PDF est affiché.} other {# concepts n’ont pas pu être vérifiés : seul leur passage de votre PDF est affiché.}}",
+      "unreadable": "{count, plural, one {La page {pages} est une image scannée : EDUVORA ne peut pas la lire. Lisez-la dans votre PDF.} other {Les pages {pages} sont des images scannées : EDUVORA ne peut pas les lire. Lisez-les dans votre PDF.}}",
+      "figures": "{count, plural, one {La page {pages} contient une image dont le contenu n’est pas dans les leçons : consultez-la dans votre PDF.} other {Les pages {pages} contiennent des images dont le contenu n’est pas dans les leçons : consultez-les dans votre PDF.}}",
+      "coverageTitle": "Non transformé en leçons",
+      "pages": "{count, plural, one {p. {pages}} other {p. {pages}}}",
+      "reason": {
+        "toc": "Table des matières",
+        "cover": "Page de couverture",
+        "not_analyzed": "Non analysé (PDF très long)",
+        "no_concept": "Aucun concept trouvé dans cette partie",
+        "exercise_no_answer": "Exercice sans réponse dans votre PDF (non utilisé en quiz)",
+        "exercise_unlinked": "Exercice non relié à un concept"
+      },
+      "status": {
+        "partial": "Partiellement vérifié",
+        "unverified": "Non vérifié"
+      }
+    }
   },
   "notFound": {
     "title": "Ce cours est introuvable",

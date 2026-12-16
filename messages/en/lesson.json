@@ -116,5 +116,13 @@
     "backStep": "Back",
     "toWorld": "See it in your world"
   },
-  "worldLink": "World"
+  "worldLink": "World",
+  "verification": {
+    "verified": "Checked against your PDF",
+    "partialTitle": "Some generated content was removed",
+    "partialBody": "{count, plural, one {# item couldn't be found in your PDF and was removed.} other {# items couldn't be found in your PDF and were removed.}} Everything shown here was checked against your PDF.",
+    "unverifiedTitle": "This concept couldn't be verified",
+    "unverifiedBody": "EDUVORA couldn't check its generated lesson against your PDF, so only the passage from your PDF is shown. Read {pages} in your PDF.",
+    "noQuiz": "No question could be verified for this concept, so it has no quiz. Read {pages} in your PDF."
+  }
 }

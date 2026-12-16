@@ -13,6 +13,7 @@ import {
   MasteryPill,
   PageRef,
   SampleLabel,
+  VerificationPill,
   conceptGlyph,
   masteryBar,
 } from "@/components/space/ConceptBits";
@@ -20,6 +21,7 @@ import { StatusPill } from "@/components/ui/StatusPill";
 import { chapterStates, type ChapterState } from "@/features/learning/path";
 import { cn } from "@/lib/cn";
 import { ProcessingWatcher } from "./ProcessingWatcher";
+import { SourceCheck } from "./SourceCheck";
 import { ScrollToHash } from "./ScrollToHash";
 import { processingSteps, type ConceptProgress, type Course, type ID } from "@/types/domain";
 
@@ -131,6 +133,8 @@ export async function ReadyCourse({
         </div>
       </section>
 
+      {!sample && <SourceCheck course={course} />}
+
       <section aria-labelledby="structure-title" className="grid gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="structure-title" className="font-display text-xl font-bold">
@@ -204,8 +208,9 @@ export async function ReadyCourse({
                           <div className="grid min-w-0 gap-1">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                               <ConceptTypeTag type={concept.type} />
+                              <VerificationPill status={concept.verification} />
                               <span className="text-xs text-ink-muted">
-                                {t("source")}: <PageRef pages={concept.sourcePages} />
+                                {t("source")}: <PageRef pages={concept.sourcePages} labels={course.analysis?.pageLabels} />
                               </span>
                             </div>
                             <h4 dir="auto" className="font-semibold">

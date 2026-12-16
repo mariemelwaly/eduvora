@@ -40,6 +40,8 @@ type Unit = { title: string; items: Item[]; examples: Example[]; fromHeading: bo
 export type OConcept = {
   title: string;
   summary: Sentence;
+  /** Verbatim evidence for the summary when the summary itself is a paraphrase (AI analysis). */
+  quote?: Sentence;
   type: ConceptType;
   pages: PageRange;
   /** Verbatim sentences of the concept, in order (examples excluded). */

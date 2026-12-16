@@ -28,6 +28,7 @@ export function LessonFlow({
   nextHref,
   courseHref,
   worldHref,
+  pagesLabel,
 }: {
   lesson: PublicLesson;
   courseId: string;
@@ -39,10 +40,14 @@ export function LessonFlow({
   courseHref: string;
   /** The Learning World, opened on this concept's station. */
   worldHref: string;
+  /** The concept's pages in the PDF, formatted ("p. 12"). */
+  pagesLabel: string;
 }) {
   const t = useTranslations("lesson");
   const space = useTranslations("space");
-  const steps: Step[] = ["idea", ...(lesson.activity ? (["explore"] as const) : []), "check", "recap"];
+  // No verified question → no quiz step (the recap says why).
+  const hasQuiz = lesson.quiz.length > 0;
+  const steps: Step[] = ["idea", ...(lesson.activity ? (["explore"] as const) : []), ...(hasQuiz ? (["check"] as const) : []), "recap"];
   const [index, setIndex] = useState(0);
   const [summary, setSummary] = useState<QuizSummary | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -156,6 +161,7 @@ export function LessonFlow({
         {step === "recap" && (
           <div key="recap" className="grid gap-5 motion-safe:animate-rise">
             <p className="font-display text-xl font-bold">{t("flow.recapTitle")}</p>
+            {!hasQuiz && <p className="rounded-md border border-butter bg-butter-wash p-3 text-sm">{t("verification.noQuiz", { pages: pagesLabel })}</p>}
             <ul className="grid gap-2">
               {[lesson.bigIdea, ...lesson.keyPoints].map((point, i) => (
                 <li key={i} className="flex items-start gap-3 rounded-md bg-sage-wash p-3">

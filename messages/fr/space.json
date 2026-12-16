@@ -69,5 +69,6 @@
   },
   "percent": "{value} %",
   "pageSingle": "p. {page}",
-  "pageRange": "p. {from}–{to}"
+  "pageRange": "p. {from}–{to}",
+  "pagePrinted": "p. {page} (numérotée {label})"
 }

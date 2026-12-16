@@ -69,5 +69,6 @@
   },
   "percent": "{value}٪",
   "pageSingle": "ص. {page}",
-  "pageRange": "ص. {from}–{to}"
+  "pageRange": "ص. {from}–{to}",
+  "pagePrinted": "ص. {page} (المطبوع {label})"
 }

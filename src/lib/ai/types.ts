@@ -22,6 +22,8 @@ export type DraftConcept = {
   summary: string;
   type: ConceptType;
   pages: PageRange;
+  /** The sentence of the PDF that defines the concept, as quoted by the AI (checked by grounding). */
+  quote?: string;
 };
 
 export type DraftChapter = {
@@ -37,17 +39,22 @@ export type DraftQuestion = {
   explanation: string;
   /** The passage that proves the right answer (required to pass grounding). */
   evidence?: Evidence;
+  /** How the question works, so grounding checks it the right way (absent = a statement question). */
+  kind?: "statement" | "term" | "order" | "cause" | "value";
 };
 
 export type DraftLesson = {
   activityKind: ActivityKind;
   bigIdea: string;
-  activity: LessonActivity;
+  /** null when no activity can be built honestly from the PDF (the lesson skips that step). */
+  activity: LessonActivity | null;
   keyPoints: string[];
   explanation: string;
   quiz: DraftQuestion[];
   /** The concept's own passage (verbatim), when the analyzer knows it exactly. */
   source?: Evidence;
+  /** Verbatim quotes the content is based on (AI analysis): what grounding checks paraphrases against. */
+  evidence?: Evidence[];
 };
 
 export type { CoverageNote } from "@/types/domain";

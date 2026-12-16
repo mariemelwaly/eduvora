@@ -64,7 +64,31 @@
     "processingLive": "This page updates by itself as each step finishes.",
     "processingStuck": "Checking for updates…",
     "exploreWorld": "Explore the 3D world",
-    "viewInWorld": "See in the world"
+    "viewInWorld": "See in the world",
+    "check": {
+      "title": "Checked against your PDF",
+      "intro": "Every statement and question EDUVORA shows was looked up in your PDF. Here is what that check found.",
+      "verified": "{statements, plural, one {# statement} other {# statements}} and {questions, plural, one {# quiz question} other {# quiz questions}} were found in your PDF.",
+      "rejected": "{count, plural, one {# generated item wasn't} other {# generated items weren't}} found in your PDF and {count, plural, one {was} other {were}} removed.",
+      "corrected": "{count, plural, one {# page reference was} other {# page references were}} corrected.",
+      "unverified": "{count, plural, one {# concept couldn't be checked: only its passage from your PDF is shown.} other {# concepts couldn't be checked: only their passage from your PDF is shown.}}",
+      "unreadable": "{count, plural, one {Page {pages} is a scanned image: EDUVORA can't read it. Read it in your PDF.} other {Pages {pages} are scanned images: EDUVORA can't read them. Read them in your PDF.}}",
+      "figures": "{count, plural, one {Page {pages} has a picture whose content isn't in the lessons: look at it in your PDF.} other {Pages {pages} have pictures whose content isn't in the lessons: look at them in your PDF.}}",
+      "coverageTitle": "Not turned into lessons",
+      "pages": "{count, plural, one {p. {pages}} other {pp. {pages}}}",
+      "reason": {
+        "toc": "Table of contents",
+        "cover": "Cover page",
+        "not_analyzed": "Not analyzed (very long PDF)",
+        "no_concept": "No concept found in this part",
+        "exercise_no_answer": "Exercise without an answer in your PDF (not used as a quiz)",
+        "exercise_unlinked": "Exercise not linked to a concept"
+      },
+      "status": {
+        "partial": "Partly verified",
+        "unverified": "Not verified"
+      }
+    }
   },
   "notFound": {
     "title": "We couldn't find this course",

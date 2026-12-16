@@ -36,12 +36,18 @@ function getClient() {
   return client;
 }
 
-const askGemini: AskJson = async <T,>(system: string, user: string, schema: Record<string, unknown>) => {
+const askGemini: AskJson = async <T,>(system: string, user: string, schema: Record<string, unknown>, attachment?: { pdf: Uint8Array }) => {
   const interaction = await getClient().interactions.create(
     {
       model: MODEL,
       system_instruction: system,
-      input: user,
+      // With pictures or scans, the PDF itself goes along (Gemini reads PDFs natively).
+      input: attachment
+        ? [
+            { type: "document", mime_type: "application/pdf", data: Buffer.from(attachment.pdf).toString("base64") },
+            { type: "text", text: user },
+          ]
+        : user,
       response_format: { type: "text", mime_type: "application/json", schema },
       generation_config: { thinking_level: "medium", max_output_tokens: 16000 },
       // Don't keep the course text on Google's side as a retrievable interaction.
@@ -58,6 +64,6 @@ const askGemini: AskJson = async <T,>(system: string, user: string, schema: Reco
   return JSON.parse(interaction.output_text) as T;
 };
 
-export function analyzeWithGemini(input: AnalysisInput, onStep: OnStep): Promise<AnalysisResult> {
-  return runAnalysis(input, onStep, askGemini, "gemini");
+export function analyzeWithGemini(input: AnalysisInput, onStep: OnStep, pdf?: Uint8Array): Promise<AnalysisResult> {
+  return runAnalysis(input, onStep, askGemini, "gemini", pdf);
 }

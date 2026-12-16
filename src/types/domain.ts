@@ -121,7 +121,17 @@ export type Concept = {
   summary: string;
   type: ConceptType;
   sourcePages: PageRange;
+  /** How its generated content was checked against the PDF. Absent on older and sample courses. */
+  verification?: ConceptVerification;
+  /** false when no question could be verified: the concept can't be mastered and never blocks the path. */
+  hasQuiz?: boolean;
 };
+
+/**
+ * verified: everything shown was found in the PDF · partial: some generated items were removed ·
+ * unverified: nothing generated could be checked; only the PDF passage (with its pages) is shown.
+ */
+export type ConceptVerification = "verified" | "partial" | "unverified";
 
 /* ---------------------------------------------------------------- lessons */
 
@@ -172,10 +182,13 @@ export type Lesson = {
   /** Verbatim passage from the PDF, shown on demand ("See it in your PDF"). */
   source?: { pages: PageRange; excerpt: string };
   quiz: QuizQuestion[];
+  /** Result of the grounding check (absent on lessons made before it existed). */
+  verification?: { status: ConceptVerification; removed: number };
 };
 
 /** What the browser receives: every v2 field filled in, and the quiz without answers. */
-export type PublicLesson = Omit<Lesson, "quiz" | "version" | "bigIdea" | "activity" | "source"> & {
+export type PublicLesson = Omit<Lesson, "quiz" | "version" | "bigIdea" | "activity" | "source" | "verification"> & {
+  verification: { status: ConceptVerification; removed: number } | null;
   bigIdea: string;
   activity: LessonActivity | null;
   source: { pages: PageRange; excerpt: string } | null;

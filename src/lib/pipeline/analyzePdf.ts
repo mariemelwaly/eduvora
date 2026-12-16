@@ -3,6 +3,10 @@ import { analyzeWithGemini, isGeminiConfigured } from "@/lib/ai/geminiAnalyzer";
 import { analyzeOffline } from "@/lib/ai/offline";
 import { findSourcePassage } from "@/lib/ai/textActivities";
 import type { AnalysisInput, AnalysisResult, CoverageNote, OnStep } from "@/lib/ai/types";
+import type { OConcept } from "@/lib/ai/offline/concepts";
+import { buildQuiz } from "@/lib/ai/offline/quiz";
+import { findQuote, indexDocument, rangeScope } from "@/lib/grounding/support";
+import { checkQuestion, groundResult, type Grounded } from "@/lib/grounding/validate";
 import { assertReadable, extractPdfDocument } from "@/lib/pdf/extract";
 import type { PdfDocument } from "@/lib/pdf/types";
 import type { Chapter, CourseAnalysisInfo, ID, LearningLanguage, Lesson } from "@/types/domain";
@@ -38,7 +42,8 @@ export type AnalyzedCourse = {
  */
 export async function analyzePdf(bytes: Uint8Array, opts: AnalyzeOptions): Promise<AnalyzedCourse> {
   const onStep = opts.onStep ?? (async () => {});
-  const document = await extractPdfDocument(bytes);
+  // pdf.js may take over (detach) the buffer it reads: keep the original for the AI.
+  const document = await extractPdfDocument(bytes.slice());
   assertReadable(document);
   await opts.onExtracted?.(document.pages.length);
 
@@ -51,7 +56,7 @@ export async function analyzePdf(bytes: Uint8Array, opts: AnalyzeOptions): Promi
   if (!useGemini) result = await analyzeOffline(input, onStep);
   else {
     try {
-      result = await analyzeWithGemini(input, onStep);
+      result = await analyzeWithGemini(input, onStep, bytes);
     } catch (e) {
       if (opts.fallback === false) throw e;
       console.error("[eduvora] Gemini analysis failed, using the offline analyzer:", e);
@@ -59,7 +64,18 @@ export async function analyzePdf(bytes: Uint8Array, opts: AnalyzeOptions): Promi
     }
   }
 
-  const { chapters, lessons } = toCourseContent(result, input.pages);
+  // Every result, whatever engine produced it, goes through the grounding check.
+  let grounded = groundResult(result, analyzed, opts.language);
+  if (grounded.result.chapters.length === 0) {
+    // Nothing verifiable at all: never a course with invented content, never an empty "ready" course.
+    if (result.engine !== "gemini" || opts.fallback === false) throw new Error("No content of the analysis could be verified against the PDF");
+    console.error("[eduvora] no AI content could be verified, using the offline analyzer");
+    result = await analyzeOffline(input, onStep);
+    grounded = groundResult(result, analyzed, opts.language);
+  }
+  if (result.engine === "gemini") addFallbackQuestions(grounded, analyzed, opts.language);
+  if (grounded.rejections.length) console.info(`[eduvora] grounding removed ${grounded.rejections.length} item(s):`, grounded.rejections.slice(0, 20));
+  const { chapters, lessons } = toCourseContent(grounded, input.pages);
   const pageLabels = Object.fromEntries(document.pages.filter((p) => p.label).map((p) => [String(p.page), p.label!]));
   return {
     document,
@@ -71,6 +87,7 @@ export async function analyzePdf(bytes: Uint8Array, opts: AnalyzeOptions): Promi
       pagesAnalyzed: analyzed.pages.length,
       pageLabels,
       coverage: [...(result.coverage ?? []), ...coverage],
+      grounding: grounded.summary,
     },
   };
 }
@@ -88,7 +105,7 @@ function limitPages(doc: PdfDocument): { analyzed: PdfDocument; coverage: Covera
 }
 
 /** Gives the analyzer's drafts stable ids: ch1…, k1…, q1…. */
-function toCourseContent(result: AnalysisResult, pages: string[]): { chapters: Chapter[]; lessons: Record<ID, Lesson> } {
+function toCourseContent({ result, verification, removed }: Grounded, pages: string[]): { chapters: Chapter[]; lessons: Record<ID, Lesson> } {
   const lessons: Record<ID, Lesson> = {};
   let conceptNo = 0;
   const chapters: Chapter[] = result.chapters.map((draft, c) => {
@@ -106,16 +123,69 @@ function toCourseContent(result: AnalysisResult, pages: string[]): { chapters: C
           activityKind: lesson.activityKind,
           version: 2,
           bigIdea: lesson.bigIdea,
-          activity: lesson.activity,
+          activity: lesson.activity ?? undefined,
           keyPoints: lesson.keyPoints,
           explanation: lesson.explanation,
           // Verbatim from the extracted PDF text (never model-written), for "See it in your PDF".
           source: lesson.source ? { pages: lesson.source.pages, excerpt: lesson.source.quote } : findSourcePassage(pages, concept.title, concept.pages),
           quiz: lesson.quiz.map((q, i) => ({ id: `q${i + 1}`, ...q })),
+          verification: { status: verification[c][k], removed: removed[c][k] },
         };
-        return { id, chapterId, title: concept.title, summary: concept.summary, type: concept.type, sourcePages: concept.pages };
+        return {
+          id,
+          chapterId,
+          title: concept.title,
+          summary: concept.summary,
+          type: concept.type,
+          sourcePages: concept.pages,
+          verification: verification[c][k],
+          ...(lesson.quiz.length === 0 && { hasQuiz: false }),
+        };
       }),
     };
   });
   return { chapters, lessons };
+}
+
+/**
+ * AI concepts left without any verifiable question: questions built from their VERIFIED content
+ * (summary + verified quote) by the offline quiz builder, then checked like any other question.
+ */
+function addFallbackQuestions(g: Grounded, doc: PdfDocument, language: LearningLanguage) {
+  const index = indexDocument(doc);
+  const adapters = g.result.chapters.map((ch, c) =>
+    ch.concepts.map((concept, k): OConcept => {
+      const lesson = g.result.lessons[c][k];
+      const quote = [...(lesson.evidence ?? []), lesson.source].find((e) => e && findQuote(e.quote, index).length);
+      return {
+        title: concept.title,
+        summary: { text: concept.summary, page: concept.pages.from },
+        quote: quote ? { text: quote.quote, page: quote.pages.from } : undefined,
+        type: concept.type,
+        pages: concept.pages,
+        passage: [{ text: concept.summary, page: concept.pages.from }],
+        definitions: [],
+        steps: null,
+        listItems: [],
+        formulas: [],
+        causes: [],
+        tables: [],
+        examples: [],
+        exercises: [],
+      };
+    }),
+  );
+  const all = adapters.flat();
+  g.result.chapters.forEach((ch, c) =>
+    ch.concepts.forEach((concept, k) => {
+      const lesson = g.result.lessons[c][k];
+      if (lesson.quiz.length > 0 || g.verification[c][k] === "unverified" || !adapters[c][k].quote) return;
+      const ctx = { title: concept.title, conceptScope: rangeScope(index, concept.pages.from, concept.pages.to), index, language };
+      for (const q of buildQuiz(adapters[c][k], adapters[c], all, language)) {
+        const v = checkQuestion(q, ctx);
+        if (v.ok) lesson.quiz.push(v.question);
+      }
+      g.summary.questions.verified += lesson.quiz.length;
+    }),
+  );
 }

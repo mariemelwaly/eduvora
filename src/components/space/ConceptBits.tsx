@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { GeoGlyph, type GlyphColor, type GlyphKind } from "@/components/ui/GeoGlyph";
 import { StatusPill, type PillTone } from "@/components/ui/StatusPill";
-import type { ConceptType, CourseStatus, MasteryStatus, PageRange } from "@/types/domain";
+import type { ConceptType, ConceptVerification, CourseStatus, MasteryStatus, PageRange } from "@/types/domain";
 
 /*
  * Small shared renderers for domain values, so every page shows them identically.
@@ -53,14 +53,27 @@ export async function CourseStatusPill({ status }: { status: CourseStatus }) {
   return <StatusPill tone={courseTone[status]}>{t(status)}</StatusPill>;
 }
 
-/** "p. 12" / "pp. 12–14" in the right language, digits kept LTR. */
-export async function PageRef({ pages }: { pages: PageRange }) {
+/**
+ * "p. 12" / "pp. 12–14" in the right language, digits kept LTR. With the course's printed page
+ * labels, a single page whose printed number differs says so: "p. 4 (printed 21)".
+ */
+export async function PageRef({ pages, labels }: { pages: PageRange; labels?: Record<string, string> }) {
   const t = await getTranslations("space");
+  const printed = labels?.[String(pages.from)];
   const text =
     pages.from === pages.to
-      ? t("pageSingle", { page: String(pages.from) })
+      ? printed && printed !== String(pages.from)
+        ? t("pagePrinted", { page: String(pages.from), label: printed })
+        : t("pageSingle", { page: String(pages.from) })
       : t("pageRange", { from: String(pages.from), to: String(pages.to) });
   return <bdi className="whitespace-nowrap">{text}</bdi>;
+}
+
+/** Shown only when a concept's generated content was NOT fully verified against the PDF. */
+export async function VerificationPill({ status }: { status: ConceptVerification | undefined }) {
+  if (!status || status === "verified") return null;
+  const t = await getTranslations("courses.detail.check.status");
+  return <StatusPill tone={status === "unverified" ? "coral" : "butter"}>{t(status)}</StatusPill>;
 }
 
 /** The "Sample data" label required on every demo progress element. */

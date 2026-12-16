@@ -9,6 +9,7 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Skeleton } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { GeoGlyph } from "@/components/ui/GeoGlyph";
+import { Notice } from "@/components/ui/Notice";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { ConceptTypeTag, MasteryPill, PageRef, conceptGlyph } from "@/components/space/ConceptBits";
 import { LessonFlow } from "@/components/lesson/LessonFlow";
@@ -89,11 +90,31 @@ async function LessonBody({ params }: Pick<Props, "params">) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted">
               <ConceptTypeTag type={concept.type} />
               <span>
-                {t("source")}: <PageRef pages={concept.sourcePages} />
+                {t("source")}: <PageRef pages={concept.sourcePages} labels={course.analysis?.pageLabels} />
               </span>
               {progress && <MasteryPill status={progress.status} />}
+              {lesson.verification?.status === "verified" && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
+                  <svg aria-hidden viewBox="0 0 20 20" className="size-4 text-sage">
+                    <circle cx="10" cy="10" r="8" fill="currentColor" />
+                    <path d="m6.5 10.3 2.3 2.2 4.7-4.8" fill="none" stroke="#142b25" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("verification.verified")}
+                </span>
+              )}
             </div>
           </div>
+
+          {lesson.verification?.status === "partial" && (
+            <Notice tone="warning" title={t("verification.partialTitle")}>
+              {t("verification.partialBody", { count: lesson.verification.removed })}
+            </Notice>
+          )}
+          {lesson.verification?.status === "unverified" && (
+            <Notice tone="error" title={t("verification.unverifiedTitle")}>
+              {t("verification.unverifiedBody", { pages: pageLabel(concept.sourcePages) })}
+            </Notice>
+          )}
 
           <LessonFlow
             key={concept.id}
@@ -105,6 +126,7 @@ async function LessonBody({ params }: Pick<Props, "params">) {
             nextHref={next ? routes.space.learn(course.id, next.id) : null}
             courseHref={courseHref}
             worldHref={routes.space.world(course.id, concept.id)}
+            pagesLabel={pageLabel(concept.sourcePages)}
           />
           </div>
         </Container>
