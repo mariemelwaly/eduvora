@@ -2,11 +2,11 @@
  * Upload rules — the ONLY place these values live.
  * UI copy, validation and (later) the backend all read from here.
  *
- * ⚠️ PROVISIONAL: 25 MB is a UI-side limit. Member 3 must confirm the real backend /
- * Supabase Storage limit before Phase 2b integration (see docs/CONTRACTS.md).
+ * ✅ CONFIRMED: 10 MB matches the backend (multer limit in backend/src/middleware/upload.ts)
+ * and the Supabase Storage bucket limit (backend/supabase/schema.sql). Change all three together.
  */
 export const uploadRules = {
-  maxFileSizeMB: 25,
+  maxFileSizeMB: 10,
   acceptedMimeTypes: ["application/pdf"],
   acceptedExtensions: [".pdf"],
 } as const;

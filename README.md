@@ -58,7 +58,7 @@ the path adapts to the learner's results.
 ### Known limitations
 
 - **No real accounts or saved data.** Everything in the space is fixed, read-only **sample data**, labelled "Sample data". The demo cookie is not authentication.
-- **No PDF analysis.** Upload only checks the file locally. The **25 MB limit is provisional** until Member 3 confirms the backend limit.
+- **No PDF analysis.** Upload only checks the file locally. The upload limit is **10 MB**, matching the backend.
 - **Lessons aren't built yet.** "Open in course" and "Go to concept" link to the concept on its course page. The interactive lessons come in Phase 3.
 - **Suggested activities are a draft.** The "Suggested activity" label uses a concept-type → activity mapping that the team hasn't confirmed (see `docs/CONTRACTS.md`).
 - **Unknown course URLs return HTTP 200.** They show the "course not found" page, but Next.js has already started sending the page, so the status is 200 rather than 404. A `noindex` tag is added automatically.
@@ -70,7 +70,7 @@ the path adapts to the learner's results.
 - **Member 3:**
   - Supabase authentication and the real data source;
   - the upload and analysis API (then enable Analyze);
-  - confirm the upload limit;
+  - ~~confirm the upload limit~~ done: 10 MB;
   - answer the open questions in `docs/CONTRACTS.md`.
 - **Member 2:** review concept types, station ids and the draft activity mapping before Phase 3.
 - **Member 1:**

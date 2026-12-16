@@ -39,9 +39,9 @@ The processing screen (Phase 2b) shows **only** these real states. It never show
 
 **For Member 3:** how will the UI receive updates: polling an API route, or Supabase Realtime on `processing_jobs`?
 
-## 4. Upload limits: ⚠️ provisional
+## 4. Upload limits: ✅ confirmed
 - PDF only (`application/pdf`, `.pdf`).
-- **25 MB is a provisional UI limit.** Member 3 must confirm the real backend and Supabase Storage limit before Phase 2b.
+- **10 MB**, confirmed by Member 3: it matches the backend upload limit and the Supabase Storage bucket limit.
 - Change it **only** in `src/config/upload.ts`. The interface text and validation read it from there.
 - `analysisAvailable` in that file stays `false` until the real upload and processing backend exists. The UI never fakes analysis.
 

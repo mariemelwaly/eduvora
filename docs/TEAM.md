@@ -77,7 +77,7 @@ page / component  →  src/features/*  (queries)  →  src/data/index.ts getData
 - The `"user"` case in `src/data/index.ts`: a Supabase-backed `LearningDataSource`.
 - Upload/analysis API; then set `analysisAvailable = true` in `src/config/upload.ts` and re-validate the
   file on the server with `validateCourseFile()` (`src/features/upload/rules.ts`).
-- Confirm the upload size limit (**25 MB is provisional**) and the open questions in `CONTRACTS.md`.
+- ~~Confirm the upload size limit~~ Done: **10 MB**, matching the backend. Still open: the questions in `CONTRACTS.md`.
 
 **Member 2 (3D):**
 - Review concept types, station ids and the **draft** concept-type → activity mapping
