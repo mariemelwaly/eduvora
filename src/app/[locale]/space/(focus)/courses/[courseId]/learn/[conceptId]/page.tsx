@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Skeleton } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { GeoGlyph } from "@/components/ui/GeoGlyph";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { ConceptTypeTag, MasteryPill, PageRef, conceptGlyph } from "@/components/space/ConceptBits";
 import { LessonFlow } from "@/components/lesson/LessonFlow";
@@ -56,9 +57,16 @@ async function LessonBody({ params }: Pick<Props, "params">) {
             {t("back")}
           </Link>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold">{course.title}</p>
-          <p className="shrink-0 text-xs font-semibold text-ink-muted">
+          <p className="hidden shrink-0 text-xs font-semibold text-ink-muted sm:block">
             {t("position", { index: String(position.index), total: String(position.total) })}
           </p>
+          <Link
+            href={routes.space.world(course.id, concept.id)}
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-paper px-3.5 text-xs font-semibold transition-colors hover:border-forest/40"
+          >
+            <GeoGlyph kind="diamond" color="sage" className="size-3.5" />
+            {t("worldLink")}
+          </Link>
         </Container>
         <ProgressBar
           value={(position.index / position.total) * 100}
@@ -96,6 +104,7 @@ async function LessonBody({ params }: Pick<Props, "params">) {
             sourceLabel={sourcePages ? pageLabel(sourcePages) : null}
             nextHref={next ? routes.space.learn(course.id, next.id) : null}
             courseHref={courseHref}
+            worldHref={routes.space.world(course.id, concept.id)}
           />
           </div>
         </Container>

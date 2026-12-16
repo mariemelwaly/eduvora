@@ -25,12 +25,39 @@
   "world": {
     "meta": "عالم التعلّم",
     "title": "عالم التعلّم",
-    "intro": "كل مفهوم في هذا الدرس محطة في مسارك. يدلّ شكلها على نوع المفهوم، ولونها على مدى إتقانك له.",
-    "hint": "اسحب للاستكشاف. اختر محطة لفتح درسها.",
+    "intro": "كل فصل من هذه الدورة حيٌّ في عالمك، وكل مفهوم محطة فيه.",
+    "hint": "اسحب للنظر حولك، ومرّر أو اقرص للتكبير. اختر فصلًا أو محطة.",
     "label": "خريطة ثلاثية الأبعاد لـ {count} محطة في {course}",
-    "stationsTitle": "المحطات",
     "recommended": "المقترح التالي",
-    "openStation": "افتح"
+    "loading": "جارٍ بناء عالمك…",
+    "courseProgress": "التقدّم في الدورة",
+    "overview": "كل الفصول",
+    "chapterShort": "الفصل {index}",
+    "chaptersNav": "الفصول",
+    "chapterState": {
+      "locked": "مقفل",
+      "available": "مفتوح",
+      "completed": "مكتمل"
+    },
+    "locked": "مقفل",
+    "lockedHint": "جرّب كل مفاهيم الفصل {index} لفتح هذا الفصل.",
+    "lockedHintFirst": "هذا الفصل غير مفتوح بعد.",
+    "goToChapter": "اذهب إلى الفصل {index}",
+    "progress": "أتقنت {mastered} من {total} مفاهيم",
+    "previousChapter": "الفصل السابق",
+    "nextChapter": "الفصل التالي",
+    "previousStation": "المحطة السابقة",
+    "nextStation": "المحطة التالية",
+    "backToOverview": "عرض العالم كاملًا",
+    "startLesson": "ابدأ الدرس",
+    "continueLesson": "تابع الدرس",
+    "reviewLesson": "راجع الدرس",
+    "openInCourse": "اعرضه في الدورة",
+    "sourceRef": "من ملف PDF الخاص بك",
+    "viewLabel": "طريقة العرض",
+    "view3d": "ثلاثي الأبعاد",
+    "viewMap": "خريطة",
+    "noWebgl": "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز: تشاهد الآن الخريطة."
   },
   "flow": {
     "steps": {
@@ -86,6 +113,8 @@
     "recapEmpty": "لقد استكشفت هذا المفهوم. هل أنت مستعد للمفهوم التالي؟",
     "quizDone": "متابعة",
     "continue": "متابعة",
-    "backStep": "رجوع"
-  }
+    "backStep": "رجوع",
+    "toWorld": "اعرضه في عالمك"
+  },
+  "worldLink": "العالم"
 }

@@ -27,6 +27,7 @@ export function LessonFlow({
   sourceLabel,
   nextHref,
   courseHref,
+  worldHref,
 }: {
   lesson: PublicLesson;
   courseId: string;
@@ -36,6 +37,8 @@ export function LessonFlow({
   sourceLabel: string | null;
   nextHref: string | null;
   courseHref: string;
+  /** The Learning World, opened on this concept's station. */
+  worldHref: string;
 }) {
   const t = useTranslations("lesson");
   const space = useTranslations("space");
@@ -62,18 +65,44 @@ export function LessonFlow({
     <div className="grid gap-6">
       {/* Step tracker: finished steps can be revisited. */}
       <nav aria-label={t("flow.stepOf", { index: String(index + 1), total: String(steps.length), name: t(`flow.steps.${step}`) })}>
-        <ol className="grid grid-flow-col gap-2">
+        <ol className="grid grid-flow-col items-start gap-2">
           {steps.map((s, i) => (
-            <li key={s}>
+            <li key={s} className="relative">
+              {i > 0 && (
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-4 h-0.5 w-[calc(100%-2.5rem)] -translate-y-1/2 rounded-full transition-colors duration-500 [inset-inline-end:calc(50%+1.25rem)]",
+                    i <= index ? "bg-sage" : "bg-forest/12",
+                  )}
+                />
+              )}
               <button
                 type="button"
                 onClick={() => go(i)}
                 disabled={i > index}
                 aria-current={i === index ? "step" : undefined}
-                className="group grid w-full gap-1.5 text-start disabled:cursor-default"
+                className="group grid w-full justify-items-center gap-1.5 text-center disabled:cursor-default"
               >
-                <span className={cn("h-1.5 rounded-full", i < index ? "bg-sage" : i === index ? "bg-forest" : "bg-forest/15")} />
-                <span className={cn("truncate text-xs font-semibold", i === index ? "text-forest" : "text-ink-muted")}>
+                <span
+                  className={cn(
+                    "grid size-8 place-items-center rounded-full border-2 text-xs font-bold transition-[background-color,border-color,color,transform] duration-300",
+                    i < index
+                      ? "border-sage bg-sage text-forest group-hover:scale-105"
+                      : i === index
+                        ? "border-forest bg-forest text-cream shadow-soft"
+                        : "border-forest/15 bg-paper text-ink-muted",
+                  )}
+                >
+                  {i < index ? (
+                    <svg aria-hidden viewBox="0 0 20 20" className="size-4">
+                      <path d="m5 10.5 3.2 3L15 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <span className={cn("max-w-full truncate text-xs font-semibold", i === index ? "text-forest" : "text-ink-muted")}>
                   {t(`flow.steps.${s}`)}
                 </span>
               </button>
@@ -164,6 +193,10 @@ export function LessonFlow({
                   {t("finish")}
                 </Link>
               )}
+              <Link href={worldHref} className={buttonClasses({ variant: "outline" })}>
+                <GeoGlyph kind="diamond" color="sage" className="size-4" />
+                <span>{t("flow.toWorld")}</span>
+              </Link>
             </div>
           </div>
         )}

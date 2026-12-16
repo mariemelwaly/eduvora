@@ -48,18 +48,53 @@ function CardsActivity({ cards }: { cards: Extract<LessonActivity, { kind: "card
       <Hint>{t("hint")}</Hint>
       <ul className="grid gap-3 sm:grid-cols-2">
         {cards.map((card, i) => (
-          <li key={i}>
+          <li key={i} className="perspective-[1200px]">
             <button
               type="button"
               aria-pressed={flipped[i]}
               onClick={() => flip(i)}
-              className={cn(
-                "grid min-h-36 w-full content-center gap-2 rounded-lg border p-5 text-start motion-safe:transition-colors",
-                flipped[i] ? "border-sage bg-sage-wash" : i === 0 ? "border-forest/30 bg-butter-wash" : "border-line bg-paper hover:border-forest/40",
-              )}
+              className="group/card grid h-full w-full text-start"
             >
-              {flipped[i] ? (
-                <>
+              <span
+                className={cn(
+                  "grid h-full transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out-expo",
+                  flipped[i] && "rotate-y-180",
+                )}
+              >
+                {/* Front: the term. */}
+                <span
+                  aria-hidden={flipped[i]}
+                  className={cn(
+                    "grid min-h-40 content-between gap-4 rounded-lg border p-5 backface-hidden [grid-area:1/1] motion-safe:transition-[border-color,box-shadow]",
+                    seen.has(i) ? "border-line bg-paper" : "border-forest/25 bg-butter-wash",
+                    "group-hover/card:border-forest/45 group-hover/card:shadow-soft",
+                  )}
+                >
+                  <span className="flex items-center justify-between gap-2 text-xs font-semibold text-ink-muted">
+                    <span className="tabular-nums">
+                      {i + 1}/{cards.length}
+                    </span>
+                    {seen.has(i) && (
+                      <svg aria-hidden viewBox="0 0 20 20" className="size-4 text-forest">
+                        <path d="m5 10.5 3.2 3L15 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <span dir="auto" className="font-display text-xl leading-snug font-bold">
+                    {card.term}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+                    <svg aria-hidden viewBox="0 0 20 20" className="size-3.5">
+                      <path d="M4 10a6 6 0 0 1 10.2-4.3M16 10a6 6 0 0 1-10.2 4.3M14.5 3v3h-3M5.5 17v-3h3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {t("front")}
+                  </span>
+                </span>
+                {/* Back: the meaning (+ example). */}
+                <span
+                  aria-hidden={!flipped[i]}
+                  className="grid min-h-40 content-center gap-2 rounded-lg border border-sage bg-sage-wash p-5 rotate-y-180 backface-hidden [grid-area:1/1]"
+                >
                   <span dir="auto" className="text-xs font-bold tracking-[0.08em] text-forest uppercase">
                     {card.term}
                   </span>
@@ -73,15 +108,8 @@ function CardsActivity({ cards }: { cards: Extract<LessonActivity, { kind: "card
                     </span>
                   )}
                   <span className="sr-only">{t("backSide")}</span>
-                </>
-              ) : (
-                <>
-                  <span dir="auto" className="font-display text-xl font-bold">
-                    {card.term}
-                  </span>
-                  <span className="text-xs font-semibold text-ink-muted">{t("front")}</span>
-                </>
-              )}
+                </span>
+              </span>
             </button>
           </li>
         ))}

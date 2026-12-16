@@ -24,13 +24,40 @@
   "sessionEnded": "Votre session de démo est terminée. Relancez la démo pour continuer.",
   "world": {
     "meta": "Monde d’apprentissage",
-    "title": "Monde d’apprentissage",
-    "intro": "Chaque concept du cours est une station de votre parcours. Sa forme indique le type de concept ; sa couleur, votre niveau de maîtrise.",
-    "hint": "Faites glisser pour explorer. Sélectionnez une station pour ouvrir sa leçon.",
+    "title": "Monde d'apprentissage",
+    "intro": "Chaque chapitre du cours est un quartier de votre monde, et chaque notion une station.",
+    "hint": "Faites glisser pour regarder autour, molette ou pincement pour zoomer. Choisissez un chapitre ou une station.",
     "label": "Carte 3D des {count} stations de {course}",
-    "stationsTitle": "Stations",
     "recommended": "Suggéré ensuite",
-    "openStation": "Ouvrir"
+    "loading": "Construction de votre monde…",
+    "courseProgress": "Progression du cours",
+    "overview": "Tous les chapitres",
+    "chapterShort": "Chapitre {index}",
+    "chaptersNav": "Chapitres",
+    "chapterState": {
+      "locked": "Verrouillé",
+      "available": "Ouvert",
+      "completed": "Terminé"
+    },
+    "locked": "Verrouillé",
+    "lockedHint": "Essayez chaque notion du chapitre {index} pour déverrouiller ce chapitre.",
+    "lockedHintFirst": "Ce chapitre n'est pas encore ouvert.",
+    "goToChapter": "Aller au chapitre {index}",
+    "progress": "{mastered} notions maîtrisées sur {total}",
+    "previousChapter": "Chapitre précédent",
+    "nextChapter": "Chapitre suivant",
+    "previousStation": "Station précédente",
+    "nextStation": "Station suivante",
+    "backToOverview": "Voir tout le monde",
+    "startLesson": "Commencer la leçon",
+    "continueLesson": "Continuer la leçon",
+    "reviewLesson": "Revoir la leçon",
+    "openInCourse": "Voir dans le cours",
+    "sourceRef": "Dans votre PDF",
+    "viewLabel": "Affichage",
+    "view3d": "3D",
+    "viewMap": "Carte",
+    "noWebgl": "La 3D n'est pas disponible sur cet appareil : vous voyez la carte."
   },
   "flow": {
     "steps": {
@@ -86,6 +113,8 @@
     "recapEmpty": "Vous avez exploré ce concept. Prêt pour le suivant ?",
     "quizDone": "Continuer",
     "continue": "Continuer",
-    "backStep": "Retour"
-  }
+    "backStep": "Retour",
+    "toWorld": "Voir dans votre monde"
+  },
+  "worldLink": "Monde"
 }

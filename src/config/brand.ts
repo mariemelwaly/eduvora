@@ -25,7 +25,8 @@ export const routes = {
     courses: "/space/courses",
     course: (id: string) => `/space/courses/${encodeURIComponent(id)}`,
     /** Focus-mode 3D Learning World of a course. */
-    world: (courseId: string) => `/space/courses/${encodeURIComponent(courseId)}/world`,
+    world: (courseId: string, stationId?: string) =>
+      `/space/courses/${encodeURIComponent(courseId)}/world${stationId ? `?station=${encodeURIComponent(stationId)}` : ""}`,
     /** Focus-mode lesson for one concept. */
     learn: (courseId: string, conceptId: string) =>
       `/space/courses/${encodeURIComponent(courseId)}/learn/${encodeURIComponent(conceptId)}`,

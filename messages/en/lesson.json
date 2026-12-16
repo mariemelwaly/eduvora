@@ -25,12 +25,39 @@
   "world": {
     "meta": "Learning world",
     "title": "Learning world",
-    "intro": "Every concept of this course is a station on your path. Its shape shows the kind of concept; its color, how well you know it.",
-    "hint": "Drag to look around. Select a station to open its lesson.",
+    "intro": "Every chapter of this course is a district of your world, and every concept a station on it.",
+    "hint": "Drag to look around, scroll or pinch to zoom. Select a chapter or a station.",
     "label": "3D map of the {count} stations of {course}",
-    "stationsTitle": "Stations",
     "recommended": "Suggested next",
-    "openStation": "Open"
+    "loading": "Building your world…",
+    "courseProgress": "Course progress",
+    "overview": "All chapters",
+    "chapterShort": "Chapter {index}",
+    "chaptersNav": "Chapters",
+    "chapterState": {
+      "locked": "Locked",
+      "available": "Open",
+      "completed": "Completed"
+    },
+    "locked": "Locked",
+    "lockedHint": "Try every concept of chapter {index} to unlock this chapter.",
+    "lockedHintFirst": "This chapter isn't open yet.",
+    "goToChapter": "Go to chapter {index}",
+    "progress": "{mastered} of {total} concepts mastered",
+    "previousChapter": "Previous chapter",
+    "nextChapter": "Next chapter",
+    "previousStation": "Previous station",
+    "nextStation": "Next station",
+    "backToOverview": "See the whole world",
+    "startLesson": "Start the lesson",
+    "continueLesson": "Continue the lesson",
+    "reviewLesson": "Review the lesson",
+    "openInCourse": "See it in the course",
+    "sourceRef": "From your PDF",
+    "viewLabel": "View",
+    "view3d": "3D",
+    "viewMap": "Map",
+    "noWebgl": "3D isn't available on this device: you're seeing the map view."
   },
   "flow": {
     "steps": {
@@ -86,6 +113,8 @@
     "recapEmpty": "You explored this concept. Ready for the next one?",
     "quizDone": "Continue",
     "continue": "Continue",
-    "backStep": "Back"
-  }
+    "backStep": "Back",
+    "toWorld": "See it in your world"
+  },
+  "worldLink": "World"
 }

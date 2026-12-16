@@ -6,12 +6,15 @@ export function ProgressBar({
   label,
   tone = "forest",
   size = "md",
+  surface = "light",
   className,
 }: {
   value: number;
   label: string;
   tone?: "forest" | "sage" | "butter" | "coral";
   size?: "sm" | "md";
+  /** "dark" on forest surfaces (lighter track). */
+  surface?: "light" | "dark";
   className?: string;
 }) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
@@ -23,7 +26,7 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={clamped}
-      className={cn("overflow-hidden rounded-full bg-forest/[0.08]", size === "sm" ? "h-1.5" : "h-2.5", className)}
+      className={cn("overflow-hidden rounded-full", surface === "dark" ? "bg-cream/12" : "bg-forest/[0.08]", size === "sm" ? "h-1.5" : "h-2.5", className)}
     >
       <div
         style={{ width: `${clamped}%` }}

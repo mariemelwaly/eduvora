@@ -13,7 +13,8 @@ export type RenderMode = "pending" | "3d" | "static";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 let webglSupport: boolean | undefined;
 
-function hasWebGL(): boolean {
+/** Cached WebGL probe (true when a WebGL context can be created). */
+export function hasWebGL(): boolean {
   if (webglSupport === undefined) {
     try {
       const canvas = document.createElement("canvas");

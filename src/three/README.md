@@ -48,9 +48,19 @@ The HTML chips over the hero ("Chapter 3 · p. 14", "Concept found", …) belong
 (`components/landing/Hero.tsx`), not to this folder. They use physical `left`/`right` because the
 scene does not mirror in Arabic.
 
-## Next: the Learning World
+## Learning World — `three/world/`
 
-Suggested home: `three/world/` with the same split (`index.ts`, `WorldVisual`, `WorldScene`, `WorldFallback`).
-Station ids and their glyph vocabulary are already defined in
-`components/landing/preview/stations.ts` (`discovery`, `visual`, `experiment`, `challenge`, `mastery`):
-reuse them so the 2D fallback and the 3D world stay in sync.
+Public entry: `import { WorldVisual } from "@/three/world"`; the HUD, details panel and routing live in
+`components/world/WorldExplorer.tsx` (this folder stays free of i18n and routing).
+
+| Piece | What it is |
+|---|---|
+| Chapter | Hexagonal floating platform. Rim = progress arc (sage; butter when completed). Centre = beacon whose column grows with mastery; a padlock when locked |
+| Station | One concept: pedestal + glyph. Shape = concept type, colour = mastery (cream/butter/sage/coral). Suggested next = pulsing butter ring + light beam; locked = ghosted wireframe |
+| Bridge | Stepping tiles to the next chapter; lit (sage, travelling spark) when that chapter is open |
+| Camera | drei `CameraControls`: overview → chapter → station flights; portrait screens look down the path. The view offset follows the details panel so the subject stays visible |
+| Labels | Plain DOM in the same React tree, projected each frame (`LabelProjector`). **Don't use drei `<Html>`**: its per-label React roots throw on unmount with React 19 |
+| Fallback | `WorldFallback` is an interactive 2D map (same layout, states and handlers). Shown without WebGL, if WebGL crashes (error boundary), by choice ("Map"), and by default with reduced motion |
+
+Locked / available / completed come from `features/learning/path.ts` (`chapterStates`). Layout: `layout.ts` (`worldLayout`),
+shared by the scene and the map. Deep link: `routes.space.world(courseId, conceptId)` opens the world on a station.
