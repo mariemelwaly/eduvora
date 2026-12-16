@@ -12,8 +12,24 @@ the path adapts to the learner's results.
 |---|---|
 | 1 · Setup, design system, i18n (EN / FR / AR + RTL), landing page with 3D hero | ✅ Done |
 | 2a · Personal learning space (frontend, demo mode) | ✅ Done — see below |
-| 2b · Real accounts (Supabase), PDF upload & analysis (Member 3) | ⏳ Not started |
-| 3 · Learning World and lessons in focus mode (Members 1 & 2) | ⏳ Not started |
+| 2b · PDF upload & AI analysis with real data (backend: Express + Gemini + Supabase) | ✅ Done — see "Real data" below |
+| 2b · Real user accounts (Supabase auth) | ⏳ Not started |
+| 3 · Learning World (3D) and lessons with quizzes in focus mode | ✅ First version — see "Real data" below |
+
+### Real data (backend connected)
+
+With `NEXT_PUBLIC_API_URL` set in `.env.local`, the space uses **real data** from the backend:
+
+- **Upload → Analyze** sends the PDF (and the chosen learning language) to the backend. A live status with
+  the elapsed time is shown while Gemini works (10–60 s, longer if the AI is busy), with friendly translated
+  errors for every backend error code. When it's done, the course's Learning World opens.
+- **Learning World** (`/space/courses/[id]/world`): each chapter is a 3D station, each concept a shape. Click a
+  shape (or a lesson in the list below it) to open the lesson. 2D fallback without WebGL / with reduced motion.
+- **Lesson** (`/space/courses/[id]/learn/[conceptId]`): the AI summary and a 3-question quiz with instant
+  feedback and explanations. 2 of 3 correct completes the concept (shown in the world and the list).
+- **My Courses, course pages, Overview, My Progress** read the backend on every request, so a refresh reloads
+  everything with `GET /api/documents/:id`.
+- Without `NEXT_PUBLIC_API_URL`, the app falls back to the read-only **sample data** (labelled "Sample data").
 
 ### Phase 2a: what works
 
@@ -57,9 +73,10 @@ the path adapts to the learner's results.
 
 ### Known limitations
 
-- **No real accounts or saved data.** Everything in the space is fixed, read-only **sample data**, labelled "Sample data". The demo cookie is not authentication.
-- **No PDF analysis.** Upload only checks the file locally. The upload limit is **10 MB**, matching the backend.
-- **Lessons aren't built yet.** "Open in course" and "Go to concept" link to the concept on its course page. The interactive lessons come in Phase 3.
+- **No real accounts yet.** Visitors enter as a **guest** (the same 2-hour cookie as the demo; not authentication). Every guest sees **all** courses on the backend, and anyone who knows a course id can open it.
+- **Progress is stored in the browser only.** Quiz results live in `localStorage`, so My Progress and the Overview don't count them yet (everything shows "Not started").
+- **No concept types or page numbers for real courses.** The backend doesn't generate them yet, so those labels are hidden (they still show in sample data). The course title comes from the file name.
+- **Upload limit:** 10 MB, matching the backend.
 - **Suggested activities are a draft.** The "Suggested activity" label uses a concept-type → activity mapping that the team hasn't confirmed (see `docs/CONTRACTS.md`).
 - **Unknown course URLs return HTTP 200.** They show the "course not found" page, but Next.js has already started sending the page, so the status is 200 rather than 404. A `noindex` tag is added automatically.
 - **The demo "processing" course never advances.** It's a fixed example of that state.
@@ -69,12 +86,13 @@ the path adapts to the learner's results.
 
 - **Member 3:**
   - Supabase authentication and the real data source;
-  - the upload and analysis API (then enable Analyze);
+  - ~~the upload and analysis API (then enable Analyze)~~ done;
+  - store progress, course titles, concept types and page numbers in the backend;
   - ~~confirm the upload limit~~ done: 10 MB;
   - answer the open questions in `docs/CONTRACTS.md`.
 - **Member 2:** review concept types, station ids and the draft activity mapping before Phase 3.
 - **Member 1:**
-  - focus-mode lessons (Phase 3);
+  - review the new focus-mode pages (Learning World, lesson, quiz);
   - make Settings editable once accounts exist;
   - add the browser and accessibility checks to the repository as an automated test suite.
 
@@ -85,8 +103,10 @@ npm install
 npm run dev        # http://localhost:3000  (frontend)
 ```
 
-Requires Node 20+. Copy `.env.example` to `.env.local` when backend phases begin.
-To explore the personal space, open **Log in → Continue with Demo Account**.
+Requires Node 20+. Copy `.env.example` to `.env.local` (it sets `NEXT_PUBLIC_API_URL=http://localhost:4000`)
+and start the backend too (see below) to use real data. Restart `npm run dev` after changing `.env.local`.
+To explore the personal space, open **Log in → Continue as a guest** (or **Continue with Demo Account**
+when no backend is configured).
 
 ## Backend (`backend/`)
 
@@ -98,7 +118,8 @@ A separate Node.js API (Express + TypeScript) lives in [`backend/`](backend/). I
 | Endpoint | What it does |
 |---|---|
 | `GET /api/health` | `{ "ok": true }` |
-| `POST /api/documents` | multipart field `file` = PDF (max **10 MB**, selectable text). Returns the lessons (10–60 s, up to ~5 min if Gemini is busy) |
+| `POST /api/documents` | multipart `file` = PDF (max **10 MB**, selectable text), optional `language`. Returns the lessons (10–60 s, up to ~5 min if Gemini is busy) |
+| `GET /api/documents` | Lists all documents (for My Courses) |
 | `GET /api/documents/:id` | Returns saved lessons again |
 
 ```bash
@@ -114,7 +135,7 @@ Database schema: [`backend/supabase/schema.sql`](backend/supabase/schema.sql).
 ## Stack
 
 Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
-three.js + React Three Fiber + Drei. Planned: Supabase, PDF.js, Claude / OpenAI.
+three.js + React Three Fiber + Drei. Backend: Express, Google Gemini, Supabase (database + Storage).
 
 ## Docs
 

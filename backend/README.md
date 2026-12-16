@@ -60,6 +60,8 @@ Base URL: `http://localhost:4000`
 
 ### `POST /api/documents` — upload a PDF and get lessons
 - Body: `multipart/form-data` with field **`file`** = the PDF (max 10 MB, must contain selectable text)
+- Optional field **`language`** = `en` | `fr` | `ar`: Gemini writes all lessons in that language
+  (without it, lessons use the PDF's own language)
 - ⏱ Usually takes **10–60 seconds** (Gemini is working). When Gemini's free tier is overloaded we
   retry automatically, so it can take **up to ~5 minutes**. Show a loading screen and don't set a short fetch timeout!
 - Returns **201** with the lessons:
@@ -111,16 +113,26 @@ if (!res.ok) throw new Error(data.error);   // show data.error to the user
 ### `GET /api/documents/:id` — load lessons again later
 Same JSON as above. Use the `documentId` from the upload (e.g. save it in the URL: `/world/<documentId>`).
 
-### Errors
-Every error returns `{ "error": "message you can show to the user" }`.
+### `GET /api/documents` — list all documents (newest first)
+```json
+{ "documents": [ { "documentId": "uuid", "fileName": "biology.pdf", "status": "ready",
+                   "createdAt": "2026-12-16T12:00:00.000Z", "chapterCount": 3, "conceptCount": 9 } ] }
+```
 
-| Status | When |
-|---|---|
-| 400 | No file, not a PDF, broken PDF, or file over 10 MB |
-| 404 | Document not found |
-| 422 | PDF has no readable text (scanned images) |
-| 503 | Gemini is busy (we already retried) — try again in a minute |
-| 500 | Unexpected server problem |
+### Errors
+Every error returns `{ "error": "English message", "code": "..." }`.
+Use **`code`** to show a translated message (the frontend does this in `src/components/upload/UploadForm.tsx`).
+
+| Status | `code` | When |
+|---|---|---|
+| 400 | `no_file` | No file in the form field `file` |
+| 400 | `not_pdf` | The file isn't a PDF |
+| 400 | `invalid_pdf` | Broken or password-protected PDF |
+| 400 | `file_too_large` | File over 10 MB |
+| 404 | `not_found` | Document (or route) not found |
+| 422 | `no_text_found` | PDF has no readable text (scanned images) |
+| 503 | `ai_busy` | Gemini is busy (we already retried) — try again in a minute |
+| 500 | `internal` | Unexpected server problem |
 
 ---
 

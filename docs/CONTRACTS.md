@@ -8,7 +8,8 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 | Domain types | `src/types/domain.ts` | All | 🟡 Draft: review by Members 2 & 3 |
 | Data source interface | `src/data/LearningDataSource.ts` | Member 1 ↔ Member 3 | 🟡 Draft: review by Member 3 |
 | Processing pipeline states | `processingSteps` in `domain.ts` | Member 3 | 🟡 Draft: review by Member 3 |
-| Upload limits | `src/config/upload.ts` | Member 3 | 🔴 **Awaiting confirmation by Member 3** |
+| Upload limits | `src/config/upload.ts` | Member 3 | 🟢 Confirmed: 10 MB |
+| Backend API (real data) | `backend/README.md`, `src/data/api/` | Member 3 | 🟡 Draft: v1 in use |
 | Concept types & station ids | `ConceptType` in `domain.ts`, `components/landing/preview/stations.ts` | Member 2 | 🟡 Draft: review by Member 2 |
 | Sessions & demo mode | `src/features/session/` | Member 1 ↔ Member 3 | 🟢 Approved (product owner) |
 | Suggested activity per concept (labels only) | `src/features/progress/suggestedActivity.ts` | Members 2 & 3 | 🟡 **Draft: not confirmed by the team** |
@@ -19,6 +20,9 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 - Ids are opaque strings. Dates are ISO-8601 in UTC.
 - Pages are **1-based and refer to the original PDF**. Every concept carries `sourcePages`, so all generated content can link back to the page it came from.
 - `Course` = `CourseSummary` + `chapters[]`, and each chapter holds its `concepts[]`.
+- **Changed for real data (Member 3, v0.1):** `Concept.type`, `Concept.sourcePages` and `Chapter.pages` may be `null`
+  (the backend doesn't produce them yet; the UI hides those labels). `Concept.quiz: QuizQuestion[]` was added
+  (`{ question, options, correctIndex, explanation }`; empty in sample data).
 - Progress is stored **per user, per concept**: `ConceptProgress.status` is `not_started | in_progress | mastered | needs_review`, with `masteryPercent` from 0 to 100.
 
 **Open questions for Member 3:**
@@ -32,6 +36,11 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 - `getCourse(id)` returns `null` for a course that doesn't exist or isn't the user's. The page then shows a 404, so it never reveals whether the course exists.
 - **Member 3** implements `SupabaseDataSource` in `src/data/supabase/` and wires it into `getDataSource()` for `session.kind === "user"`. No page code needs to change.
 
+### Data sources in use
+- `NEXT_PUBLIC_API_URL` set → `ApiDataSource` (`src/data/api/`): real courses from the backend, read on every request.
+  No accounts yet, so it's chosen for every session (guest/demo cookie). Progress methods return honest empty values.
+- Not set → `DemoDataSource` (sample data, labelled). `isDemo` now means "sample data is shown" (`source.kind === "demo"`).
+
 ## 3. Processing pipeline
 `uploading → extracting → identifying_chapters → analyzing_concepts → generating_activities → completed`, or `failed` with `failedStep` and `errorCode` (`unreadable_pdf | no_text_found | file_too_large | analysis_failed`).
 
@@ -43,7 +52,7 @@ The processing screen (Phase 2b) shows **only** these real states. It never show
 - PDF only (`application/pdf`, `.pdf`).
 - **10 MB**, confirmed by Member 3: it matches the backend upload limit and the Supabase Storage bucket limit.
 - Change it **only** in `src/config/upload.ts`. The interface text and validation read it from there.
-- `analysisAvailable` in that file stays `false` until the real upload and processing backend exists. The UI never fakes analysis.
+- `analysisAvailable` = `apiConfigured` (`src/config/api.ts`): Analyze works only with the real backend. The UI never fakes analysis.
 
 ## 5. Concept types & stations: for Member 2
 - `ConceptType`: `definition | relationship | calculation | procedure | application`.
