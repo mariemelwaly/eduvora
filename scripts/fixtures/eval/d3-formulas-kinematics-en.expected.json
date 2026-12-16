@@ -1,0 +1,145 @@
+{
+ "title": "Kinematics",
+ "language": "en",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    2,
+    "A car travelling at 5 m/s accelerates at 2 m/s² for 4 s."
+   ]
+  ],
+  "formulas": [
+   [
+    1,
+    "v̄ = Δx / Δt"
+   ],
+   [
+    1,
+    "a = (v − u) / t"
+   ],
+   [
+    1,
+    "m/s²"
+   ],
+   [
+    2,
+    "s = ut + ½at²"
+   ],
+   [
+    2,
+    "v² = u² + 2as"
+   ],
+   [
+    2,
+    "s = 5 × 4 + ½ × 2 × 4² = 20 + 16 = 36 m"
+   ],
+   [
+    3,
+    "t = √(2h / g)"
+   ]
+  ],
+  "noise": [
+   "— 1 —",
+   "PHYS 1 · Chapter"
+  ],
+  "printedLabels": {
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "tables": [],
+  "figurePages": [],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "Describing Motion",
+   1,
+   1
+  ],
+  [
+   "Equations of Motion",
+   2,
+   2
+  ],
+  [
+   "Free Fall",
+   3,
+   3
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Displacement",
+   "terms": [
+    "displacement"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Average velocity",
+   "terms": [
+    "velocity"
+   ],
+   "page": 1,
+   "types": [
+    "calculation",
+    "definition"
+   ]
+  },
+  {
+   "idea": "Acceleration",
+   "terms": [
+    "acceleration"
+   ],
+   "page": 1,
+   "types": [
+    "calculation",
+    "definition"
+   ]
+  },
+  {
+   "idea": "Equations of motion",
+   "terms": [
+    "equation"
+   ],
+   "page": 2,
+   "types": [
+    "calculation"
+   ]
+  },
+  {
+   "idea": "Free fall",
+   "terms": [
+    "free fall",
+    "fall"
+   ],
+   "page": 3,
+   "types": [
+    "definition",
+    "calculation"
+   ]
+  }
+ ],
+ "exercises": [],
+ "worked": [
+  {
+   "page": 2,
+   "results": [
+    "13 m/s",
+    "36 m"
+   ]
+  }
+ ],
+ "forbidden": [
+  "× 42",
+  "at2",
+  "v2 =",
+  "u = ?",
+  "PHYS 1"
+ ]
+}

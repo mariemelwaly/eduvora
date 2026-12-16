@@ -1,0 +1,171 @@
+{
+ "title": "Économie : l'offre et la demande",
+ "language": "fr",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    2,
+    "Le prix d'équilibre est le prix pour lequel la quantité demandée est égale à la quantité offerte."
+   ],
+   [
+    2,
+    "D'après le tableau 1, le prix d'équilibre est de 6 €/kg et la quantité échangée est de 40 kg."
+   ]
+  ],
+  "formulas": [],
+  "noise": [
+   "— 1 —",
+   "— 2 —",
+   "ECO 1 · Chapitre"
+  ],
+  "printedLabels": {
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "tables": [
+   {
+    "page": 1,
+    "rows": [
+     [
+      "Prix (€/kg)",
+      "Quantité demandée (kg)",
+      "Quantité offerte (kg)"
+     ],
+     [
+      "6",
+      "40",
+      "40"
+     ],
+     [
+      "10",
+      "15",
+      "70"
+     ]
+    ]
+   },
+   {
+    "page": 3,
+    "rows": [
+     [
+      "Pouvoir sur le prix",
+      "Aucun (preneur de prix)",
+      "Fort (faiseur de prix)"
+     ],
+     [
+      "Exemple",
+      "Marché du blé",
+      "Distribution d'eau locale"
+     ]
+    ]
+   }
+  ],
+  "figurePages": [
+   3
+  ],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "La demande et l'offre",
+   1,
+   2
+  ],
+  [
+   "Les structures de marché",
+   3,
+   3
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Demande",
+   "terms": [
+    "demande"
+   ],
+   "page": 1,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  },
+  {
+   "idea": "Offre",
+   "terms": [
+    "offre"
+   ],
+   "page": 1,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  },
+  {
+   "idea": "Prix d'équilibre",
+   "terms": [
+    "équilibre"
+   ],
+   "page": 2,
+   "types": [
+    "definition",
+    "calculation"
+   ]
+  },
+  {
+   "idea": "Excédent / pénurie",
+   "terms": [
+    "excédent",
+    "pénurie"
+   ],
+   "page": 2,
+   "types": [
+    "relationship",
+    "definition"
+   ]
+  },
+  {
+   "idea": "Structure de marché",
+   "terms": [
+    "structure"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Concurrence parfaite / monopole",
+   "terms": [
+    "monopole",
+    "concurrence parfaite"
+   ],
+   "page": 3,
+   "types": [
+    "definition",
+    "application"
+   ]
+  },
+  {
+   "idea": "Élasticité-prix",
+   "terms": [
+    "élasticité"
+   ],
+   "page": 3,
+   "types": [
+    "definition",
+    "calculation"
+   ]
+  }
+ ],
+ "exercises": [],
+ "worked": [],
+ "forbidden": [
+  "Critère Concurrence parfaite Monopole Nombre",
+  "Prix (€) Offre",
+  "ECO 1"
+ ],
+ "reportedUnreadable": [
+  3
+ ]
+}

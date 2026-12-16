@@ -1,0 +1,30 @@
+{
+ "file": "d5-scanned-cells-en.pdf",
+ "language": "en",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": null,
+   "text": "",
+   "imageOnlyText": [
+    "Chapter 1 The Cell\nA cell is the smallest unit of life that can carry out all the processes of a living organism. Every living thing is made of one or more cells.\n1.1 Cell theory\nCell theory is the scientific principle that describes the properties of cells. It has three parts:\n1. All living organisms are composed of one or more cells.\n2. The cell is the basic unit of structure and organization in organisms.\n3. All cells arise from pre-existing cells.\n1.2 Prokaryotes and eukaryotes\nProkaryotic cells have no nucleus; their DNA floats in a region called the nucleoid. Bacteria are prokaryotes. Eukaryotic cells keep their DNA inside a membrane-bound nucleus. Plants, animals and fungi are eukaryotes. Eukaryotic cells are typically 10 to 100 micrometres across, while prokaryotic cells are usually 1 to 5 micrometres."
+   ]
+  },
+  {
+   "page": 2,
+   "printedLabel": null,
+   "text": "",
+   "imageOnlyText": [
+    "1.3 Organelles\nThe nucleus is the organelle that stores the cell's genetic material and controls gene expression.\nMitochondria are the organelles that produce most of the cell's ATP through cellular respiration. A muscle cell can contain thousands of mitochondria because it needs a lot of energy.\nRibosomes are small structures that build proteins by reading messenger RNA. They are found in all cells, including prokaryotes.\nChloroplasts are organelles found only in plant cells and algae; they capture light energy for photosynthesis."
+   ]
+  },
+  {
+   "page": 3,
+   "printedLabel": null,
+   "text": "",
+   "imageOnlyText": [
+    "Chapter 2 Membrane Transport\nDiffusion is the movement of particles from a region of high concentration to a region of low concentration. It does not require energy.\nOsmosis is the diffusion of water across a selectively permeable membrane. Water moves toward the side with the higher solute concentration. As a result, a red blood cell placed in pure water swells and can burst.\nActive transport moves substances against their concentration gradient. It requires energy in the form of ATP, supplied by the mitochondria. The sodium-potassium pump is an example of active transport."
+   ]
+  }
+ ]
+}

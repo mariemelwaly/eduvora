@@ -1,0 +1,24 @@
+{
+ "file": "d4-exercices-probabilites-fr.pdf",
+ "language": "fr",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": "1",
+   "text": "Chapitre 1 Notions de base\nUne expérience aléatoire est une expérience dont on ne peut pas prévoir le résultat avec certitude, comme lancer un dé.\nL'univers, noté Ω, est l'ensemble de tous les résultats possibles. Pour un dé à six faces, Ω = {1, 2, 3, 4, 5, 6}.\nLorsque tous les résultats sont équiprobables, la probabilité d'un événement A est :\nP(A) = nombre de cas favorables / nombre de cas possibles\nExemple 1\nOn lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre pair ?\nSolution : les cas favorables sont 2, 4 et 6, soit 3 cas sur 6. Donc P(pair) = 3/6 = 1/2.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 2,
+   "printedLabel": "2",
+   "text": "Chapitre 2 Règles de calcul\nL'événement contraire de A, noté Ā, est réalisé quand A ne l'est pas. On a P(Ā) = 1 − P(A).\nDeux événements A et B sont indépendants si la réalisation de l'un ne change pas la probabilité de l'autre. Dans ce cas, P(A et B) = P(A) × P(B).\nExemple 2\nOn lance deux pièces équilibrées. Les lancers sont indépendants, donc P(deux faces) = 1/2 × 1/2 = 1/4.\nExemple 3\nLa probabilité qu'il pleuve demain est 0,3. La probabilité qu'il ne pleuve pas est donc 1 − 0,3 = 0,7.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 3,
+   "printedLabel": "3",
+   "text": "Exercices\nExercice 1. On lance un dé équilibré. Calculer la probabilité d'obtenir un 5.\nExercice 2. Une urne contient 3 boules rouges et 7 boules bleues. On tire une boule au hasard. Calculer la probabilité de tirer une boule rouge.\nExercice 3. On lance un dé puis une pièce. Calculer la probabilité d'obtenir un 6 et pile.\nCorrigés\nExercice 1 : 1/6. Exercice 2 : 3/10 = 0,3. Exercice 3 : 1/6 × 1/2 = 1/12.",
+   "imageOnlyText": []
+  }
+ ]
+}

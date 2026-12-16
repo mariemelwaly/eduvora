@@ -1,0 +1,26 @@
+{
+ "file": "d2-tables-economie-fr.pdf",
+ "language": "fr",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": "1",
+   "text": "Chapitre 1 La demande et l'offre\nLa demande est la quantité d'un bien que les consommateurs souhaitent acheter à chaque prix. Quand le prix augmente, la quantité demandée diminue : c'est la loi de la demande.\nL'offre est la quantité d'un bien que les producteurs souhaitent vendre à chaque prix. Quand le prix augmente, la quantité offerte augmente.\nLe tableau 1 donne la demande et l'offre de pommes sur un marché local.\nPrix (€/kg) | Quantité demandée (kg) | Quantité offerte (kg)\n2 | 80 | 10\n4 | 60 | 25\n6 | 40 | 40\n8 | 25 | 55\n10 | 15 | 70\nTableau 1 — Demande et offre de pommes.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 2,
+   "printedLabel": "2",
+   "text": "1.1 L'équilibre du marché\nLe prix d'équilibre est le prix pour lequel la quantité demandée est égale à la quantité offerte. D'après le tableau 1, le prix d'équilibre est de 6 €/kg et la quantité échangée est de 40 kg.\nPrix (€)\nOffre\nÉquilibre (6 € ; 40 kg)\nDemande\nQuantité (kg)\nFigure 1 — Les courbes d'offre et de demande se coupent au point d'équilibre.\nSi le prix est supérieur au prix d'équilibre, il y a un excédent d'offre : les producteurs ne vendent pas tout et le prix baisse. Si le prix est inférieur, il y a une pénurie et le prix monte.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 3,
+   "printedLabel": "3",
+   "text": "Chapitre 2 Les structures de marché\nUne structure de marché décrit le nombre d'entreprises et leur pouvoir sur le prix. Le tableau 2 compare deux structures.\nCritère | Concurrence parfaite | Monopole\nNombre de vendeurs | Très nombreux | Un seul\nPouvoir sur le prix | Aucun (preneur de prix) | Fort (faiseur de prix)\nBarrières à l'entrée | Aucune | Très élevées\nExemple | Marché du blé | Distribution d'eau locale\nTableau 2 — Concurrence parfaite et monopole.\nL'élasticité-prix de la demande mesure la sensibilité de la demande au prix. Sa définition est donnée par la figure 2.\nÉlasticité-prix = variation en % de la quantité demandée / variation en % du prix\nSi |élasticité| > 1, la demande est élastique.\nFigure 2 — Formule de l'élasticité-prix.",
+   "imageOnlyText": [
+    "Élasticité-prix = variation en % de la quantité demandée / variation en % du prix\nSi |élasticité| > 1, la demande est élastique."
+   ]
+  }
+ ]
+}

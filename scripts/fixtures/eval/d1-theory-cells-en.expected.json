@@ -1,0 +1,203 @@
+{
+ "title": "Introduction to Cell Biology",
+ "language": "en",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    3,
+    "Prokaryotic cells have no nucleus; their DNA floats in a region called the nucleoid."
+   ],
+   [
+    4,
+    "The nucleus is the organelle that stores the cell's genetic material and controls gene expression."
+   ],
+   [
+    4,
+    "Mitochondria are the organelles that produce most of the cell's ATP through cellular respiration."
+   ],
+   [
+    4,
+    "Ribosomes are small structures that build proteins by reading messenger RNA."
+   ],
+   [
+    4,
+    "Chloroplasts are organelles found only in plant cells and algae; they capture light energy for photosynthesis."
+   ],
+   [
+    6,
+    "Telophase: two new nuclei form around the separated chromosomes."
+   ]
+  ],
+  "formulas": [],
+  "noise": [
+   "— 21 —",
+   "— 22 —",
+   "BIO 101 · Chapter"
+  ],
+  "printedLabels": {
+   "3": "21",
+   "4": "22",
+   "6": "24"
+  },
+  "tables": [],
+  "figurePages": [],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "The Cell",
+   3,
+   4
+  ],
+  [
+   "Membrane Transport",
+   5,
+   5
+  ],
+  [
+   "Cell Division",
+   6,
+   6
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Cell",
+   "terms": [
+    "cell"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Cell theory",
+   "terms": [
+    "cell theory"
+   ],
+   "page": 3,
+   "types": [
+    "definition",
+    "procedure"
+   ]
+  },
+  {
+   "idea": "Prokaryotes / eukaryotes",
+   "terms": [
+    "prokaryot",
+    "eukaryot"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Nucleus",
+   "terms": [
+    "nucleus"
+   ],
+   "page": 4,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Mitochondria",
+   "terms": [
+    "mitochondri"
+   ],
+   "page": 4,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Ribosomes",
+   "terms": [
+    "ribosome"
+   ],
+   "page": 4,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Chloroplasts",
+   "terms": [
+    "chloroplast"
+   ],
+   "page": 4,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Diffusion",
+   "terms": [
+    "diffusion"
+   ],
+   "page": 5,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  },
+  {
+   "idea": "Osmosis",
+   "terms": [
+    "osmosis"
+   ],
+   "page": 5,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  },
+  {
+   "idea": "Active transport",
+   "terms": [
+    "active transport"
+   ],
+   "page": 5,
+   "types": [
+    "definition",
+    "relationship",
+    "application"
+   ]
+  },
+  {
+   "idea": "Mitosis",
+   "terms": [
+    "mitosis"
+   ],
+   "page": 6,
+   "types": [
+    "procedure"
+   ]
+  },
+  {
+   "idea": "Meiosis",
+   "terms": [
+    "meiosis"
+   ],
+   "page": 6,
+   "types": [
+    "definition"
+   ]
+  }
+ ],
+ "exercises": [],
+ "worked": [],
+ "forbidden": [
+  "stores the proteins",
+  "proteins by reading messenger RNA. They cell",
+  "— 21",
+  "— 22",
+  "— 23",
+  "— 24",
+  "BIO 101"
+ ]
+}

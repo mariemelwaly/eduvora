@@ -1,0 +1,24 @@
+{
+ "file": "d3-formulas-kinematics-en.pdf",
+ "language": "en",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": "1",
+   "text": "Chapter 1 Describing Motion\nDisplacement is the change in position of an object, measured in metres (m). Unlike distance, displacement has a direction.\nAverage velocity is the displacement divided by the time taken:\nv̄ = Δx / Δt\nAcceleration is the rate of change of velocity, measured in metres per second squared (m/s²):\na = (v − u) / t\nwhere u is the initial velocity, v the final velocity and t the time.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 2,
+   "printedLabel": "2",
+   "text": "Chapter 2 Equations of Motion\nFor an object moving with constant acceleration, three equations link u, v, a, t and the displacement s:\n(1) v = u + at\n(2) s = ut + ½at²\n(3) v² = u² + 2as\nEquation (3) is useful when the time is not known. These equations are only valid when the acceleration is constant.\n2.1 Worked example\nA car travelling at 5 m/s accelerates at 2 m/s² for 4 s. Find its final velocity and the distance covered.\nStep 1: Using equation (1), v = 5 + 2 × 4 = 13 m/s.\nStep 2: Using equation (2), s = 5 × 4 + ½ × 2 × 4² = 20 + 16 = 36 m.\nAnswer: the final velocity is 13 m/s and the car covers 36 m.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 3,
+   "printedLabel": "3",
+   "text": "Chapter 3 Free Fall\nAn object in free fall moves only under the influence of gravity. Near the Earth's surface its acceleration is g ≈ 9.8 m/s², directed downwards.\nFor an object dropped from rest (u = 0), the time to fall a height h is:\nt = √(2h / g)\nFor example, a stone dropped from a height of 20 m takes t = √(2 × 20 / 9.8) ≈ 2.0 s to reach the ground. Air resistance is ignored in this model.",
+   "imageOnlyText": []
+  }
+ ]
+}

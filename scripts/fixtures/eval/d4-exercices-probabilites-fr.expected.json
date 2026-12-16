@@ -1,0 +1,142 @@
+{
+ "title": "Probabilités : notions de base",
+ "language": "fr",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    2,
+    "L'événement contraire de A, noté Ā, est réalisé quand A ne l'est pas."
+   ]
+  ],
+  "formulas": [
+   [
+    1,
+    "P(A) = nombre de cas favorables / nombre de cas possibles"
+   ],
+   [
+    2,
+    "P(Ā) = 1 − P(A)"
+   ],
+   [
+    2,
+    "P(A et B) = P(A) × P(B)"
+   ]
+  ],
+  "noise": [
+   "— 1 —",
+   "MATH 2 ·"
+  ],
+  "printedLabels": {
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "tables": [],
+  "figurePages": [],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "Notions de base",
+   1,
+   1
+  ],
+  [
+   "Règles de calcul",
+   2,
+   2
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Expérience aléatoire",
+   "terms": [
+    "expérience aléatoire"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Univers",
+   "terms": [
+    "univers"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Probabilité d'un événement",
+   "terms": [
+    "probabilité"
+   ],
+   "page": 1,
+   "types": [
+    "calculation"
+   ]
+  },
+  {
+   "idea": "Événement contraire",
+   "terms": [
+    "contraire"
+   ],
+   "page": 2,
+   "types": [
+    "calculation",
+    "definition"
+   ]
+  },
+  {
+   "idea": "Événements indépendants",
+   "terms": [
+    "indépendant"
+   ],
+   "page": 2,
+   "types": [
+    "calculation",
+    "definition"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "statement": "probabilité d'obtenir un 5",
+   "answer": "1/6"
+  },
+  {
+   "statement": "tirer une boule rouge",
+   "answer": "3/10"
+  },
+  {
+   "statement": "obtenir un 6 et pile",
+   "answer": "1/12"
+  }
+ ],
+ "worked": [
+  {
+   "page": 1,
+   "results": [
+    "1/2"
+   ]
+  },
+  {
+   "page": 2,
+   "results": [
+    "1/4"
+   ]
+  },
+  {
+   "page": 2,
+   "results": [
+    "0,7"
+   ]
+  }
+ ],
+ "forbidden": [
+  "MATH 2"
+ ]
+}

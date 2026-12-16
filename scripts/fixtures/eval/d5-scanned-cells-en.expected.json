@@ -1,0 +1,24 @@
+{
+ "title": "Cell Biology (scanned)",
+ "language": "en",
+ "kind": "scanned",
+ "extraction": {
+  "sentences": [],
+  "formulas": [],
+  "noise": [],
+  "printedLabels": {},
+  "tables": [],
+  "figurePages": [],
+  "scannedPages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [],
+ "concepts": [],
+ "exercises": [],
+ "worked": [],
+ "forbidden": [],
+ "expectFailure": "no_text_found"
+}
