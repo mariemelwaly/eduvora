@@ -2,11 +2,12 @@
 // Run: npm run test:retry
 import { DEFAULT_RETRY_OPTIONS, withModelFallback, type RetryOptions } from "../src/services/retry";
 
-type Step = number | "ok" | "timeout" | "badjson"; // number = HTTP status error
+type Step = number | "ok" | "timeout" | "badjson" | "daily"; // number = HTTP status error; daily = 429 daily quota
 
 function fakeError(step: Step): Error {
   if (step === "timeout") return Object.assign(new Error("The operation was aborted"), { name: "AbortError" });
   if (step === "badjson") return new SyntaxError("Unexpected token");
+  if (step === "daily") return Object.assign(new Error("quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"), { status: 429 });
   return Object.assign(new Error(`HTTP ${step}`), { status: step as number });
 }
 
@@ -97,6 +98,11 @@ async function main() {
   const s8 = await scenario("bad request", [A, B], { [A]: [400] });
   console.log(s8);
   check(s8.result.startsWith("FAILED") && s8.calls.length === 1, "400 → stops without useless retries");
+
+  // 9) Daily quota used up (429 "PerDay") → next model at once, no useless waits.
+  const s9 = await scenario("daily quota", [A, B], { [A]: ["daily"], [B]: ["ok"] });
+  console.log(s9);
+  check(s9.result === `SUCCESS with ${B}` && s9.waits.length === 0 && s9.calls.length === 2, "daily quota → next model, no waiting");
 }
 
 main();

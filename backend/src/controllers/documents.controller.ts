@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
 import { HttpError } from "../middleware/errorHandler";
-import { extractPdfText } from "../services/pdf.service";
+import { extractPdf } from "../services/pdf.service";
+import { cleanPlan } from "../services/lessonCleaner";
 import { uploadPdfToStorage } from "../services/storage.service";
 import { generateLessons } from "../services/gemini.service";
 import { LESSON_LANGUAGES, type LessonLanguage } from "../prompts/lessonPrompt";
@@ -26,9 +27,10 @@ export async function uploadDocument(req: Request, res: Response) {
   const language = readLanguage(req.body?.language);
 
   // 1) Read the text first. If the PDF is bad, we stop before saving anything.
-  const { text, pages, truncated } = await extractPdfText(file.buffer);
+  const pdf = await extractPdf(file.buffer);
   console.log(
-    `PDF "${file.originalname}": ${pages} pages, ${text.length} chars${truncated ? " (truncated)" : ""}` +
+    `PDF "${file.originalname}": ${pdf.pageCount} pages, ${pdf.chars} chars` +
+      (pdf.truncated ? ` (only the first ${pdf.analyzedPages} pages are analyzed)` : "") +
       (language ? `, lessons in ${language}` : ""),
   );
 
@@ -38,10 +40,11 @@ export async function uploadDocument(req: Request, res: Response) {
   try {
     // 3) Keep the original PDF in Supabase Storage.
     const storagePath = await uploadPdfToStorage(documentId, file.buffer);
-    await updateDocument(documentId, { storage_path: storagePath });
+    await updateDocument(documentId, { storage_path: storagePath, page_count: pdf.pageCount });
 
-    // 4) Ask Gemini to build chapters, concepts and quizzes.
-    const plan = await generateLessons(text, language);
+    // 4) Ask Gemini to build chapters, concepts, step-by-step lessons and quizzes,
+    //    then clean the answer (pages, activities, quotes checked against the PDF).
+    const plan = cleanPlan(await generateLessons(pdf.text, language), pdf.pages);
 
     // 5) Save the lessons and mark the document as ready.
     await saveLessons(documentId, plan);

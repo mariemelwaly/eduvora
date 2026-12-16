@@ -1,9 +1,10 @@
 # EDUVORA Backend
 
-Turns a student's PDF into lessons (chapters → concepts → quizzes) using Google Gemini,
-saves them in Supabase, and serves them as JSON to the 3D frontend.
+Turns a student's PDF into step-by-step lessons (chapters → concepts → big idea, activity, quiz)
+using Google Gemini, saves them in Supabase, and serves them as JSON to the 3D frontend.
 
-**Flow:** upload PDF → extract text → Gemini builds chapters/concepts/quizzes → save in Supabase → return JSON
+**Flow:** upload PDF → read text page by page → Gemini builds chapters/concepts/lessons/quizzes →
+clean + check quotes against the PDF → save in Supabase → return JSON
 
 Stack: Node.js, Express 5, TypeScript, Supabase (database + Storage), Google Gemini.
 
@@ -36,6 +37,10 @@ cp .env.example .env      # then fill in the values (never commit .env)
 
 This creates the tables `documents`, `chapters`, `concepts` and a private Storage bucket `pdfs`.
 
+**Already set up before lessons v2?** Run `supabase/migrations/002_lessons_v2.sql` the same way
+(SQL Editor → paste → Run). It adds the page numbers and step-by-step lesson columns. Until you run it,
+uploads still work but only save titles, summaries and quizzes (the log prints a warning).
+
 ## 2. Scripts
 
 | Command | What it does |
@@ -45,7 +50,7 @@ This creates the tables `documents`, `chapters`, `concepts` and a private Storag
 | `npm run typecheck` | Check TypeScript types |
 | `npm run test:gemini` | Send a tiny request to check the Gemini key and model |
 | `npm run check:supabase` | Check the tables and bucket exist |
-| `npm run test:lessons -- file.pdf` | Try PDF → Gemini without the database |
+| `npm run test:lessons -- file.pdf [en\|fr\|ar]` | Try PDF → Gemini → cleaning, without the database |
 | `npm run test:retry` | Check the retry/fallback rules with fake errors (no Gemini call) |
 
 ---
@@ -74,15 +79,26 @@ Base URL: `http://localhost:4000`
   "fileName": "biology.pdf",
   "status": "ready",
   "createdAt": "2026-12-16T12:00:00.000Z",
+  "pageCount": 12,
   "chapters": [
     {
       "id": "uuid",
       "title": "Photosynthesis",
+      "pages": { "from": 1, "to": 4 },
       "concepts": [
         {
           "id": "uuid",
           "title": "How Plants Make Food",
           "summary": "Photosynthesis is the process plants use to make food from light. ...",
+          "type": "definition",
+          "pages": { "from": 2, "to": 2 },
+          "lesson": {
+            "bigIdea": "Plants turn light into food inside their leaves.",
+            "activity": { "kind": "cards", "cards": [{ "term": "Photosynthesis", "meaning": "...", "example": "..." }] },
+            "keyPoints": ["It happens in the chloroplasts.", "It releases oxygen."],
+            "explanation": "A longer explanation, 3 to 6 sentences ...",
+            "source": { "pages": { "from": 2, "to": 2 }, "excerpt": "A sentence copied from the PDF." }
+          },
           "quiz": [
             {
               "question": "Where does photosynthesis take place?",
@@ -100,6 +116,12 @@ Base URL: `http://localhost:4000`
 
 Chapters and concepts are already in reading order. Each concept has 3 quiz questions with 4 options;
 `correctIndex` (0–3) is the right option.
+
+**Lessons v2** (`type`, `pages`, `lesson`, `pageCount`) are `null` on courses made before v2:
+- `type` → the activity `kind`: definition → `cards`, relationship → `chain`, calculation → `worked`,
+  procedure → `steps`, application → `scenario` (shapes in `src/types/lesson.ts` → `LessonActivity`).
+- `lesson.activity` is `null` when Gemini's activity wasn't usable (the frontend skips that step).
+- `lesson.source` is only set when Gemini's quote was really **found in the PDF text** (never invented).
 
 Frontend example:
 ```ts
@@ -145,7 +167,7 @@ Order of models: `GEMINI_MODEL` → `GEMINI_FALLBACK_MODEL` → `gemini-flash-li
 | Gemini answers | What we do |
 |---|---|
 | 503 / 429 / 500 / 502 (busy) | Retry the **same** model after 2 s, 4 s, 8 s, 16 s (max 4 retries) |
-| Timeout / 504 (too slow), 404 (model not available) | Switch to the **next** model right away |
+| Timeout / 504 (too slow), 404 (model not available), 429 **daily** quota used up | Switch to the **next** model right away |
 | Invalid JSON | Retry the same model after 2 s |
 | Other 4xx (our request is wrong) | Stop and return `ai_busy` |
 
@@ -164,7 +186,8 @@ src/
   routes/                  URL → controller
   controllers/             runs the upload flow step by step
   services/
-    pdf.service.ts         PDF → text
+    pdf.service.ts         PDF → text, page by page (uses lib/pdf/)
+    lessonCleaner.ts       checks Gemini's lessons: pages, activities, quotes found in the PDF
     gemini.service.ts      text → lessons (calls Gemini through retry.ts)
     retry.ts               retries, backoff and model fallback, all within ~90 s
     storage.service.ts     save PDF in Supabase Storage
@@ -172,7 +195,10 @@ src/
   prompts/lessonPrompt.ts  instructions for Gemini
   types/lesson.ts          lesson shapes (zod + TypeScript)
   lib/                     shared Gemini and Supabase clients
+  lib/pdf/                 PDF reader from the frontend team: Arabic in the right order,
+                           headers/footers removed, table-of-contents pages detected
   middleware/              file upload + error handling
-supabase/schema.sql        database tables + storage bucket
+supabase/schema.sql        database tables + storage bucket (new projects)
+supabase/migrations/       changes for projects created earlier (002 = lessons v2)
 scripts/                   small test/check scripts
 ```

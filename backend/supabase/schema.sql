@@ -45,3 +45,14 @@ alter table public.concepts  enable row level security;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('pdfs', 'pdfs', false, 10485760, array['application/pdf'])
 on conflict (id) do nothing;
+
+-- 5) Lessons v2: PDF page numbers and step-by-step lesson content
+--    (same as supabase/migrations/002_lessons_v2.sql, for new projects)
+alter table public.documents add column if not exists page_count int;
+alter table public.chapters  add column if not exists from_page int;
+alter table public.chapters  add column if not exists to_page   int;
+alter table public.concepts  add column if not exists type      text;
+alter table public.concepts  add column if not exists from_page int;
+alter table public.concepts  add column if not exists to_page   int;
+alter table public.concepts  add column if not exists lesson    jsonb;
+notify pgrst, 'reload schema';

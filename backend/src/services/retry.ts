@@ -42,6 +42,8 @@ export type ErrorKind = "busy" | "slow" | "unavailable" | "bad_answer" | "fatal"
 export function classifyError(err: unknown): ErrorKind {
   const status = (err as { status?: number })?.status;
   if (typeof status === "number") {
+    // A daily quota ("...PerDay...") only resets tomorrow: waiting a few seconds can't help.
+    if (status === 429 && /PerDay|per day/i.test(String((err as { message?: string })?.message))) return "unavailable";
     if ([429, 500, 502, 503].includes(status)) return "busy";
     if (status === 504 || status === 408) return "slow";
     if (status === 404) return "unavailable";

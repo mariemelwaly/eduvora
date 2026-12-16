@@ -12,6 +12,14 @@ async function main() {
     if (error) ok = false;
   }
 
+  const { error: v2Error } = await supabase.from("concepts").select("type, from_page, to_page, lesson").limit(1);
+  console.log(
+    v2Error
+      ? `✗ lessons v2 columns: ${v2Error.message}\n  → run supabase/migrations/002_lessons_v2.sql`
+      : "✓ lessons v2 columns",
+  );
+  if (v2Error) ok = false;
+
   const { error } = await supabase.storage.getBucket(env.SUPABASE_BUCKET);
   console.log(error ? `✗ bucket ${env.SUPABASE_BUCKET}: ${error.message}` : `✓ bucket ${env.SUPABASE_BUCKET}`);
   if (error) ok = false;
