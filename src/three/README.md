@@ -48,18 +48,20 @@ The HTML chips over the hero ("Chapter 3 · p. 14", "Concept found", …) belong
 (`components/landing/Hero.tsx`), not to this folder. They use physical `left`/`right` because the
 scene does not mirror in Arabic.
 
-## The Learning World (`three/world/`) — first version
+## Learning World — `three/world/`
 
-Same split as the hero: `index.ts` → `WorldVisual` (picks 3D or fallback) → `WorldScene` (R3F) / `WorldFallback` (SVG).
-Used by `components/learn/LearningWorldView.tsx` on `/space/courses/[id]/world`.
+Public entry: `import { WorldVisual } from "@/three/world"`; the HUD, details panel and routing live in
+`components/world/WorldExplorer.tsx` (this folder stays free of i18n and routing).
 
 | Piece | What it is |
 |---|---|
-| Station | One per chapter: cream platform + coloured rim (butter when every concept is completed) |
-| Concept node | One floating glyph per concept; click → `onSelect(conceptId)`. Completed = butter + glowing halo |
-| Captions / tooltip | Plain DOM over the canvas, moved every frame from 3D positions (no drei `<Html>`: its extra React roots clashed with the app's `<Activity>` navigation) |
-| `FitCamera` | Pulls the camera back so every station fits the canvas width (phones included) |
+| Chapter | Hexagonal floating platform. Rim = progress arc (sage; butter when completed). Centre = beacon whose column grows with mastery; a padlock when locked |
+| Station | One concept: pedestal + glyph. Shape = concept type, colour = mastery (cream/butter/sage/coral). Suggested next = pulsing butter ring + light beam; locked = ghosted wireframe |
+| Bridge | Stepping tiles to the next chapter; lit (sage, travelling spark) when that chapter is open |
+| Camera | drei `CameraControls`: overview → chapter → station flights; portrait screens look down the path. The view offset follows the details panel so the subject stays visible |
+| Labels | Plain DOM in the same React tree, projected each frame (`LabelProjector`). **Don't use drei `<Html>`**: its per-label React roots throw on unmount with React 19 |
+| Fallback | `WorldFallback` is an interactive 2D map (same layout, states and handlers). Shown without WebGL, if WebGL crashes (error boundary), by choice ("Map"), and by default with reduced motion |
 
-`layout.ts` holds the shared maths (station path, concept positions, glyph per station) so the 3D scene and the
-2D fallback stay identical. Glyphs/colours reuse `components/landing/preview/stations.ts` in journey order.
-Inputs are plain translated strings (`types.ts`): no i18n or routing in this folder.
+Locked / available / completed come from `features/learning/path.ts` (`chapterStates`), computed in the browser from the
+local quiz results by `components/world/LocalProgressWorld.tsx` (the backend does not track progress yet). Layout: `layout.ts` (`worldLayout`),
+shared by the scene and the map. Deep link: `routes.space.world(courseId, conceptId)` opens the world on a station.

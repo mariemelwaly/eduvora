@@ -23,10 +23,14 @@ With `NEXT_PUBLIC_API_URL` set in `.env.local`, the space uses **real data** fro
 - **Upload → Analyze** sends the PDF (and the chosen learning language) to the backend. A live status with
   the elapsed time is shown while Gemini works (10–30 s; up to ~90 s if the AI is busy, and the page says so), with friendly translated
   errors for every backend error code. When it's done, the course's Learning World opens.
-- **Learning World** (`/space/courses/[id]/world`): each chapter is a 3D station, each concept a shape. Click a
-  shape (or a lesson in the list below it) to open the lesson. 2D fallback without WebGL / with reduced motion.
-- **Lesson** (`/space/courses/[id]/learn/[conceptId]`): the AI summary and a 3-question quiz with instant
-  feedback and explanations. 2 of 3 correct completes the concept (shown in the world and the list).
+- **Learning World** (`/space/courses/[id]/world`, Member 2's immersive world): each chapter is a floating
+  district, each concept a station (shape = concept type, colour = mastery). Chapter navigator, details panel,
+  "suggested next", locked/open/completed chapters, and a 2D map view (also the fallback without WebGL).
+- **Lesson** (`/space/courses/[id]/learn/[conceptId]`): step by step — Big idea → Explore (an activity that fits
+  the concept type: flip cards, cause→effect chain, worked example, put steps in order, scenario) → Check
+  (3-question quiz) → Remember. "Explain more" and "See it in your PDF" (a passage the backend found in the PDF).
+  Mastery: ≥ 80 % correct = mastered, < 50 % = needs review. Saved in this browser only (no progress API yet).
+  Courses made before lessons v2 show their summary and quiz only.
 - **My Courses, course pages, Overview, My Progress** read the backend on every request, so a refresh reloads
   everything with `GET /api/documents/:id`.
 - Without `NEXT_PUBLIC_API_URL`, the app falls back to the read-only **sample data** (labelled "Sample data").

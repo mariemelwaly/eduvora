@@ -1,35 +1,61 @@
-import { stations as stationVocabulary } from "@/components/landing/preview/stations";
-import type { GlyphKind } from "@/components/ui/GeoGlyph";
-import type { PaletteColor } from "../shared/palette";
+import { palette } from "../shared/palette";
+import type { StationStatus, WorldChapter } from "./types";
 
-/*
- * Shared layout maths for the 3D scene and its 2D fallback, so both show the same composition.
- * Stations sit on a gentle zig-zag path along X; concepts float side by side above each station
- * (facing the camera, so none hides another).
+export type Vec3 = [number, number, number];
+
+export type ChapterLayout = {
+  center: Vec3;
+  /** Platform radius (hexagon circumradius). */
+  radius: number;
+  /** Station positions, relative to the platform center. */
+  stations: Vec3[];
+};
+
+const GAP = 3.4;
+
+/**
+ * Chapters sit on a gently winding, slowly rising path from left to right; each chapter's
+ * stations form a ring on its own hexagonal platform. Shared by the 3D scene and the 2D map
+ * so both show the same world. (The scene is a physical place: it does not mirror in RTL.)
  */
-
-export const STATION_GAP = 3.6;
-export const ZIGZAG = 0.8;
-
-export function stationPosition(index: number, count: number): [number, number, number] {
-  const x = (index - (count - 1) / 2) * STATION_GAP;
-  const z = index % 2 === 0 ? ZIGZAG : -ZIGZAG;
-  return [x, 0, z];
+export function worldLayout(chapters: WorldChapter[]): ChapterLayout[] {
+  let x = 0;
+  const out: ChapterLayout[] = [];
+  chapters.forEach((ch, i) => {
+    const n = ch.stations.length;
+    const radius = Math.max(2.1, 1.25 + n * 0.32);
+    if (i > 0) x += out[i - 1].radius + radius + GAP;
+    const center: Vec3 = [x, i * 0.55, Math.sin(i * 1.35) * 3.2];
+    const ring = n <= 1 ? 0 : radius * 0.58;
+    const stations = ch.stations.map((_, k): Vec3 => {
+      // Start at the front of the platform (toward the camera), go around.
+      const a = Math.PI / 2 + (k / Math.max(1, n)) * Math.PI * 2;
+      return [Math.cos(a) * ring, 0, Math.sin(a) * ring];
+    });
+    out.push({ center, radius, stations });
+  });
+  // Center the whole world on the origin.
+  const mid = out.length ? (out[0].center[0] + out[out.length - 1].center[0]) / 2 : 0;
+  const midY = out.length ? (out[0].center[1] + out[out.length - 1].center[1]) / 2 : 0;
+  for (const c of out) c.center = [c.center[0] - mid, c.center[1] - midY, c.center[2]];
+  return out;
 }
 
-/** Concepts in one or two rows across the platform. */
-export function conceptOffset(index: number, count: number): [number, number, number] {
-  const perRow = count <= 3 ? count : Math.ceil(count / 2);
-  const row = Math.floor(index / perRow);
-  const inRow = row === 0 ? Math.min(perRow, count) : count - perRow;
-  const col = index - row * perRow;
-  const spacing = inRow <= 2 ? 0.9 : 0.75;
-  const x = (col - (inRow - 1) / 2) * spacing;
-  return [x, 0.85 + row * 0.75, row === 0 ? 0.35 : -0.35];
+/** Axis-aligned bounds of the world on the ground plane (x/z), with margin. */
+export function worldBounds(layout: ChapterLayout[]) {
+  const xs = layout.flatMap((c) => [c.center[0] - c.radius, c.center[0] + c.radius]);
+  const zs = layout.flatMap((c) => [c.center[2] - c.radius, c.center[2] + c.radius]);
+  return {
+    minX: Math.min(0, ...xs),
+    maxX: Math.max(0, ...xs),
+    minZ: Math.min(0, ...zs),
+    maxZ: Math.max(0, ...zs),
+  };
 }
 
-/** Each chapter reuses the five-station glyph vocabulary (discovery → mastery), in journey order. */
-export function stationStyle(index: number): { glyph: GlyphKind; color: PaletteColor } {
-  const s = stationVocabulary[index % stationVocabulary.length];
-  return { glyph: s.glyph, color: s.color };
-}
+export const statusColor: Record<StationStatus, string> = {
+  not_started: palette.cream,
+  in_progress: palette.butter,
+  mastered: palette.sage,
+  needs_review: palette.coral,
+};

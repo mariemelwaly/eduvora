@@ -29,8 +29,9 @@ export class BackendUnavailableError extends Error {
  * concepts and quizzes Gemini generated. Read on every request (no cache), so a page refresh
  * reloads the lesson with GET /api/documents/:id.
  *
- * Not available from the backend yet, so reported honestly as unknown/empty:
- * concept types and page numbers (null), and progress (no tracking yet: everything "not started").
+ * Concept types, page numbers and step-by-step lessons come from the backend (lessons v2);
+ * they are null on courses made before v2. Progress isn't tracked by the backend: quiz results
+ * live in the browser (features/learn/localProgress.ts), so these methods report "not started".
  */
 export class ApiDataSource implements LearningDataSource {
   readonly kind = "api" as const;
@@ -70,7 +71,7 @@ export class ApiDataSource implements LearningDataSource {
       learningLanguage: detectLanguage(concepts.map((c) => `${c.title} ${c.summary}`).join(" "), this.locale),
       ...statusFields(doc.documentId, doc.status),
       sourceFileName: doc.fileName,
-      pageCount: null,
+      pageCount: doc.pageCount ?? null,
       chapterCount: doc.chapters.length,
       conceptCount: concepts.length,
       masteredConceptCount: 0,
@@ -80,15 +81,16 @@ export class ApiDataSource implements LearningDataSource {
         id: chapter.id,
         index: i + 1,
         title: chapter.title,
-        pages: null,
+        pages: chapter.pages ?? null,
         concepts: chapter.concepts.map((concept) => ({
           id: concept.id,
           chapterId: chapter.id,
           title: concept.title,
           summary: concept.summary,
-          type: null,
-          sourcePages: null,
+          type: concept.type ?? null,
+          sourcePages: concept.pages ?? null,
           quiz: concept.quiz,
+          lesson: concept.lesson ?? null,
         })),
       })),
     };

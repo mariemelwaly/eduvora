@@ -1,17 +1,47 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { ConceptProgress, ID, MasteryStatus } from "@/types/domain";
 
 /**
  * Quiz results, kept in this browser only (localStorage) until the backend tracks progress.
  * Key per course: "eduvora:quiz:<courseId>" → { [conceptId]: QuizResult }.
+ * We keep the LATEST result of each concept (older entries may also have `passed`: ignored).
  */
-export type QuizResult = { score: number; total: number; passed: boolean; at: string };
+export type QuizResult = { score: number; total: number; at: string; attempts?: number };
 export type CourseResults = Record<string, QuizResult>;
 
-/** A concept is completed with at least 2 of 3 correct answers (two thirds, rounded up). */
-export function passMark(total: number) {
-  return Math.ceil((total * 2) / 3);
+/**
+ * Mastery rules (same as the team's adaptive engine v0, features/learning/mastery):
+ *  - mastered:      ≥ 80 % correct
+ *  - needs_review:  < 50 % correct
+ *  - in_progress:   anything in between
+ */
+export const MASTERED_AT = 80;
+export const REVIEW_BELOW = 50;
+
+export function masteryOf(result: QuizResult | undefined): { status: MasteryStatus; percent: number } {
+  if (!result || result.total === 0) return { status: "not_started", percent: 0 };
+  const percent = Math.round((result.score / result.total) * 100);
+  const status: MasteryStatus = percent >= MASTERED_AT ? "mastered" : percent < REVIEW_BELOW ? "needs_review" : "in_progress";
+  return { status, percent };
+}
+
+/** The results as ConceptProgress, for code shared with the server-side progress model. */
+export function progressMap(courseId: ID, results: CourseResults): Map<ID, ConceptProgress> {
+  const map = new Map<ID, ConceptProgress>();
+  for (const [conceptId, result] of Object.entries(results)) {
+    const { status, percent } = masteryOf(result);
+    map.set(conceptId, {
+      courseId,
+      conceptId,
+      status,
+      masteryPercent: percent,
+      attemptCount: result.attempts ?? 1,
+      lastAttemptAt: result.at,
+    });
+  }
+  return map;
 }
 
 const keyFor = (courseId: string) => `eduvora:quiz:${courseId}`;
@@ -40,19 +70,17 @@ function read(courseId: string): CourseResults {
   return value;
 }
 
+/** Saves the result of a finished quiz and returns the concept's new mastery. */
 export function saveQuizResult(courseId: string, conceptId: string, score: number, total: number) {
   const current = read(courseId);
-  const previous = current[conceptId];
-  const passed = score >= passMark(total);
-  // Never lose a completion: keep the best result.
-  if (previous && previous.passed && !passed) return;
-  const next = { ...current, [conceptId]: { score, total, passed, at: new Date().toISOString() } };
+  const result: QuizResult = { score, total, at: new Date().toISOString(), attempts: (current[conceptId]?.attempts ?? 0) + 1 };
   try {
-    window.localStorage.setItem(keyFor(courseId), JSON.stringify(next));
+    window.localStorage.setItem(keyFor(courseId), JSON.stringify({ ...current, [conceptId]: result }));
+    window.dispatchEvent(new Event(EVENT));
   } catch {
-    return;
+    // storage disabled: the result is shown but not remembered
   }
-  window.dispatchEvent(new Event(EVENT));
+  return masteryOf(result);
 }
 
 function subscribe(onChange: () => void) {

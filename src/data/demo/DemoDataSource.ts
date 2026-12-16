@@ -63,6 +63,7 @@ export class DemoDataSource implements LearningDataSource {
           sourcePages: co.pages,
           // Sample data has no generated quizzes: lessons show an honest "no quiz" note.
           quiz: [],
+          lesson: null,
         })),
       })),
     };

@@ -9,7 +9,7 @@ import { ClientMessages } from "@/i18n/ClientMessages";
  */
 export default function FocusLayout({ children }: { children: ReactNode }) {
   return (
-    <ClientMessages namespaces={["common", "space", "learn"]}>
+    <ClientMessages namespaces={["common", "space", "lesson"]}>
       <div className="min-h-dvh bg-cream">{children}</div>
     </ClientMessages>
   );
