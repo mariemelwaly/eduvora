@@ -10,9 +10,9 @@ export async function GET(_request: Request, ctx: RouteContext<"/api/courses/[co
   const { courseId } = await ctx.params;
   const stored = await getStoredCourse(session.workspaceId, courseId);
   if (!stored) return Response.json({ error: "not_found" }, { status: 404 });
-  const { status, processing, failure } = stored.course;
+  const { status, processing, failure, analysis } = stored.course;
   return Response.json(
-    { status, step: processing?.step ?? null, failure: failure ?? null },
+    { status, step: processing?.step ?? null, failure: failure ?? null, engine: analysis?.engine ?? null },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

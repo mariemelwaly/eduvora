@@ -9,7 +9,19 @@ import type { AnalysisInput, AnalysisResult, OnStep } from "./types";
  */
 
 const MODEL = process.env.EDUVORA_GEMINI_MODEL || "gemini-4-hydrogen";
-const TIMEOUT_MS = 180_000;
+/**
+ * Deadline for one request INCLUDING its retry. The analysis makes two rounds of requests (outline,
+ * then lessons in parallel), so a hanging API reaches the offline fallback after 150 s at worst:
+ * well inside the route's maxDuration (300 s) and the 10-minute stale-job limit.
+ */
+const REQUEST_DEADLINE_MS = 75_000;
+/** One quick retry for brief hiccups. The SDK default is 4 retries, each with a fresh timeout. */
+const RETRIES = {
+  strategy: "attempt-count-backoff" as const,
+  maxRetries: 1,
+  retryConnectionErrors: true,
+  backoff: { initialInterval: 1_000, maxInterval: 3_000, exponent: 2, maxElapsedTime: 10_000 },
+};
 
 /** True when the server has a Gemini key and AI wasn't switched off (EDUVORA_AI=local). */
 export function isGeminiConfigured() {
@@ -35,7 +47,8 @@ const askGemini: AskJson = async <T,>(system: string, user: string, schema: Reco
       // Don't keep the course text on Google's side as a retrievable interaction.
       store: false,
     },
-    { timeout_ms: TIMEOUT_MS },
+    // A signal, not `timeout_ms`: the SDK applies `timeout_ms` to each attempt separately.
+    { signal: AbortSignal.timeout(REQUEST_DEADLINE_MS), retries: RETRIES },
   );
   if (interaction.status !== "completed") {
     const reason = interaction.errors?.map((e) => e.message ?? e.code).join("; ");

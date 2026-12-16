@@ -38,8 +38,8 @@ Each section has a **status**. Anything marked *Draft* can still change, but the
 
 The processing screen (Phase 2b) shows **only** these real states. It never shows invented percentages.
 
-**MVP (Dec 15):** polling. `GET /api/courses/:id` returns `{ status, step, failure }`; the course page polls it every 2 s
-(`ProcessingWatcher`). A job that doesn't move for 10 minutes is reported as `failed / analysis_failed`.
+**MVP (Dec 15):** polling. `GET /api/courses/:id` returns `{ status, step, failure, engine }`; the course page polls it every 2 s
+(`ProcessingWatcher`). `engine` is the analyzer that produced the course (`gemini | local`), `null` until it is ready. A job that doesn't move for 10 minutes is reported as `failed / analysis_failed`.
 
 ## 4. Upload limits: ⚠️ provisional
 - PDF only (`application/pdf`, `.pdf`).

@@ -65,7 +65,7 @@ the path adapts to the learner's results.
    - text extraction per page (`unpdf`, positions-based so Arabic reads correctly); scans fail with "no text found";
    - **Gemini** (`gemini-4-hydrogen`, Interactions API, structured JSON) builds the outline (chapters, concepts, types, source pages),
      then a lesson per concept (explanation, key points, 3-question quiz) — chapters in parallel;
-   - **offline analyzer** when there's no `GEMINI_API_KEY` or Gemini fails: headings → chapters,
+   - **offline analyzer** when there's no `GEMINI_API_KEY` or Gemini fails (one retry, 75 s limit per request): headings → chapters,
      definitions → concepts, quizzes made only of sentences from the PDF. The course says which engine ran.
 3. **Lessons** (`/space/courses/:id/learn/:conceptId`, focus mode) are a short sequence, one screen at a time:
    **Big idea** (one sentence) → **Explore** (an activity that fits the concept type: flip cards for definitions,
@@ -81,7 +81,10 @@ the path adapts to the learner's results.
    without WebGL or with reduced motion.
 
 Demo workspaces are JSON files under `.data/` (git-ignored), deleted when the visitor leaves the demo.
-Check the whole loop with `npm run smoke` while the server runs (EN, FR and AR fixture PDFs in `scripts/fixtures/`).
+Check the whole loop while the server runs (EN, FR and AR fixture PDFs in `scripts/fixtures/`):
+
+- `npm run smoke` expects **Gemini** and fails if any course fell back to the offline analyzer;
+- `npm run smoke -- --engine=local` checks the **offline** loop only and says nothing about Gemini.
 
 ### Known limitations
 
