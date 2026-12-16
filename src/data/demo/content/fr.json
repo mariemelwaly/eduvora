@@ -1,0 +1,35 @@
+{
+  "user": {
+    "displayName": "Élève exemple"
+  },
+  "courses": {
+    "biology-photosynthesis": { "title": "Biologie · La photosynthèse" },
+    "economics-markets": { "title": "Microéconomie · Marchés et prix" },
+    "chemistry-bonds": { "title": "Chimie · Les liaisons chimiques" },
+    "statistics-intro": { "title": "Statistiques · Introduction" }
+  },
+  "chapters": {
+    "bio-c1": "Lumière et pigments",
+    "bio-c2": "La phase lumineuse",
+    "bio-c3": "Le cycle de Calvin",
+    "eco-c1": "Offre et demande",
+    "eco-c2": "L'élasticité"
+  },
+  "concepts": {
+    "bio-leaf": { "title": "Structure de la feuille", "summary": "Comment les couches d'une feuille sont organisées pour capter la lumière et échanger les gaz." },
+    "bio-chlorophyll": { "title": "Chlorophylle", "summary": "Le pigment vert qui capte l'énergie lumineuse." },
+    "bio-spectrum": { "title": "Spectre d'absorption", "summary": "Quelles longueurs d'onde la chlorophylle absorbe, et pourquoi les feuilles paraissent vertes." },
+    "bio-photosystems": { "title": "Photosystèmes", "summary": "Complexes protéiques de la membrane des thylakoïdes qui collectent l'énergie lumineuse." },
+    "bio-electron": { "title": "Chaîne de transport d'électrons", "summary": "Comment les électrons excités passent d'un transporteur à l'autre en libérant de l'énergie." },
+    "bio-atp": { "title": "Production d'ATP et de NADPH", "summary": "Comment la phase lumineuse produit les transporteurs d'énergie utilisés par le cycle de Calvin." },
+    "bio-fixation": { "title": "Fixation du carbone", "summary": "Comment le cycle de Calvin capte le CO₂ et le transforme en sucre." },
+    "bio-equation": { "title": "L'équation de la photosynthèse", "summary": "Équilibrer 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂." },
+    "bio-limiting": { "title": "Facteurs limitants", "summary": "Pourquoi les serristes contrôlent la lumière, le CO₂ et la température." },
+    "eco-demand": { "title": "La loi de la demande", "summary": "Quand le prix augmente, la quantité demandée diminue, toutes choses égales par ailleurs." },
+    "eco-curves": { "title": "Courbes d'offre et de demande", "summary": "Comment le déplacement de chaque courbe modifie le prix et la quantité du marché." },
+    "eco-equilibrium": { "title": "L'équilibre du marché", "summary": "Trouver le prix où la quantité offerte égale la quantité demandée." },
+    "eco-elasticity": { "title": "Élasticité-prix de la demande", "summary": "Mesurer à quel point la demande réagit à une variation de prix." },
+    "eco-determinants": { "title": "Déterminants de l'élasticité", "summary": "Les substituts, la nécessité et l'horizon temporel influencent l'élasticité." },
+    "eco-pricing": { "title": "Élasticité et fixation des prix", "summary": "Pourquoi une entreprise peut gagner plus en baissant son prix plutôt qu'en l'augmentant." }
+  }
+}

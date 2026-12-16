@@ -1,0 +1,25 @@
+{
+  "meta": "Ma progression",
+  "title": "Ma progression",
+  "subtitle": "Voyez ce que vous maîtrisez — et ce qui mérite d'être revu.",
+  "total": "{count, plural, one {# concept} other {# concepts}} au total",
+  "byCourse": {
+    "title": "Par cours",
+    "average": "{value} % de maîtrise moyenne",
+    "open": "Ouvrir le cours"
+  },
+  "groups": {
+    "title": "Concepts par statut",
+    "empty": "Rien pour l'instant."
+  },
+  "attempts": {
+    "title": "Tentatives récentes",
+    "correct": "Réussie",
+    "incorrect": "Échouée"
+  },
+  "next": {
+    "title": "Activité recommandée",
+    "activity": "Activité suggérée : {activity}",
+    "cta": "Aller au concept"
+  }
+}

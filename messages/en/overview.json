@@ -1,0 +1,45 @@
+{
+  "meta": "Overview",
+  "greeting": "Welcome back, {name}",
+  "subtitle": "Here's where you are today.",
+  "continue": {
+    "title": "Continue learning",
+    "progress": "{value}% mastered",
+    "cta": "Open in course"
+  },
+  "quick": {
+    "title": "Quick actions",
+    "upload": "Upload a PDF",
+    "uploadHint": "Turn a new course into lessons",
+    "courses": "My courses",
+    "coursesHint": "{count, plural, one {# course} other {# courses}} in your library"
+  },
+  "snapshot": {
+    "title": "Your progress",
+    "viewAll": "See my progress"
+  },
+  "recommended": {
+    "title": "Recommended next",
+    "reasons": {
+      "continue": "Pick up where you stopped.",
+      "needs_review": "This concept needs another look.",
+      "next_in_path": "The next step in your path."
+    },
+    "cta": "Go to concept"
+  },
+  "activity": {
+    "title": "Recent activity",
+    "events": {
+      "course_added": "Added {course}",
+      "course_ready": "{course} is ready to explore",
+      "concept_started": "Started “{concept}”",
+      "concept_mastered": "Mastered “{concept}”",
+      "challenge_completed": "Completed a challenge on “{concept}”"
+    }
+  },
+  "empty": {
+    "title": "Your space is ready for its first course",
+    "body": "Upload a PDF course and EDUVORA will turn it into concepts, lessons and challenges.",
+    "cta": "Upload your first PDF"
+  }
+}

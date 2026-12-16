@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "EDUVORA — Learning beyond boundaries.",
+    "description": "EDUVORA turns PDF courses into interactive, visual and adaptive learning experiences."
+  },
+  "brand": {
+    "tagline": "Learning beyond boundaries.",
+    "home": "EDUVORA home"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "howItWorks": "How it works",
+    "features": "Features",
+    "stations": "Learning world",
+    "adaptive": "Adaptive learning",
+    "login": "Log in",
+    "start": "Start Exploring",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "footer": {
+    "description": "An AI-powered learning platform that turns PDF courses into interactive, visual and adaptive experiences.",
+    "product": "Product",
+    "languages": "Languages",
+    "madeBy": "Designed and built by {team} for {event}.",
+    "rights": "© {year} {brand}. All rights reserved."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page wandered off the map.",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "back": "Back to home"
+  }
+}

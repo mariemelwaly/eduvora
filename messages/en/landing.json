@@ -1,0 +1,233 @@
+{
+  "hero": {
+    "eyebrow": "From static PDF to living course",
+    "titleLine1": "Don't just read",
+    "titleLine2": "your course.",
+    "titleHighlight": "Explore it.",
+    "description": "EDUVORA turns long PDF courses into concept maps, visual lessons and adaptive challenges — every idea traced back to the page it came from.",
+    "primaryCta": "Start Exploring",
+    "secondaryCta": "See how it works",
+    "points": {
+      "grounded": "Grounded in your PDF",
+      "adaptive": "Adapts as you learn",
+      "languages": "English · Français · العربية"
+    },
+    "visual": {
+      "label": "Abstract illustration: a stack of PDF pages unfolding into geometric learning shapes.",
+      "chipSource": "Chapter 3 · p. 14",
+      "chipConcept": "Concept found",
+      "chipActivity": "Visual Lab ready"
+    }
+  },
+  "marquee": {
+    "label": "What you do with EDUVORA",
+    "items": {
+      "upload": "Upload",
+      "discover": "Discover",
+      "visualize": "Visualize",
+      "experiment": "Experiment",
+      "challenge": "Challenge",
+      "master": "Master"
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From static pages to living knowledge.",
+    "intro": "Four steps between the PDF you were handed and a course you actually want to open.",
+    "steps": {
+      "upload": {
+        "title": "Upload",
+        "body": "Drop in any PDF course and choose the language you want to learn in."
+      },
+      "analyze": {
+        "title": "Analyze",
+        "body": "EDUVORA reads every page, finds the chapters and extracts the key concepts — remembering exactly where each one lives."
+      },
+      "explore": {
+        "title": "Explore",
+        "body": "Each concept becomes the activity that suits it best: visual cards, concept maps, exercises, simulations or real-world cases."
+      },
+      "master": {
+        "title": "Master",
+        "body": "Challenges check what stuck. Weak spots get a fresh explanation, and your progress stays in view."
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Why EDUVORA",
+    "title": "Built for understanding, not for skimming.",
+    "items": {
+      "grounded": {
+        "title": "Grounded in your material",
+        "body": "Explanations and questions come from your PDF — not from thin air — and always link back to the original page.",
+        "tag": "Source · p. 14"
+      },
+      "map": {
+        "title": "Chapters become a map",
+        "body": "See how a course fits together: chapters, concepts and the links between them, organized for you."
+      },
+      "activities": {
+        "title": "The right activity for each idea",
+        "body": "Definitions, relationships, calculations, processes and applications each get a format of their own."
+      },
+      "adaptive": {
+        "title": "Learns how you learn",
+        "body": "Your answers shape what comes next: a new angle when something doesn't click, a harder challenge when it does."
+      },
+      "languages": {
+        "title": "Three languages, one experience",
+        "body": "Learn in English, French or Arabic — with a fully right-to-left interface in Arabic."
+      },
+      "progress": {
+        "title": "Progress you can see",
+        "body": "Completed concepts, difficult topics and your recommended next step, in one calm view."
+      }
+    }
+  },
+  "preview": {
+    "eyebrow": "The learning world",
+    "title": "Five stations. One journey through your course.",
+    "intro": "Every course becomes a small world to explore. Try this preview, built from a sample biology chapter.",
+    "sampleBadge": "Preview · sample course",
+    "sampleCourse": "Biology · Chapter 3 — Photosynthesis",
+    "listLabel": "Learning stations",
+    "stationNumber": "Station {number}",
+    "stations": {
+      "discovery": {
+        "name": "Discovery Gate",
+        "summary": "Meet the key concepts of the chapter, one card at a time."
+      },
+      "visual": {
+        "name": "Visual Lab",
+        "summary": "See how ideas connect before you memorize them."
+      },
+      "experiment": {
+        "name": "Experiment Zone",
+        "summary": "Change a variable and watch what happens."
+      },
+      "challenge": {
+        "name": "Challenge Arena",
+        "summary": "Check what stuck, with instant feedback."
+      },
+      "mastery": {
+        "name": "Mastery Portal",
+        "summary": "Review what you know — and what needs another look."
+      }
+    },
+    "discovery": {
+      "flipHint": "Tap a card to reveal it",
+      "cards": {
+        "chlorophyll": {
+          "term": "Chlorophyll",
+          "definition": "The green pigment that captures light energy.",
+          "page": "p. 12"
+        },
+        "light": {
+          "term": "Light-dependent reactions",
+          "definition": "Convert light into chemical energy (ATP and NADPH).",
+          "page": "p. 14"
+        },
+        "calvin": {
+          "term": "Calvin cycle",
+          "definition": "Uses that energy to build glucose from CO₂.",
+          "page": "p. 16"
+        }
+      }
+    },
+    "visual": {
+      "inputs": "Inputs",
+      "outputs": "Outputs",
+      "process": "Photosynthesis",
+      "light": "Light",
+      "water": "Water",
+      "co2": "CO₂",
+      "glucose": "Glucose",
+      "oxygen": "Oxygen",
+      "page": "Diagram from p. 13"
+    },
+    "experiment": {
+      "sliderLabel": "Light intensity",
+      "resultLabel": "Photosynthesis rate",
+      "low": "Low",
+      "high": "High",
+      "rising": "More light, faster photosynthesis — light is the limiting factor.",
+      "plateau": "The rate levels off: now CO₂ or temperature is the limit, not light.",
+      "page": "Based on p. 15"
+    },
+    "challenge": {
+      "question": "Where does the Calvin cycle take place?",
+      "options": {
+        "stroma": "In the stroma of the chloroplast",
+        "thylakoid": "In the thylakoid membrane",
+        "mitochondria": "In the mitochondria"
+      },
+      "correct": "Correct — the Calvin cycle runs in the stroma, using the energy made in the thylakoids.",
+      "incorrect": "Not quite. Light reactions happen in the thylakoids; the Calvin cycle runs in the stroma.",
+      "source": "Review p. 16",
+      "retry": "Try again"
+    },
+    "mastery": {
+      "mastered": "Mastered",
+      "inProgress": "In progress",
+      "review": "Needs review",
+      "percent": "{value}%",
+      "next": "Recommended next: revisit the Calvin cycle in the Visual Lab."
+    }
+  },
+  "adaptive": {
+    "eyebrow": "Adaptive learning",
+    "title": "Every concept gets the lesson it deserves.",
+    "intro": "EDUVORA first recognizes what kind of idea it's looking at, then picks the activity that teaches it best.",
+    "typeLabel": "Concept type",
+    "activityLabel": "Activity",
+    "pairs": {
+      "definition": {
+        "type": "Definition",
+        "activity": "Visual cards",
+        "example": "What is chlorophyll?"
+      },
+      "relationship": {
+        "type": "Relationship",
+        "activity": "Concept map",
+        "example": "How light reactions feed the Calvin cycle"
+      },
+      "calculation": {
+        "type": "Calculation",
+        "activity": "Step-by-step exercise",
+        "example": "Balancing the photosynthesis equation"
+      },
+      "procedure": {
+        "type": "Process",
+        "activity": "Interactive simulation",
+        "example": "How a cell divides"
+      },
+      "application": {
+        "type": "Application",
+        "activity": "Real-world scenario",
+        "example": "Why greenhouses use artificial light"
+      }
+    },
+    "loop": {
+      "title": "Then it keeps adapting.",
+      "steps": {
+        "attempt": {
+          "title": "You answer",
+          "body": "Each answer is recorded against the concept it tests."
+        },
+        "signal": {
+          "title": "EDUVORA notices",
+          "body": "Repeated mistakes flag a concept as difficult; steady success marks it as mastered."
+        },
+        "adapt": {
+          "title": "Your path adjusts",
+          "body": "Difficult concepts return with a simpler explanation and a different activity."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Your next course deserves more than another reread.",
+    "body": "Upload a PDF and step inside it.",
+    "button": "Start Exploring"
+  }
+}

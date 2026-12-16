@@ -1,0 +1,31 @@
+{
+  "meta": "Paramètres",
+  "title": "Paramètres",
+  "subtitle": "Votre profil et vos préférences d'apprentissage.",
+  "unavailable": "Disponible avec votre compte",
+  "profile": {
+    "title": "Profil",
+    "name": "Nom affiché",
+    "email": "E-mail",
+    "emailDemo": "Pas d'e-mail — compte de démonstration"
+  },
+  "language": {
+    "title": "Langue",
+    "interface": "Langue de l'interface",
+    "interfaceHint": "Change immédiatement la langue d'EDUVORA.",
+    "learning": "Langue d'apprentissage par défaut",
+    "learningHint": "Utilisée pour les nouveaux cours, sauf si vous en choisissez une autre lors de l'import."
+  },
+  "accessibility": {
+    "title": "Accessibilité",
+    "reduceMotion": "Réduire les animations",
+    "reduceMotionHint": "Limite les animations dans tout EDUVORA.",
+    "threeD": "Monde d'apprentissage en 3D",
+    "threeDHint": "Désactivez pour toujours utiliser la version 2D."
+  },
+  "demo": {
+    "title": "Session de démonstration",
+    "body": "Vous utilisez un compte de démonstration temporaire avec des données d'exemple. Rien n'est enregistré, et la session se termine au bout de 2 heures.",
+    "leave": "Quitter la démo"
+  }
+}

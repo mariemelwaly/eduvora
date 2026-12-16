@@ -1,0 +1,57 @@
+{
+  "meta": "My Courses",
+  "title": "My Courses",
+  "subtitle": "Every course you've added, in one place.",
+  "toolbar": {
+    "search": "Search courses",
+    "searchPlaceholder": "Search by title",
+    "sort": "Sort by",
+    "sortRecent": "Most recent",
+    "sortTitle": "Title (A–Z)",
+    "sortProgress": "Progress"
+  },
+  "count": "{count, plural, one {# course} other {# courses}}",
+  "noResults": "No course matches “{query}”.",
+  "card": {
+    "chapters": "{count, plural, one {# chapter} other {# chapters}}",
+    "concepts": "{count, plural, one {# concept} other {# concepts}}",
+    "mastered": "{mastered} of {total} concepts mastered",
+    "added": "Added {date}",
+    "currentStep": "Now: {step}",
+    "open": "Open course"
+  },
+  "empty": {
+    "title": "No courses yet",
+    "body": "Upload your first PDF to start building your library.",
+    "cta": "Upload a PDF"
+  },
+  "detail": {
+    "back": "All courses",
+    "sourceFile": "Source file",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "added": "Added {date}",
+    "language": "Learning language",
+    "chapter": "Chapter {index}",
+    "conceptsIn": "{count, plural, one {# concept} other {# concepts}}",
+    "masteredCount": "{mastered}/{total} mastered",
+    "source": "Source",
+    "summaryTitle": "Course structure",
+    "laterTitle": "Interactive lessons are on their way",
+    "laterBody": "The learning world, lessons and challenges for this course arrive in a later phase of EDUVORA. For now, you can review its structure and sample progress.",
+    "processingTitle": "This course is still being analyzed",
+    "processingBody": "EDUVORA is working through the PDF. Here is where the analysis stands:",
+    "processingDemo": "In demo mode this state is a sample: it doesn't advance.",
+    "stepDone": "Done",
+    "stepCurrent": "In progress",
+    "stepPending": "Waiting",
+    "failedTitle": "This PDF couldn't be analyzed",
+    "failedAt": "Stopped at: {step}",
+    "failedHint": "Scanned documents need selectable text. Try exporting the original document as a PDF, then upload it again.",
+    "failedCta": "Upload a different file"
+  },
+  "notFound": {
+    "title": "We couldn't find this course",
+    "body": "It may have been removed, or the link is incorrect.",
+    "cta": "Back to my courses"
+  }
+}

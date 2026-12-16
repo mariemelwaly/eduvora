@@ -1,0 +1,233 @@
+{
+  "hero": {
+    "eyebrow": "Du PDF figé au cours vivant",
+    "titleLine1": "Ne lisez plus",
+    "titleLine2": "votre cours.",
+    "titleHighlight": "Explorez-le.",
+    "description": "EDUVORA transforme les longs cours PDF en cartes de concepts, leçons visuelles et défis adaptatifs — chaque idée reliée à la page d'où elle vient.",
+    "primaryCta": "Commencer l'exploration",
+    "secondaryCta": "Voir comment ça marche",
+    "points": {
+      "grounded": "Ancré dans votre PDF",
+      "adaptive": "S'adapte à votre progression",
+      "languages": "English · Français · العربية"
+    },
+    "visual": {
+      "label": "Illustration abstraite : une pile de pages PDF qui se déploie en formes géométriques d'apprentissage.",
+      "chipSource": "Chapitre 3 · p. 14",
+      "chipConcept": "Concept identifié",
+      "chipActivity": "Labo visuel prêt"
+    }
+  },
+  "marquee": {
+    "label": "Ce que vous faites avec EDUVORA",
+    "items": {
+      "upload": "Importer",
+      "discover": "Découvrir",
+      "visualize": "Visualiser",
+      "experiment": "Expérimenter",
+      "challenge": "Se défier",
+      "master": "Maîtriser"
+    }
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "Des pages figées au savoir vivant.",
+    "intro": "Quatre étapes entre le PDF que l'on vous a remis et un cours que vous avez vraiment envie d'ouvrir.",
+    "steps": {
+      "upload": {
+        "title": "Importer",
+        "body": "Déposez n'importe quel cours PDF et choisissez la langue dans laquelle vous voulez apprendre."
+      },
+      "analyze": {
+        "title": "Analyser",
+        "body": "EDUVORA lit chaque page, repère les chapitres et extrait les concepts clés — en retenant exactement où se trouve chacun."
+      },
+      "explore": {
+        "title": "Explorer",
+        "body": "Chaque concept devient l'activité qui lui convient le mieux : cartes visuelles, cartes mentales, exercices, simulations ou cas concrets."
+      },
+      "master": {
+        "title": "Maîtriser",
+        "body": "Les défis vérifient ce qui est acquis. Les points faibles reçoivent une nouvelle explication, et votre progression reste visible."
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Pourquoi EDUVORA",
+    "title": "Conçu pour comprendre, pas pour survoler.",
+    "items": {
+      "grounded": {
+        "title": "Ancré dans vos supports",
+        "body": "Les explications et les questions viennent de votre PDF — pas de nulle part — et renvoient toujours à la page d'origine.",
+        "tag": "Source · p. 14"
+      },
+      "map": {
+        "title": "Les chapitres deviennent une carte",
+        "body": "Voyez comment un cours s'articule : chapitres, concepts et liens entre eux, organisés pour vous."
+      },
+      "activities": {
+        "title": "La bonne activité pour chaque idée",
+        "body": "Définitions, relations, calculs, processus et applications ont chacun leur propre format."
+      },
+      "adaptive": {
+        "title": "Apprend comment vous apprenez",
+        "body": "Vos réponses orientent la suite : un nouvel angle quand ça ne passe pas, un défi plus difficile quand c'est acquis."
+      },
+      "languages": {
+        "title": "Trois langues, une seule expérience",
+        "body": "Apprenez en anglais, en français ou en arabe — avec une interface entièrement de droite à gauche en arabe."
+      },
+      "progress": {
+        "title": "Une progression visible",
+        "body": "Concepts terminés, notions difficiles et prochaine étape recommandée, dans une vue sereine."
+      }
+    }
+  },
+  "preview": {
+    "eyebrow": "Le monde d'apprentissage",
+    "title": "Cinq stations. Un voyage à travers votre cours.",
+    "intro": "Chaque cours devient un petit monde à explorer. Essayez cet aperçu, construit à partir d'un chapitre de biologie d'exemple.",
+    "sampleBadge": "Aperçu · cours d'exemple",
+    "sampleCourse": "Biologie · Chapitre 3 — La photosynthèse",
+    "listLabel": "Stations d'apprentissage",
+    "stationNumber": "Station {number}",
+    "stations": {
+      "discovery": {
+        "name": "Porte de la découverte",
+        "summary": "Rencontrez les concepts clés du chapitre, une carte à la fois."
+      },
+      "visual": {
+        "name": "Labo visuel",
+        "summary": "Voyez comment les idées s'articulent avant de les mémoriser."
+      },
+      "experiment": {
+        "name": "Zone d'expérimentation",
+        "summary": "Modifiez une variable et observez le résultat."
+      },
+      "challenge": {
+        "name": "Arène des défis",
+        "summary": "Vérifiez vos acquis, avec un retour immédiat."
+      },
+      "mastery": {
+        "name": "Portail de maîtrise",
+        "summary": "Faites le point sur ce que vous savez — et ce qui mérite d'être revu."
+      }
+    },
+    "discovery": {
+      "flipHint": "Touchez une carte pour la révéler",
+      "cards": {
+        "chlorophyll": {
+          "term": "Chlorophylle",
+          "definition": "Le pigment vert qui capte l'énergie lumineuse.",
+          "page": "p. 12"
+        },
+        "light": {
+          "term": "Phase lumineuse",
+          "definition": "Convertit la lumière en énergie chimique (ATP et NADPH).",
+          "page": "p. 14"
+        },
+        "calvin": {
+          "term": "Cycle de Calvin",
+          "definition": "Utilise cette énergie pour fabriquer du glucose à partir du CO₂.",
+          "page": "p. 16"
+        }
+      }
+    },
+    "visual": {
+      "inputs": "Entrées",
+      "outputs": "Sorties",
+      "process": "Photosynthèse",
+      "light": "Lumière",
+      "water": "Eau",
+      "co2": "CO₂",
+      "glucose": "Glucose",
+      "oxygen": "Oxygène",
+      "page": "Schéma de la p. 13"
+    },
+    "experiment": {
+      "sliderLabel": "Intensité lumineuse",
+      "resultLabel": "Vitesse de photosynthèse",
+      "low": "Faible",
+      "high": "Forte",
+      "rising": "Plus de lumière, photosynthèse plus rapide — la lumière est le facteur limitant.",
+      "plateau": "La vitesse plafonne : c'est maintenant le CO₂ ou la température qui limite, plus la lumière.",
+      "page": "D'après la p. 15"
+    },
+    "challenge": {
+      "question": "Où se déroule le cycle de Calvin ?",
+      "options": {
+        "stroma": "Dans le stroma du chloroplaste",
+        "thylakoid": "Dans la membrane des thylakoïdes",
+        "mitochondria": "Dans les mitochondries"
+      },
+      "correct": "Exact — le cycle de Calvin se déroule dans le stroma, grâce à l'énergie produite dans les thylakoïdes.",
+      "incorrect": "Pas tout à fait. La phase lumineuse a lieu dans les thylakoïdes ; le cycle de Calvin, dans le stroma.",
+      "source": "Revoir la p. 16",
+      "retry": "Réessayer"
+    },
+    "mastery": {
+      "mastered": "Maîtrisé",
+      "inProgress": "En cours",
+      "review": "À revoir",
+      "percent": "{value} %",
+      "next": "Prochaine étape recommandée : revoir le cycle de Calvin dans le Labo visuel."
+    }
+  },
+  "adaptive": {
+    "eyebrow": "Apprentissage adaptatif",
+    "title": "Chaque concept mérite sa propre leçon.",
+    "intro": "EDUVORA reconnaît d'abord le type d'idée qu'il a sous les yeux, puis choisit l'activité qui l'enseigne le mieux.",
+    "typeLabel": "Type de concept",
+    "activityLabel": "Activité",
+    "pairs": {
+      "definition": {
+        "type": "Définition",
+        "activity": "Cartes visuelles",
+        "example": "Qu'est-ce que la chlorophylle ?"
+      },
+      "relationship": {
+        "type": "Relation",
+        "activity": "Carte de concepts",
+        "example": "Comment la phase lumineuse alimente le cycle de Calvin"
+      },
+      "calculation": {
+        "type": "Calcul",
+        "activity": "Exercice pas à pas",
+        "example": "Équilibrer l'équation de la photosynthèse"
+      },
+      "procedure": {
+        "type": "Processus",
+        "activity": "Simulation interactive",
+        "example": "Comment une cellule se divise"
+      },
+      "application": {
+        "type": "Application",
+        "activity": "Scénario concret",
+        "example": "Pourquoi les serres utilisent la lumière artificielle"
+      }
+    },
+    "loop": {
+      "title": "Puis il continue de s'adapter.",
+      "steps": {
+        "attempt": {
+          "title": "Vous répondez",
+          "body": "Chaque réponse est enregistrée pour le concept qu'elle évalue."
+        },
+        "signal": {
+          "title": "EDUVORA le remarque",
+          "body": "Des erreurs répétées signalent un concept difficile ; des réussites régulières le marquent comme maîtrisé."
+        },
+        "adapt": {
+          "title": "Votre parcours s'ajuste",
+          "body": "Les concepts difficiles reviennent avec une explication plus simple et une autre activité."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Votre prochain cours mérite mieux qu'une énième relecture.",
+    "body": "Importez un PDF et entrez dedans.",
+    "button": "Commencer l'exploration"
+  }
+}

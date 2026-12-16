@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "EDUVORA — Apprendre au-delà des frontières.",
+    "description": "EDUVORA transforme vos cours PDF en expériences d'apprentissage interactives, visuelles et adaptatives."
+  },
+  "brand": {
+    "tagline": "Apprendre au-delà des frontières.",
+    "home": "Accueil EDUVORA"
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "howItWorks": "Comment ça marche",
+    "features": "Fonctionnalités",
+    "stations": "Monde d'apprentissage",
+    "adaptive": "Apprentissage adaptatif",
+    "login": "Se connecter",
+    "start": "Commencer l'exploration",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "language": {
+    "label": "Langue",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "footer": {
+    "description": "Une plateforme d'apprentissage propulsée par l'IA qui transforme les cours PDF en expériences interactives, visuelles et adaptatives.",
+    "product": "Produit",
+    "languages": "Langues",
+    "madeBy": "Conçu et développé par {team} pour {event}.",
+    "rights": "© {year} {brand}. Tous droits réservés."
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Cette page s'est égarée hors de la carte.",
+    "body": "L'adresse est peut-être mal saisie, ou la page a été déplacée.",
+    "back": "Retour à l'accueil"
+  }
+}
