@@ -14,8 +14,11 @@ import { InfoIcon, Notice } from "@/components/ui/Notice";
 import { SpaceIcon } from "@/components/space/SpaceIcon";
 import { cn } from "@/lib/cn";
 
-/** After this long we tell the learner the AI is busy and EDUVORA is retrying (backend: 75 s per try). */
-const SLOW_AFTER_SECONDS = 75;
+/**
+ * After this long we tell the learner the AI is busy and EDUVORA is retrying.
+ * A normal answer takes ~10–30 s; the backend gives up after ~90 s in total (backend/src/services/retry.ts).
+ */
+const SLOW_AFTER_SECONDS = 20;
 
 type UploadError = ApiErrorCode | "network" | "unknown";
 type Phase =
@@ -30,7 +33,7 @@ type Phase =
  * Choosing and validating a PDF happens in the browser first (instant feedback).
  * With the backend configured (`analysisAvailable`, see src/config/api.ts), "Analyze" sends the PDF
  * to `POST {NEXT_PUBLIC_API_URL}/api/documents`. The backend re-validates it, generates the lessons
- * with Gemini (10–60 s, longer when the AI is busy) and returns the course; we then open its world.
+ * with Gemini (10–30 s, up to ~90 s when the AI is busy) and returns the course; we then open its world.
  * Without the backend, Analyze stays disabled and the file never leaves the device.
  */
 export function UploadForm() {

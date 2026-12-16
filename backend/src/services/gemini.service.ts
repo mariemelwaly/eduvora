@@ -4,29 +4,12 @@ import { env } from "../config/env";
 import { HttpError } from "../middleware/errorHandler";
 import { buildLessonPrompt, buildSystemPrompt, type LessonLanguage } from "../prompts/lessonPrompt";
 import { aiLessonPlanJsonSchema, aiLessonPlanSchema, type AiLessonPlan } from "../types/lesson";
+import { AllModelsFailedError, modelChain, withModelFallback } from "./retry";
 
-// Which model to use on each try: main, backup, main, backup.
-// (The free tier is often "overloaded", so switching models helps a lot.)
-function modelForAttempt(attempt: number): string {
-  return attempt % 2 === 0 ? env.GEMINI_MODEL : env.GEMINI_FALLBACK_MODEL;
-}
-const MAX_ATTEMPTS = 4;
+// Always tried last if everything else is busy (skipped if it's already in the list).
+const LAST_OPTION_MODEL = "gemini-flash-lite-latest";
 
-// Give up on one try after this long, and move on to the next try.
-// Without this, an overloaded model can keep us waiting for many minutes.
-const ATTEMPT_TIMEOUT_MS = 75_000;
-
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// Errors worth retrying: busy/overloaded (429, 500, 503, 504), network problems,
-// or Gemini returning JSON that does not match our shape.
-function isRetryable(err: unknown): boolean {
-  const status = (err as { status?: number })?.status;
-  if (typeof status === "number") return [429, 500, 502, 503, 504].includes(status);
-  return true;
-}
-
-async function askGemini(model: string, text: string, language?: LessonLanguage): Promise<AiLessonPlan> {
+async function askGemini(model: string, text: string, timeoutMs: number, language?: LessonLanguage): Promise<AiLessonPlan> {
   const response = await ai.models.generateContent({
     model,
     contents: buildLessonPrompt(text),
@@ -37,13 +20,13 @@ async function askGemini(model: string, text: string, language?: LessonLanguage)
       temperature: 0.4,
       // Less "thinking" = much faster answers; summaries and quizzes don't need deep reasoning.
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      // Our own loop does the retries, so turn off the library's built-in retries.
-      httpOptions: { timeout: ATTEMPT_TIMEOUT_MS, retryOptions: { attempts: 1 } },
+      // Our own retry rules (services/retry.ts) do the retries, so turn off the library's.
+      httpOptions: { timeout: timeoutMs, retryOptions: { attempts: 1 } },
     },
   });
 
   const raw = response.text;
-  if (!raw) throw new Error("Gemini returned an empty answer");
+  if (!raw) throw new SyntaxError("Gemini returned an empty answer");
 
   // JSON.parse turns the text into an object; zod checks it has the right shape.
   return aiLessonPlanSchema.parse(JSON.parse(raw));
@@ -51,24 +34,18 @@ async function askGemini(model: string, text: string, language?: LessonLanguage)
 
 // language: write the lessons in this language (optional; default = same as the PDF).
 export async function generateLessons(text: string, language?: LessonLanguage): Promise<AiLessonPlan> {
-  let lastError: unknown;
+  const models = modelChain(env.GEMINI_MODEL, env.GEMINI_FALLBACK_MODEL, LAST_OPTION_MODEL);
+  console.log(`Gemini: generating lessons (models in order: ${models.join(" → ")})`);
 
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const model = modelForAttempt(attempt);
-    try {
-      const started = Date.now();
-      const plan = await askGemini(model, text, language);
-      console.log(`Gemini (${model}) answered in ${((Date.now() - started) / 1000).toFixed(1)}s`);
-      return plan;
-    } catch (err) {
-      lastError = err;
-      const message = err instanceof Error ? err.message.slice(0, 150) : String(err);
-      console.warn(`Gemini attempt ${attempt + 1}/${MAX_ATTEMPTS} with ${model} failed: ${message}`);
-      if (!isRetryable(err)) break;
-      if (attempt < MAX_ATTEMPTS - 1) await sleep(2000 * (attempt + 1)); // wait 2s, 4s, 6s
-    }
+  try {
+    const result = await withModelFallback(models, (model, timeoutMs) => askGemini(model, text, timeoutMs, language));
+    console.log(
+      `Gemini: SUCCESS with ${result.model} after ${result.attempts} ${result.attempts === 1 ? "try" : "tries"} ` +
+        `in ${(result.elapsedMs / 1000).toFixed(1)}s`,
+    );
+    return result.value;
+  } catch (err) {
+    console.error("Gemini: all models failed.", err instanceof AllModelsFailedError ? err.lastError : err);
+    throw new HttpError(503, "ai_busy", "The AI is busy right now. Please try again in a minute.");
   }
-
-  console.error("Gemini failed:", lastError);
-  throw new HttpError(503, "ai_busy", "The AI is busy right now. Please try again in a minute.");
 }

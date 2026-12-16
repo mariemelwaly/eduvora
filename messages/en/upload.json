@@ -44,9 +44,9 @@
   },
   "loading": {
     "title": "Analyzing your course…",
-    "body": "The AI is reading your PDF and writing chapters, lessons and quizzes. This usually takes 10–60 seconds. Please keep this page open.",
+    "body": "The AI is reading your PDF and writing chapters, lessons and quizzes. This usually takes 10–30 seconds. Please keep this page open.",
     "elapsed": "Time elapsed: {seconds} s",
-    "slow": "Still working. The AI is busy right now, so EDUVORA retries automatically. This can take a few minutes.",
+    "slow": "Still working. The AI is very busy right now, so EDUVORA is retrying automatically and may switch to another AI model. This can take up to about 90 seconds.",
     "cancel": "Cancel"
   },
   "success": "Your course is ready! Opening the learning world…",

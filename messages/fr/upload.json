@@ -44,9 +44,9 @@
   },
   "loading": {
     "title": "Analyse de votre cours…",
-    "body": "L'IA lit votre PDF et rédige les chapitres, les leçons et les quiz. Cela prend en général 10 à 60 secondes. Gardez cette page ouverte.",
+    "body": "L'IA lit votre PDF et rédige les chapitres, les leçons et les quiz. Cela prend en général 10 à 30 secondes. Gardez cette page ouverte.",
     "elapsed": "Temps écoulé : {seconds} s",
-    "slow": "Toujours en cours. L'IA est très sollicitée en ce moment, alors EDUVORA réessaie automatiquement. Cela peut prendre quelques minutes.",
+    "slow": "Toujours en cours. L'IA est très sollicitée en ce moment : EDUVORA réessaie automatiquement et peut passer à un autre modèle d'IA. Cela peut prendre jusqu'à 90 secondes environ.",
     "cancel": "Annuler"
   },
   "success": "Votre cours est prêt ! Ouverture du monde d'apprentissage…",

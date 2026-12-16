@@ -46,6 +46,7 @@ This creates the tables `documents`, `chapters`, `concepts` and a private Storag
 | `npm run test:gemini` | Send a tiny request to check the Gemini key and model |
 | `npm run check:supabase` | Check the tables and bucket exist |
 | `npm run test:lessons -- file.pdf` | Try PDF → Gemini without the database |
+| `npm run test:retry` | Check the retry/fallback rules with fake errors (no Gemini call) |
 
 ---
 
@@ -62,8 +63,9 @@ Base URL: `http://localhost:4000`
 - Body: `multipart/form-data` with field **`file`** = the PDF (max 10 MB, must contain selectable text)
 - Optional field **`language`** = `en` | `fr` | `ar`: Gemini writes all lessons in that language
   (without it, lessons use the PDF's own language)
-- ⏱ Usually takes **10–60 seconds** (Gemini is working). When Gemini's free tier is overloaded we
-  retry automatically, so it can take **up to ~5 minutes**. Show a loading screen and don't set a short fetch timeout!
+- ⏱ Usually takes **10–30 seconds** (Gemini is working). When Gemini's free tier is overloaded we
+  retry automatically (see "AI retries" below), so it can take **up to ~90 seconds**. Show a loading screen
+  and don't set a fetch timeout shorter than 2 minutes!
 - Returns **201** with the lessons:
 
 ```json
@@ -136,7 +138,23 @@ Use **`code`** to show a translated message (the frontend does this in `src/comp
 
 ---
 
-## 4. Project structure
+## 4. AI retries (Gemini free tier is often busy)
+
+Order of models: `GEMINI_MODEL` → `GEMINI_FALLBACK_MODEL` → `gemini-flash-lite-latest` (duplicates are skipped).
+
+| Gemini answers | What we do |
+|---|---|
+| 503 / 429 / 500 / 502 (busy) | Retry the **same** model after 2 s, 4 s, 8 s, 16 s (max 4 retries) |
+| Timeout / 504 (too slow), 404 (model not available) | Switch to the **next** model right away |
+| Invalid JSON | Retry the same model after 2 s |
+| Other 4xx (our request is wrong) | Stop and return `ai_busy` |
+
+Everything stays inside a **90 s budget** (max 45 s per call). If a long wait would eat the time the next
+models need, we switch model instead. The log shows which model won, e.g.
+`Gemini: SUCCESS with gemini-flash-latest after 3 tries in 21.4s`. Check the rules offline with
+`npm run test:retry` (fake errors, instant).
+
+## 5. Project structure
 
 ```
 src/
@@ -147,7 +165,8 @@ src/
   controllers/             runs the upload flow step by step
   services/
     pdf.service.ts         PDF → text
-    gemini.service.ts      text → lessons (75s limit per try, up to 4 tries, main/backup model)
+    gemini.service.ts      text → lessons (calls Gemini through retry.ts)
+    retry.ts               retries, backoff and model fallback, all within ~90 s
     storage.service.ts     save PDF in Supabase Storage
     lessons.service.ts     save/read chapters and concepts
   prompts/lessonPrompt.ts  instructions for Gemini

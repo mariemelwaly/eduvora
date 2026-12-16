@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test:gemini": "tsx scripts/test-gemini.ts",
     "check:supabase": "tsx scripts/check-supabase.ts",
-    "test:lessons": "tsx scripts/test-lessons.ts"
+    "test:lessons": "tsx scripts/test-lessons.ts",
+    "test:retry": "tsx scripts/test-retry.ts"
   },
   "engines": {
     "node": ">=20"

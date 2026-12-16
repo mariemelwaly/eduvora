@@ -21,7 +21,7 @@ the path adapts to the learner's results.
 With `NEXT_PUBLIC_API_URL` set in `.env.local`, the space uses **real data** from the backend:
 
 - **Upload → Analyze** sends the PDF (and the chosen learning language) to the backend. A live status with
-  the elapsed time is shown while Gemini works (10–60 s, longer if the AI is busy), with friendly translated
+  the elapsed time is shown while Gemini works (10–30 s; up to ~90 s if the AI is busy, and the page says so), with friendly translated
   errors for every backend error code. When it's done, the course's Learning World opens.
 - **Learning World** (`/space/courses/[id]/world`): each chapter is a 3D station, each concept a shape. Click a
   shape (or a lesson in the list below it) to open the lesson. 2D fallback without WebGL / with reduced motion.
@@ -118,7 +118,7 @@ A separate Node.js API (Express + TypeScript) lives in [`backend/`](backend/). I
 | Endpoint | What it does |
 |---|---|
 | `GET /api/health` | `{ "ok": true }` |
-| `POST /api/documents` | multipart `file` = PDF (max **10 MB**, selectable text), optional `language`. Returns the lessons (10–60 s, up to ~5 min if Gemini is busy) |
+| `POST /api/documents` | multipart `file` = PDF (max **10 MB**, selectable text), optional `language`. Returns the lessons (10–30 s, up to ~90 s if Gemini is busy) |
 | `GET /api/documents` | Lists all documents (for My Courses) |
 | `GET /api/documents/:id` | Returns saved lessons again |
 
