@@ -1,15 +1,20 @@
+import { ThinkingLevel } from "@google/genai";
 import { ai } from "../lib/gemini";
 import { env } from "../config/env";
 import { HttpError } from "../middleware/errorHandler";
 import { LESSON_SYSTEM_PROMPT, buildLessonPrompt } from "../prompts/lessonPrompt";
 import { aiLessonPlanJsonSchema, aiLessonPlanSchema, type AiLessonPlan } from "../types/lesson";
 
-// Which model to use on each try: the main one twice, then the backup model twice.
-// (The free tier is often "overloaded" for a few seconds, so retrying helps a lot.)
+// Which model to use on each try: main, backup, main, backup.
+// (The free tier is often "overloaded", so switching models helps a lot.)
 function modelForAttempt(attempt: number): string {
-  return attempt < 2 ? env.GEMINI_MODEL : env.GEMINI_FALLBACK_MODEL;
+  return attempt % 2 === 0 ? env.GEMINI_MODEL : env.GEMINI_FALLBACK_MODEL;
 }
 const MAX_ATTEMPTS = 4;
+
+// Give up on one try after this long, and move on to the next try.
+// Without this, an overloaded model can keep us waiting for many minutes.
+const ATTEMPT_TIMEOUT_MS = 75_000;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -30,6 +35,10 @@ async function askGemini(model: string, text: string): Promise<AiLessonPlan> {
       responseMimeType: "application/json",
       responseJsonSchema: aiLessonPlanJsonSchema,
       temperature: 0.4,
+      // Less "thinking" = much faster answers; summaries and quizzes don't need deep reasoning.
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      // Our own loop does the retries, so turn off the library's built-in retries.
+      httpOptions: { timeout: ATTEMPT_TIMEOUT_MS, retryOptions: { attempts: 1 } },
     },
   });
 
