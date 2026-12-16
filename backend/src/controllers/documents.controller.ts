@@ -4,22 +4,33 @@ import { HttpError } from "../middleware/errorHandler";
 import { extractPdfText } from "../services/pdf.service";
 import { uploadPdfToStorage } from "../services/storage.service";
 import { generateLessons } from "../services/gemini.service";
+import { LESSON_LANGUAGES, type LessonLanguage } from "../prompts/lessonPrompt";
 import {
   createDocument,
   getDocumentLessons,
+  listDocuments,
   saveLessons,
   updateDocument,
 } from "../services/lessons.service";
 
-// POST /api/documents  (form-data, field "file" = the PDF)
+// Optional form field "language" = "en" | "fr" | "ar". Anything else is ignored.
+function readLanguage(value: unknown): LessonLanguage | undefined {
+  return typeof value === "string" && value in LESSON_LANGUAGES ? (value as LessonLanguage) : undefined;
+}
+
+// POST /api/documents  (form-data: "file" = the PDF, optional "language")
 // The full flow: read PDF -> save file -> ask Gemini -> save lessons -> return JSON.
 export async function uploadDocument(req: Request, res: Response) {
   const file = req.file;
-  if (!file) throw new HttpError(400, 'Please upload a PDF in the form field "file"');
+  if (!file) throw new HttpError(400, "no_file", 'Please upload a PDF in the form field "file"');
+  const language = readLanguage(req.body?.language);
 
   // 1) Read the text first. If the PDF is bad, we stop before saving anything.
   const { text, pages, truncated } = await extractPdfText(file.buffer);
-  console.log(`PDF "${file.originalname}": ${pages} pages, ${text.length} chars${truncated ? " (truncated)" : ""}`);
+  console.log(
+    `PDF "${file.originalname}": ${pages} pages, ${text.length} chars${truncated ? " (truncated)" : ""}` +
+      (language ? `, lessons in ${language}` : ""),
+  );
 
   // 2) Create the document row (status = "processing").
   const documentId = await createDocument(file.originalname);
@@ -30,7 +41,7 @@ export async function uploadDocument(req: Request, res: Response) {
     await updateDocument(documentId, { storage_path: storagePath });
 
     // 4) Ask Gemini to build chapters, concepts and quizzes.
-    const plan = await generateLessons(text);
+    const plan = await generateLessons(text, language);
 
     // 5) Save the lessons and mark the document as ready.
     await saveLessons(documentId, plan);
@@ -46,13 +57,18 @@ export async function uploadDocument(req: Request, res: Response) {
   res.status(201).json(lessons);
 }
 
+// GET /api/documents  -> list of all documents (newest first)
+export async function listAllDocuments(_req: Request, res: Response) {
+  res.json({ documents: await listDocuments() });
+}
+
 // GET /api/documents/:id
 export async function getDocument(req: Request, res: Response) {
   const id = z.uuid().safeParse(req.params.id);
-  if (!id.success) throw new HttpError(404, "Document not found");
+  if (!id.success) throw new HttpError(404, "not_found", "Document not found");
 
   const lessons = await getDocumentLessons(id.data);
-  if (!lessons) throw new HttpError(404, "Document not found");
+  if (!lessons) throw new HttpError(404, "not_found", "Document not found");
 
   res.json(lessons);
 }

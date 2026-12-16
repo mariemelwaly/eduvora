@@ -3,6 +3,7 @@ import type {
   AiLessonPlan,
   Chapter,
   DocumentStatus,
+  DocumentSummary,
   LessonsResponse,
   QuizQuestion,
 } from "../types/lesson";
@@ -116,4 +117,33 @@ export async function getDocumentLessons(documentId: string): Promise<LessonsRes
     createdAt: data.created_at,
     chapters,
   };
+}
+
+// List all documents, newest first, with how many chapters and concepts each has.
+// (For "My Courses" in the frontend.)
+export async function listDocuments(): Promise<DocumentSummary[]> {
+  const { data, error } = await supabase
+    .from("documents")
+    .select("id, file_name, status, created_at, chapters(id, concepts(count))")
+    .order("created_at", { ascending: false })
+    .returns<
+      {
+        id: string;
+        file_name: string;
+        status: DocumentStatus;
+        created_at: string;
+        chapters: { id: string; concepts: { count: number }[] }[];
+      }[]
+    >();
+
+  if (error) throw new Error(`Could not list documents: ${error.message}`);
+
+  return data.map((doc) => ({
+    documentId: doc.id,
+    fileName: doc.file_name,
+    status: doc.status,
+    createdAt: doc.created_at,
+    chapterCount: doc.chapters.length,
+    conceptCount: doc.chapters.reduce((sum, chapter) => sum + (chapter.concepts[0]?.count ?? 0), 0),
+  }));
 }

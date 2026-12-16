@@ -93,3 +93,13 @@ export interface LessonsResponse {
   createdAt: string;
   chapters: Chapter[];
 }
+
+// One row in the list of documents (GET /api/documents).
+export interface DocumentSummary {
+  documentId: string;
+  fileName: string;
+  status: DocumentStatus;
+  createdAt: string;
+  chapterCount: number;
+  conceptCount: number;
+}

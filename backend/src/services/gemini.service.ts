@@ -2,7 +2,7 @@ import { ThinkingLevel } from "@google/genai";
 import { ai } from "../lib/gemini";
 import { env } from "../config/env";
 import { HttpError } from "../middleware/errorHandler";
-import { LESSON_SYSTEM_PROMPT, buildLessonPrompt } from "../prompts/lessonPrompt";
+import { buildLessonPrompt, buildSystemPrompt, type LessonLanguage } from "../prompts/lessonPrompt";
 import { aiLessonPlanJsonSchema, aiLessonPlanSchema, type AiLessonPlan } from "../types/lesson";
 
 // Which model to use on each try: main, backup, main, backup.
@@ -26,12 +26,12 @@ function isRetryable(err: unknown): boolean {
   return true;
 }
 
-async function askGemini(model: string, text: string): Promise<AiLessonPlan> {
+async function askGemini(model: string, text: string, language?: LessonLanguage): Promise<AiLessonPlan> {
   const response = await ai.models.generateContent({
     model,
     contents: buildLessonPrompt(text),
     config: {
-      systemInstruction: LESSON_SYSTEM_PROMPT,
+      systemInstruction: buildSystemPrompt(language),
       responseMimeType: "application/json",
       responseJsonSchema: aiLessonPlanJsonSchema,
       temperature: 0.4,
@@ -49,14 +49,15 @@ async function askGemini(model: string, text: string): Promise<AiLessonPlan> {
   return aiLessonPlanSchema.parse(JSON.parse(raw));
 }
 
-export async function generateLessons(text: string): Promise<AiLessonPlan> {
+// language: write the lessons in this language (optional; default = same as the PDF).
+export async function generateLessons(text: string, language?: LessonLanguage): Promise<AiLessonPlan> {
   let lastError: unknown;
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     const model = modelForAttempt(attempt);
     try {
       const started = Date.now();
-      const plan = await askGemini(model, text);
+      const plan = await askGemini(model, text, language);
       console.log(`Gemini (${model}) answered in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       return plan;
     } catch (err) {
@@ -69,5 +70,5 @@ export async function generateLessons(text: string): Promise<AiLessonPlan> {
   }
 
   console.error("Gemini failed:", lastError);
-  throw new HttpError(503, "The AI is busy right now. Please try again in a minute.");
+  throw new HttpError(503, "ai_busy", "The AI is busy right now. Please try again in a minute.");
 }
