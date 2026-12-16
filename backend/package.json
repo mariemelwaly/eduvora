@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test:gemini": "tsx scripts/test-gemini.ts",
-    "check:supabase": "tsx scripts/check-supabase.ts"
+    "check:supabase": "tsx scripts/check-supabase.ts",
+    "test:lessons": "tsx scripts/test-lessons.ts"
   },
   "engines": {
     "node": ">=20"
