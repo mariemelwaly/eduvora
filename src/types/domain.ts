@@ -59,6 +59,42 @@ export type CourseAnalysisInfo = {
   engine: AnalysisEngine;
   /** Pages actually sent to analysis (may be fewer than pageCount for very long PDFs). */
   pagesAnalyzed: number;
+  /** Page numbers printed on the PDF's pages, by PDF page index ("4" → "21"). Absent on older courses. */
+  pageLabels?: Record<string, string>;
+  /** Parts of the PDF that did not become lessons, and why. Absent on older courses. */
+  coverage?: CoverageNote[];
+  /** How the generated content was checked against the PDF. Absent on older courses. */
+  grounding?: GroundingSummary;
+};
+
+/** Why part of a PDF is not in the lessons (shown to the learner with its pages, never hidden). */
+export type CoverageReason =
+  | "cover"
+  | "toc"
+  | "scanned"
+  | "unreadable"
+  | "figure"
+  | "not_analyzed"
+  | "no_concept"
+  | "exercise_unlinked"
+  | "exercise_no_answer";
+
+export type CoverageNote = { title: string; pages: number[]; reason: CoverageReason };
+
+/**
+ * Result of checking every generated statement and question against the PDF:
+ * verified content is shown; rejected content is removed (and counted); unreadable pages
+ * (scans) and pictures can't be checked and are listed so the learner can read them in the PDF.
+ */
+export type GroundingSummary = {
+  statements: { verified: number; rejected: number };
+  questions: { verified: number; rejected: number };
+  /** Page references that pointed to the wrong page and were corrected. */
+  pageRefsCorrected: number;
+  /** Concepts whose generated content could not be verified at all (only their PDF passage is shown). */
+  unverifiedConcepts: number;
+  unreadablePages: number[];
+  figurePages: number[];
 };
 
 export type Course = CourseSummary & {
@@ -97,6 +133,8 @@ export type QuizQuestion = {
   answerIndex: number;
   /** Why the answer is right, grounded in the PDF. */
   explanation: string;
+  /** The verbatim passage of the PDF that proves the answer (server-side only). */
+  evidence?: { pages: PageRange; quote: string };
 };
 
 /**

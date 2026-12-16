@@ -120,14 +120,22 @@ const numbers = (s) => norm(s).match(/\d+(?:\.\d+)?(?:\^\d+)?/g) ?? [];
 
 function truthIndex(text) {
   const ws = words(text);
-  return { text: norm(text), compact: compact(text), words: new Set(ws), bigrams: new Set(ws.slice(1).map((w, i) => ws[i] + " " + w)), numbers: new Set(numbers(text)) };
+  return { text: String(text).split("\n").map(norm).join("\n"), compact: compact(text), words: new Set(ws), bigrams: new Set(ws.slice(1).map((w, i) => ws[i] + " " + w)), numbers: new Set(numbers(text)) };
 }
 /** Is a statement supported by the truth? Words, word order (bigrams) and every number must match. */
 function support(statement, idx) {
+  // A reading of a table ("Row : cell · Row : cell"): every pair must sit in one row of a table.
+  const pairs = String(statement).split(" · ").map((p) => p.split(" : "));
+  if (pairs.length >= 2 && pairs.every((p) => p.length === 2)) {
+    const rows = idx.text.split("\n").filter((l) => l.includes("|"));
+    const bad = pairs.find(([k, v]) => !rows.some((r) => r.includes(norm(k)) && r.includes(norm(v))));
+    return bad ? { ok: false, why: `table pair not in one row: ${bad.join(" : ")}` } : { ok: true };
+  }
   const ws = words(statement);
   const nums = numbers(statement);
   if (nums.some((n) => !idx.numbers.has(n))) return { ok: false, why: `number ${nums.find((n) => !idx.numbers.has(n))} not in PDF` };
-  if (ws.length === 0) return { ok: true };
+  // A pure formula ("On a P(Ā) = 1 − P(A)" has no long words): it must appear as written.
+  if (ws.length === 0) return idx.compact.includes(compact(statement)) ? { ok: true } : { ok: false, why: "formula not found as written" };
   const cov = ws.filter((w) => idx.words.has(w)).length / ws.length;
   const bg = ws.slice(1).map((w, i) => ws[i] + " " + w);
   const bcov = bg.length ? bg.filter((b) => idx.bigrams.has(b)).length / bg.length : 1;
@@ -172,10 +180,10 @@ function visibleStatements(out) {
       (L.keyPoints ?? []).forEach((x) => push("keyPoint", x));
       sentencesOf(L.explanation).forEach((x) => push("explanation", x));
       const a = L.activity;
-      if (a?.kind === "cards") a.cards.forEach((c) => (push("card", c.meaning), push("card example", c.example)));
-      if (a?.kind === "chain") a.links.forEach((l) => (push("chain cause", l.cause), push("chain effect", l.effect)));
-      if (a?.kind === "steps") a.steps.forEach((s) => push("step", s));
-      if (a?.kind === "worked") (push("worked problem", a.problem), a.steps.forEach((s) => push("worked step", s)), push("worked result", a.result));
+      if (a?.kind === "cards") for (const c of a.cards) { push("card", c.meaning); push("card example", c.example); }
+      if (a?.kind === "chain") for (const l of a.links) { push("chain cause", l.cause); push("chain effect", l.effect); }
+      if (a?.kind === "steps") for (const s of a.steps) push("step", s);
+      if (a?.kind === "worked") { push("worked problem", a.problem); for (const s of a.steps) push("worked step", s); push("worked result", a.result); }
       if (a?.kind === "scenario") push("scenario", a.situation);
       for (const q of L.quiz ?? []) {
         const answer = q.choices[q.answerIndex];
@@ -240,7 +248,8 @@ function scoreUnderstanding(out, exp, truth) {
     const items = [...(L?.keyPoints ?? [])];
     if (L?.activity?.kind === "steps") items.push(...L.activity.steps);
     for (const text of items) {
-      const best = pageIdx.findIndex((idx) => support(text, idx).ok) + 1;
+      const exact = pageIdx.findIndex((idx) => idx.compact.includes(compact(text)));
+      const best = (exact >= 0 ? exact : pageIdx.findIndex((idx) => support(text, idx).ok)) + 1;
       if (!best) continue;
       leakChecks++;
       if (best < ch.pages.from || best > ch.pages.to) leaks.push(`${k.title}: "${text.slice(0, 50)}" is from p.${best}`);

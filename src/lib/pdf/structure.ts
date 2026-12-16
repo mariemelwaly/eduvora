@@ -205,7 +205,9 @@ function pageBlocks(page: number, lines: Line[], s: Stats): PdfBlock[] {
       else push("figure", l.text);
       continue;
     }
-    if (isFormula(l)) {
+    // A formula-looking line that continues an unfinished sentence ("… = 1/2 ×" / "1/2 = 1/4.") stays in it.
+    const open = para.length > 0 && !endsSentence(para[para.length - 1].text) && Math.abs(l.x0 - para[para.length - 1].colX0) < l.size * 1.5;
+    if (!open && isFormula(l)) {
       flush();
       push("formula", l.text);
       continue;

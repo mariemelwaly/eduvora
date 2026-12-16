@@ -1,9 +1,7 @@
 import "server-only";
-import { analyzeWithGemini, isGeminiConfigured } from "@/lib/ai/geminiAnalyzer";
-import { analyzeLocally } from "@/lib/ai/localAnalyzer";
-import { findSourcePassage } from "@/lib/ai/textActivities";
-import type { AnalysisInput, AnalysisResult, OnStep } from "@/lib/ai/types";
-import { PdfReadError, extractPdfPages } from "@/lib/pdf/extract";
+import type { AnalysisInput, OnStep } from "@/lib/ai/types";
+import { PdfReadError } from "@/lib/pdf/extract";
+import { analyzePdf, type AnalyzedCourse } from "./analyzePdf";
 import {
   failCourse,
   readUploadedPdf,
@@ -11,11 +9,7 @@ import {
   updateCourse,
   updateLearningState,
 } from "@/lib/store/workspaceStore";
-import { processingSteps, type Chapter, type ID, type Lesson, type ProcessingStep } from "@/types/domain";
-
-/** Analysis limits: very long PDFs are analyzed up to here, and the course says so. */
-const MAX_ANALYZED_PAGES = 120;
-const MAX_ANALYZED_CHARS = 400_000;
+import { processingSteps, type ID, type ProcessingStep } from "@/types/domain";
 
 /**
  * Runs the whole pipeline for one uploaded course. Called in the background (`after()`), so it
@@ -32,28 +26,28 @@ export async function processCourse(workspaceId: string, courseId: ID, title: st
 
   try {
     await setProcessingStep(workspaceId, courseId, "extracting");
-    let pages: string[];
+    let bytes: Uint8Array;
     try {
-      pages = await extractPdfPages(await readUploadedPdf(workspaceId, courseId));
+      bytes = await readUploadedPdf(workspaceId, courseId);
+    } catch {
+      await failCourse(workspaceId, courseId, "extracting", "unreadable_pdf");
+      return;
+    }
+    let analyzed: AnalyzedCourse;
+    try {
+      analyzed = await analyzePdf(bytes, {
+        title,
+        language,
+        onStep,
+        onExtracted: (pageCount) => updateCourse(workspaceId, courseId, (s) => ({ ...s, course: { ...s.course, pageCount } })),
+      });
     } catch (e) {
-      await failCourse(workspaceId, courseId, "extracting", e instanceof PdfReadError ? e.code : "unreadable_pdf");
+      if (!(e instanceof PdfReadError)) throw e;
+      await failCourse(workspaceId, courseId, "extracting", e.code);
       return;
     }
 
-    const analyzed = limitPages(pages);
-    await updateCourse(workspaceId, courseId, (s) => ({ ...s, course: { ...s.course, pageCount: pages.length } }));
-    const input: AnalysisInput = { title, language, pages: analyzed };
-
-    let result: AnalysisResult;
-    try {
-      result = isGeminiConfigured() ? await analyzeWithGemini(input, onStep) : await analyzeLocally(input, onStep);
-    } catch (e) {
-      if (!isGeminiConfigured()) throw e;
-      console.error(`[eduvora] Gemini analysis failed for ${courseId}, using the offline analyzer:`, e);
-      result = await analyzeLocally(input, onStep);
-    }
-
-    const { chapters, lessons } = toCourseContent(result, analyzed);
+    const { chapters, lessons, analysis, pageCount } = analyzed;
     await updateCourse(workspaceId, courseId, (s) => {
       return {
         lessons,
@@ -62,10 +56,11 @@ export async function processCourse(workspaceId: string, courseId: ID, title: st
           ...s.course,
           processing: undefined,
           status: "ready",
+          pageCount,
           chapters,
           chapterCount: chapters.length,
           conceptCount: chapters.reduce((n, ch) => n + ch.concepts.length, 0),
-          analysis: { engine: result.engine, pagesAnalyzed: analyzed.length },
+          analysis,
         },
       };
     });
@@ -83,48 +78,4 @@ export async function processCourse(workspaceId: string, courseId: ID, title: st
     console.error(`[eduvora] Analysis failed for ${courseId}:`, e);
     await failCourse(workspaceId, courseId, current, "analysis_failed").catch(() => undefined);
   }
-}
-
-function limitPages(pages: string[]) {
-  const kept: string[] = [];
-  let chars = 0;
-  for (const page of pages.slice(0, MAX_ANALYZED_PAGES)) {
-    if (kept.length > 0 && chars + page.length > MAX_ANALYZED_CHARS) break;
-    kept.push(page);
-    chars += page.length;
-  }
-  return kept;
-}
-
-/** Gives the analyzer's drafts stable ids: ch1…, k1…, q1…. */
-function toCourseContent(result: AnalysisResult, pages: string[]): { chapters: Chapter[]; lessons: Record<ID, Lesson> } {
-  const lessons: Record<ID, Lesson> = {};
-  let conceptNo = 0;
-  const chapters: Chapter[] = result.chapters.map((draft, c) => {
-    const chapterId = `ch${c + 1}`;
-    return {
-      id: chapterId,
-      index: c + 1,
-      title: draft.title,
-      pages: draft.pages,
-      concepts: draft.concepts.map((concept, k) => {
-        const id = `k${++conceptNo}`;
-        const lesson = result.lessons[c][k];
-        lessons[id] = {
-          conceptId: id,
-          activityKind: lesson.activityKind,
-          version: 2,
-          bigIdea: lesson.bigIdea,
-          activity: lesson.activity,
-          keyPoints: lesson.keyPoints,
-          explanation: lesson.explanation,
-          // Verbatim from the extracted PDF text (never model-written), for "See it in your PDF".
-          source: findSourcePassage(pages, concept.title, concept.pages),
-          quiz: lesson.quiz.map((q, i) => ({ id: `q${i + 1}`, ...q })),
-        };
-        return { id, chapterId, title: concept.title, summary: concept.summary, type: concept.type, sourcePages: concept.pages };
-      }),
-    };
-  });
-  return { chapters, lessons };
 }

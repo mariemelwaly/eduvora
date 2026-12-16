@@ -3,7 +3,7 @@
  * without Next.js — used by the PDF evaluation. Dev tool only; uses the project's own `typescript`.
  *   node --import ./scripts/eval/ts-loader.mjs …
  */
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { createRequire, registerHooks } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -14,7 +14,7 @@ const ts = createRequire(root)("typescript");
 function withExtension(url) {
   for (const candidate of ["", ".ts", ".tsx", "/index.ts"]) {
     const u = new URL(url.href + candidate);
-    if (existsSync(u) && !u.pathname.endsWith("/")) return u.href;
+    if (statSync(u, { throwIfNoEntry: false })?.isFile()) return u.href;
   }
   return url.href;
 }

@@ -1,11 +1,17 @@
-import type { ActivityKind, AnalysisEngine, ConceptType, LearningLanguage, LessonActivity, LessonActivityKind, PageRange } from "@/types/domain";
+import type { PdfDocument } from "@/lib/pdf/types";
+import type { ActivityKind, AnalysisEngine, ConceptType, CoverageNote, LearningLanguage, LessonActivity, LessonActivityKind, PageRange } from "@/types/domain";
 
 /** What an analyzer receives: page texts (index 0 = page 1), already trimmed to the analysis limit. */
 export type AnalysisInput = {
   title: string;
   language: LearningLanguage;
   pages: string[];
+  /** The structured document (headings, lists, tables…) the page texts come from. */
+  document?: PdfDocument;
 };
+
+/** A verbatim quote of the PDF that supports a piece of content. */
+export type Evidence = { pages: PageRange; quote: string };
 
 /** Pipeline steps an analyzer reports as it really moves through them. */
 export type AnalysisStep = "identifying_chapters" | "analyzing_concepts" | "generating_activities";
@@ -29,6 +35,8 @@ export type DraftQuestion = {
   choices: string[];
   answerIndex: number;
   explanation: string;
+  /** The passage that proves the right answer (required to pass grounding). */
+  evidence?: Evidence;
 };
 
 export type DraftLesson = {
@@ -38,17 +46,22 @@ export type DraftLesson = {
   keyPoints: string[];
   explanation: string;
   quiz: DraftQuestion[];
+  /** The concept's own passage (verbatim), when the analyzer knows it exactly. */
+  source?: Evidence;
 };
+
+export type { CoverageNote } from "@/types/domain";
 
 /** lessons[c][k] is the lesson for chapters[c].concepts[k]. */
 export type AnalysisResult = {
   engine: AnalysisEngine;
   chapters: DraftChapter[];
   lessons: DraftLesson[][];
+  coverage?: CoverageNote[];
 };
 
 export const MAX_CHAPTERS = 8;
-export const MAX_CONCEPTS_PER_CHAPTER = 5;
+export const MAX_CONCEPTS_PER_CHAPTER = 6;
 export const QUESTIONS_PER_LESSON = 3;
 
 /** Which activity genuinely fits each kind of concept. */
