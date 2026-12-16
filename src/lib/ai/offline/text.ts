@@ -89,9 +89,9 @@ const COPULA = [
 ];
 /** "Active transport moves substances…": only trusted at the start of a paragraph. */
 const VERB_DEF = [
-  /^(.{2,40}?)\s+(?:moves|measures|describes|produces|converts|transports|stores|controls|consists of|contains|represents|carries|links)\s+/i,
-  /^(.{2,40}?)\s+(?:mesure|décrit|représente|contient|transforme|transporte|relie)\s+/i,
-  /^(.{2,40}?)\s+(?:يقيس|يصف|ينقل|يمثل|يحول)\s+/,
+  /^(.{2,40}?)\s+(?:moves|measures|describes|produces|converts|transports|stores|controls|consists of|contains|represents|carries|links|is responsible for|is in charge of|manages|handles|studies|organizes|organises|ensures|covers|includes|groups|recruits|transforms)\s+/i,
+  /^(.{2,40}?)\s+(?:mesure|décrit|représente|contient|transforme|transporte|relie|est chargée? de|gère|assure|regroupe|recrute|étudie|organise|englobe|comprend|rassemble)\s+/i,
+  /^(.{2,40}?)\s+(?:يقيس|يصف|ينقل|يمثل|يحول|يدير|يضم|تدير|تضم)\s+/,
 ];
 /** "Two events A and B are independent if…" → "Independent events" / "Événements indépendants". */
 const ADJ_DEF = [
@@ -139,7 +139,9 @@ export function definedTerm(sentence: string, paragraphStart: boolean): Term | n
       if (validTitle(t)) return { title: capitalize(t), kind: "copula" };
     }
   }
-  if (paragraphStart)
+  // Verb-based definitions: at a paragraph start, or with a definite-article subject anywhere
+  // ("La fonction commerciale est chargée de…", "The OSI model describes…").
+  if (paragraphStart || /^(?:the|le|la|les|l['’])\s*\p{L}/iu.test(s))
     for (const re of VERB_DEF) {
       const m = s.match(re);
       if (m) {

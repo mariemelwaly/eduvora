@@ -194,6 +194,76 @@ const docs = {
     ] },
   ] },
 
+  "d7-gestion-entreprise-fr": { lang: "fr", header: (c) => `GESTION 1 · ${c}`, firstLabel: 1, pages: [
+    { h: "Chapitre 1", blocks: [
+      { t: "h2", x: "Chapitre 1 L'entreprise et son environnement" },
+      { t: "p", x: "Une entreprise est une organisation qui produit des biens ou des services destinés à être vendus sur un marché." },
+      { t: "p", x: "Le microenvironnement regroupe les acteurs proches de l'entreprise : les clients, les fournisseurs et les concurrents." },
+      { t: "p", x: "Le macroenvironnement désigne les facteurs généraux qui influencent l'entreprise, comme l'économie, la législation et la technologie." },
+      { t: "h3", x: "1.1 Les parties prenantes" },
+      { t: "p", x: "Les parties prenantes sont les personnes ou les groupes concernés par les décisions de l'entreprise : salariés, actionnaires, clients et État." },
+    ] },
+    { h: "Chapitre 2", blocks: [
+      { t: "h2", x: "Chapitre 2 Les fonctions de l'entreprise" },
+      { t: "p", x: "La fonction de production transforme les matières premières en produits finis." },
+      { t: "p", x: "La fonction commerciale est chargée de vendre les produits et de satisfaire les clients. Le marketing étudie les besoins du marché avant le lancement d'un produit." },
+      { t: "p", x: "La fonction financière gère les ressources financières de l'entreprise : le budget, les investissements et la trésorerie." },
+      { t: "p", x: "La gestion des ressources humaines recrute, forme et rémunère les salariés." },
+      { t: "table", rows: [["Fonction", "Rôle", "Indicateur"], ["Production", "Fabriquer", "Coût de production"], ["Commerciale", "Vendre", "Chiffre d'affaires"], ["Financière", "Financer", "Trésorerie"], ["Ressources humaines", "Gérer le personnel", "Taux d'absentéisme"]] },
+      { t: "p", x: "<i>Tableau 1 — Les fonctions de l'entreprise.</i>" },
+    ] },
+    { h: "Chapitre 3", blocks: [
+      { t: "h2", x: "Chapitre 3 Le management et l'organisation" },
+      { t: "p", x: "Le management est l'ensemble des techniques de direction et d'organisation de l'entreprise." },
+      { t: "p", x: "Un organigramme est une représentation graphique de la structure hiérarchique de l'entreprise." },
+      { t: "h3", x: "3.1 Le processus de décision" },
+      { t: "p", x: "La prise de décision suit plusieurs étapes, dans cet ordre :" },
+      { t: "ol", items: ["Identifier le problème.", "Rechercher des solutions possibles.", "Choisir la meilleure solution.", "Mettre en œuvre la décision et contrôler les résultats."] },
+    ] },
+    { h: "Chapitre 4", blocks: [
+      { t: "h2", x: "Chapitre 4 Performance et rentabilité" },
+      { t: "p", x: "Le chiffre d'affaires est le montant total des ventes réalisées par l'entreprise." },
+      { t: "p", x: "Le bénéfice est égal au chiffre d'affaires moins le total des charges :" },
+      { t: "eq", x: "Bénéfice = Chiffre d'affaires − Charges" },
+      { t: "h3", x: "Exemple 1" },
+      { t: "p", x: "Une entreprise réalise un chiffre d'affaires de 500 000 € et supporte 420 000 € de charges. Calculer son bénéfice." },
+      { t: "p", x: "Solution : Bénéfice = 500 000 − 420 000 = 80 000 €." },
+    ] },
+  ] },
+
+  "d8-networks-en": { lang: "en", header: (c) => `NET 101 · ${c}`, firstLabel: 1, pages: [
+    { h: "Chapter 1", blocks: [
+      { t: "h2", x: "Chapter 1 Network Basics" },
+      { t: "p", x: "A computer network is a set of devices connected together to exchange data." },
+      { t: "p", x: "A LAN (local area network) covers a small area such as a building, while a WAN (wide area network) connects networks across cities or countries." },
+      { t: "h3", x: "1.1 Network devices" },
+      { t: "p", x: "A switch is a device that connects computers inside the same local network and forwards frames using MAC addresses." },
+      { t: "p", x: "A router is a device that connects different networks and forwards packets using IP addresses." },
+      { t: "p", x: "A server is a computer that provides services, such as web pages or files, to clients." },
+    ] },
+    { h: "Chapter 2", blocks: [
+      { t: "h2", x: "Chapter 2 The OSI Model" },
+      { t: "p", x: "The OSI model is a reference model that describes network communication in seven layers. Each layer provides services to the layer above it." },
+      { t: "table", rows: [["Layer", "Name", "Example"], ["7", "Application", "HTTP"], ["4", "Transport", "TCP"], ["3", "Network", "IP"], ["2", "Data link", "Ethernet"], ["1", "Physical", "Cable"]] },
+      { t: "p", x: "<i>Table 1 — Some layers of the OSI model.</i>" },
+    ] },
+    { h: "Chapter 3", blocks: [
+      { t: "h2", x: "Chapter 3 IP Addressing" },
+      { t: "p", x: "An IP address is a number that identifies a device on a network. An IPv4 address has 32 bits and is written as four numbers, such as 192.168.1.10." },
+      { t: "p", x: "A subnet mask is a value that separates the network part of an address from the host part." },
+      { t: "h3", x: "Example 1" },
+      { t: "p", x: "How many addresses does a /24 network contain?" },
+      { t: "p", x: "Solution: 2<sup>8</sup> = 256 addresses, of which 254 can be used by hosts." },
+    ] },
+    { h: "Chapter 4", blocks: [
+      { t: "h2", x: "Chapter 4 Data Transmission" },
+      { t: "p", x: "A packet is a small unit of data sent across a network." },
+      { t: "p", x: "To send data to another host, a computer follows these steps:" },
+      { t: "ol", items: ["The data is split into packets.", "Each packet receives a header with the destination address.", "Routers forward the packets toward the destination.", "The receiver reassembles the packets in order."] },
+      { t: "p", x: "Bandwidth is the maximum amount of data that a link can carry per second. Higher bandwidth leads to faster transfers." },
+    ] },
+  ] },
+
   "d6-arabic-electricity-ar": { lang: "ar", header: (c) => `فيزياء 3 · ${c}`, firstLabel: 1, arabicDigits: true, pages: [
     { h: "الفصل 1", blocks: [
       { t: "h2", x: "الفصل 1 التيار الكهربائي" },

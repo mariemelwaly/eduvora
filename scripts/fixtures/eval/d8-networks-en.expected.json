@@ -1,0 +1,196 @@
+{
+ "title": "Introduction to Computer Networks",
+ "language": "en",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    1,
+    "A router is a device that connects different networks and forwards packets using IP addresses."
+   ],
+   [
+    3,
+    "A subnet mask is a value that separates the network part of an address from the host part."
+   ]
+  ],
+  "formulas": [
+   [
+    3,
+    "2⁸ = 256"
+   ]
+  ],
+  "noise": [
+   "NET 101 ·",
+   "— 2 —"
+  ],
+  "printedLabels": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4"
+  },
+  "tables": [
+   {
+    "page": 2,
+    "rows": [
+     [
+      "Layer",
+      "Name",
+      "Example"
+     ],
+     [
+      "4",
+      "Transport",
+      "TCP"
+     ],
+     [
+      "2",
+      "Data link",
+      "Ethernet"
+     ]
+    ]
+   }
+  ],
+  "figurePages": [],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "Network Basics",
+   1,
+   1
+  ],
+  [
+   "The OSI Model",
+   2,
+   2
+  ],
+  [
+   "IP Addressing",
+   3,
+   3
+  ],
+  [
+   "Data Transmission",
+   4,
+   4
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Computer network",
+   "terms": [
+    "network"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Switch",
+   "terms": [
+    "switch"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Router",
+   "terms": [
+    "router"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Server",
+   "terms": [
+    "server"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "OSI model",
+   "terms": [
+    "osi"
+   ],
+   "page": 2,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "IP address",
+   "terms": [
+    "ip address"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Subnet mask",
+   "terms": [
+    "subnet"
+   ],
+   "page": 3,
+   "types": [
+    "definition",
+    "calculation"
+   ]
+  },
+  {
+   "idea": "Packet",
+   "terms": [
+    "packet"
+   ],
+   "page": 4,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Sending data",
+   "terms": [
+    "split into packets",
+    "send data"
+   ],
+   "page": 4,
+   "types": [
+    "procedure"
+   ]
+  },
+  {
+   "idea": "Bandwidth",
+   "terms": [
+    "bandwidth"
+   ],
+   "page": 4,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  }
+ ],
+ "exercises": [],
+ "worked": [
+  {
+   "page": 3,
+   "results": [
+    "256"
+   ]
+  }
+ ],
+ "forbidden": [
+  "NET 101"
+ ]
+}

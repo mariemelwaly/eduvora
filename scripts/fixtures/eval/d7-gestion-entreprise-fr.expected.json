@@ -1,0 +1,206 @@
+{
+ "title": "Gestion d'entreprise",
+ "language": "fr",
+ "kind": "text",
+ "extraction": {
+  "sentences": [
+   [
+    1,
+    "Les parties prenantes sont les personnes ou les groupes concernés par les décisions de l'entreprise : salariés, actionnaires, clients et État."
+   ],
+   [
+    4,
+    "Le chiffre d'affaires est le montant total des ventes réalisées par l'entreprise."
+   ]
+  ],
+  "formulas": [
+   [
+    4,
+    "Bénéfice = Chiffre d'affaires − Charges"
+   ]
+  ],
+  "noise": [
+   "GESTION 1 ·",
+   "— 1 —"
+  ],
+  "printedLabels": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4"
+  },
+  "tables": [
+   {
+    "page": 2,
+    "rows": [
+     [
+      "Fonction",
+      "Rôle",
+      "Indicateur"
+     ],
+     [
+      "Commerciale",
+      "Vendre",
+      "Chiffre d'affaires"
+     ],
+     [
+      "Ressources humaines",
+      "Gérer le personnel",
+      "Taux d'absentéisme"
+     ]
+    ]
+   }
+  ],
+  "figurePages": [],
+  "scannedPages": []
+ },
+ "chapters": [
+  [
+   "L'entreprise et son environnement",
+   1,
+   1
+  ],
+  [
+   "Les fonctions de l'entreprise",
+   2,
+   2
+  ],
+  [
+   "Le management et l'organisation",
+   3,
+   3
+  ],
+  [
+   "Performance et rentabilité",
+   4,
+   4
+  ]
+ ],
+ "concepts": [
+  {
+   "idea": "Entreprise",
+   "terms": [
+    "entreprise"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Microenvironnement",
+   "terms": [
+    "microenvironnement"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Parties prenantes",
+   "terms": [
+    "parties prenantes"
+   ],
+   "page": 1,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Fonction de production",
+   "terms": [
+    "production"
+   ],
+   "page": 2,
+   "types": [
+    "definition",
+    "relationship"
+   ]
+  },
+  {
+   "idea": "Fonction commerciale",
+   "terms": [
+    "commerciale"
+   ],
+   "page": 2,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Fonction financière",
+   "terms": [
+    "financière"
+   ],
+   "page": 2,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Management",
+   "terms": [
+    "management"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Organigramme",
+   "terms": [
+    "organigramme"
+   ],
+   "page": 3,
+   "types": [
+    "definition"
+   ]
+  },
+  {
+   "idea": "Processus de décision",
+   "terms": [
+    "décision"
+   ],
+   "page": 3,
+   "types": [
+    "procedure"
+   ]
+  },
+  {
+   "idea": "Chiffre d'affaires",
+   "terms": [
+    "chiffre d'affaires"
+   ],
+   "page": 4,
+   "types": [
+    "definition",
+    "calculation"
+   ]
+  },
+  {
+   "idea": "Bénéfice",
+   "terms": [
+    "bénéfice"
+   ],
+   "page": 4,
+   "types": [
+    "calculation",
+    "definition"
+   ]
+  }
+ ],
+ "exercises": [],
+ "worked": [
+  {
+   "page": 4,
+   "results": [
+    "80 000"
+   ]
+  }
+ ],
+ "forbidden": [
+  "GESTION 1"
+ ]
+}

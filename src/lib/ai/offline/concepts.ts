@@ -6,6 +6,7 @@ import { parseExample, type Example, type Exercise } from "./practice";
 import {
   CAUSE_CUE,
   FORMULA_CUE,
+  capitalize,
   contentWords,
   STEP_CUE,
   definedTerm,
@@ -205,7 +206,8 @@ export function chapterConcepts(ch: OutlineChapter): OChapter | null {
       continue;
     }
     const items = toItems(section.blocks);
-    if (section.title) units.push({ title: section.title, items, examples: [], fromHeading: true });
+    // Concept titles drop a leading article ("Les parties prenantes" → "Parties prenantes"), like definition titles.
+    if (section.title) units.push({ title: capitalize(section.title.replace(/^(?:(?:the|a|an|le|la|les|un|une|des)\s+|l['’]\s*)/i, "")), items, examples: [], fromHeading: true });
     else units.push(...splitIntro(items, ch.title));
   }
   if (units.length === 0) return null;

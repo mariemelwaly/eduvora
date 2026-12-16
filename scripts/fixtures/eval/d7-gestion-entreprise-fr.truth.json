@@ -1,0 +1,30 @@
+{
+ "file": "d7-gestion-entreprise-fr.pdf",
+ "language": "fr",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": "1",
+   "text": "Chapitre 1 L'entreprise et son environnement\nUne entreprise est une organisation qui produit des biens ou des services destinés à être vendus sur un marché.\nLe microenvironnement regroupe les acteurs proches de l'entreprise : les clients, les fournisseurs et les concurrents.\nLe macroenvironnement désigne les facteurs généraux qui influencent l'entreprise, comme l'économie, la législation et la technologie.\n1.1 Les parties prenantes\nLes parties prenantes sont les personnes ou les groupes concernés par les décisions de l'entreprise : salariés, actionnaires, clients et État.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 2,
+   "printedLabel": "2",
+   "text": "Chapitre 2 Les fonctions de l'entreprise\nLa fonction de production transforme les matières premières en produits finis.\nLa fonction commerciale est chargée de vendre les produits et de satisfaire les clients. Le marketing étudie les besoins du marché avant le lancement d'un produit.\nLa fonction financière gère les ressources financières de l'entreprise : le budget, les investissements et la trésorerie.\nLa gestion des ressources humaines recrute, forme et rémunère les salariés.\nFonction | Rôle | Indicateur\nProduction | Fabriquer | Coût de production\nCommerciale | Vendre | Chiffre d'affaires\nFinancière | Financer | Trésorerie\nRessources humaines | Gérer le personnel | Taux d'absentéisme\nTableau 1 — Les fonctions de l'entreprise.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 3,
+   "printedLabel": "3",
+   "text": "Chapitre 3 Le management et l'organisation\nLe management est l'ensemble des techniques de direction et d'organisation de l'entreprise.\nUn organigramme est une représentation graphique de la structure hiérarchique de l'entreprise.\n3.1 Le processus de décision\nLa prise de décision suit plusieurs étapes, dans cet ordre :\n1. Identifier le problème.\n2. Rechercher des solutions possibles.\n3. Choisir la meilleure solution.\n4. Mettre en œuvre la décision et contrôler les résultats.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 4,
+   "printedLabel": "4",
+   "text": "Chapitre 4 Performance et rentabilité\nLe chiffre d'affaires est le montant total des ventes réalisées par l'entreprise.\nLe bénéfice est égal au chiffre d'affaires moins le total des charges :\nBénéfice = Chiffre d'affaires − Charges\nExemple 1\nUne entreprise réalise un chiffre d'affaires de 500 000 € et supporte 420 000 € de charges. Calculer son bénéfice.\nSolution : Bénéfice = 500 000 − 420 000 = 80 000 €.",
+   "imageOnlyText": []
+  }
+ ]
+}

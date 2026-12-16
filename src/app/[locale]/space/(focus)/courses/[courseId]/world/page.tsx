@@ -6,6 +6,9 @@ import { routes } from "@/config/brand";
 import { getLearningContext } from "@/features/context";
 import { getCourseWithProgress } from "@/features/courses/queries";
 import { conceptHref, hasLessons } from "@/features/learning/links";
+import { getCourseLessons } from "@/features/learning/queries";
+import { courseText } from "@/features/world/courseText";
+import { designWorld } from "@/features/world/design";
 import { chapterStates } from "@/features/learning/path";
 import { Link } from "@/i18n/navigation";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -35,7 +38,8 @@ export default function WorldPage({ params, searchParams }: Props) {
 
 async function WorldBody({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
   const [{ courseId }, query] = await Promise.all([params, searchParams]);
-  const [data, { source }] = await Promise.all([getCourseWithProgress(decodeURIComponent(courseId)), getLearningContext()]);
+  const id = decodeURIComponent(courseId);
+  const [data, { source }, lessons] = await Promise.all([getCourseWithProgress(id), getLearningContext(), getCourseLessons(id)]);
   if (!data || data.course.status !== "ready") notFound();
   const { course, progressByConcept } = data;
   const recommendation = await source.getRecommendation();
@@ -52,10 +56,14 @@ async function WorldBody({ params, searchParams }: Pick<Props, "params" | "searc
   const recommendedId =
     (engineId && open.some((c) => c.id === engineId) ? engineId : undefined) ?? open.find((c) => statusOf(c.id) !== "mastered")?.id;
 
+  // The course's own world, designed from its grounded content (subject, districts, objects, links).
+  const design = designWorld(courseText(course.chapters, lessons));
   const chapters: ExplorerChapter[] = course.chapters.map((ch, i) => ({
     id: ch.id,
     index: ch.index,
     title: ch.title,
+    district: design.districts[ch.id]?.id ?? "neutral",
+    districtEvidence: design.districts[ch.id]?.evidence ?? null,
     state: states[i],
     mastered: ch.concepts.filter((c) => statusOf(c.id) === "mastered").length,
     stations: ch.concepts.map((concept) => ({
@@ -67,6 +75,8 @@ async function WorldBody({ params, searchParams }: Pick<Props, "params" | "searc
       status: statusOf(concept.id),
       masteryPercent: progressByConcept.get(concept.id)?.masteryPercent ?? 0,
       recommended: concept.id === recommendedId,
+      object: design.objects[concept.id]?.id ?? concept.type,
+      objectEvidence: design.objects[concept.id]?.evidence ?? null,
       pages: pageLabel(concept.sourcePages),
       href: conceptHref(course.id, concept.id),
     })),
@@ -96,6 +106,7 @@ async function WorldBody({ params, searchParams }: Pick<Props, "params" | "searc
       <main id="main">
         <WorldExplorer
           chapters={chapters}
+          world={{ theme: design.theme, evidence: design.evidence, links: design.links }}
           hasLessons={hasLessons(course.id)}
           initialStationId={initialStationId}
           label={t("world.label", { count: total, course: course.title })}

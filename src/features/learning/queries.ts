@@ -17,6 +17,14 @@ export type LessonView = {
   position: { index: number; total: number };
 };
 
+/** All stored lessons of a course (uploaded courses in a demo workspace), else null. */
+export async function getCourseLessons(courseId: ID): Promise<Record<ID, Lesson> | null> {
+  const { session } = await getLearningContext();
+  if (session.kind !== "demo" || !session.workspaceId) return null;
+  const stored = await getStoredCourse(session.workspaceId, courseId);
+  return stored?.course.status === "ready" ? stored.lessons : null;
+}
+
 /** Everything the lesson page needs. null → 404 (unknown, foreign, sample or unfinished course). */
 export async function getLessonView(courseId: ID, conceptId: ID): Promise<LessonView | null> {
   const { session, source } = await getLearningContext();

@@ -5,7 +5,7 @@ import { Component, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { hasWebGL, useRenderMode } from "../shared/useRenderMode";
 import { WorldFallback } from "./WorldFallback";
-import type { WorldChapter, WorldFocus, WorldHandlers } from "./types";
+import type { WorldChapter, WorldFocus, WorldHandlers, WorldLinkView, WorldTheme } from "./types";
 
 // three.js + R3F load only in the browser, after the page is interactive.
 const WorldScene = dynamic(() => import("./WorldScene"), { ssr: false, loading: () => null });
@@ -20,6 +20,8 @@ export type WorldView = "3d" | "map";
  */
 export function WorldVisual({
   chapters,
+  theme,
+  links,
   focus,
   view,
   onFocusChapter,
@@ -31,6 +33,10 @@ export function WorldVisual({
   className,
 }: WorldHandlers & {
   chapters: WorldChapter[];
+  /** The course's subject world ("neutral" when its PDF doesn't say enough). */
+  theme: WorldTheme;
+  /** Relationships the PDF states between concepts. */
+  links: WorldLinkView[];
   focus: WorldFocus;
   view: WorldView;
   stationLabel: (chapter: WorldChapter, stationIndex: number) => string;
@@ -47,6 +53,7 @@ export function WorldVisual({
   const map = (interactive: boolean) => (
     <WorldFallback
       chapters={chapters}
+      theme={theme}
       focus={focus}
       {...handlers}
       stationLabel={stationLabel}
@@ -72,7 +79,7 @@ export function WorldVisual({
           <p className="pointer-events-none absolute inset-x-0 top-1/2 text-center text-sm font-semibold text-cream/70 motion-safe:animate-pulse" aria-hidden>
             {loadingLabel}
           </p>
-          <WorldScene chapters={chapters} focus={focus} reducedMotion={reducedMotion} inset={inset} {...handlers} className="absolute inset-0" />
+          <WorldScene chapters={chapters} theme={theme} links={links} focus={focus} reducedMotion={reducedMotion} inset={inset} {...handlers} className="absolute inset-0" />
         </SceneBoundary>
       ) : mode === "pending" && view === "3d" ? (
         map(false)

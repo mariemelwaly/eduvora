@@ -1,6 +1,6 @@
 import { palette } from "../shared/palette";
 import { statusColor, worldBounds, worldLayout } from "./layout";
-import type { WorldChapter, WorldFocus, WorldHandlers } from "./types";
+import type { WorldChapter, WorldFocus, WorldHandlers, WorldTheme } from "./types";
 
 /**
  * Top-down 2D twin of the world: same layout, states and interactions, no WebGL.
@@ -10,6 +10,7 @@ import type { WorldChapter, WorldFocus, WorldHandlers } from "./types";
  */
 export function WorldFallback({
   chapters,
+  theme = "neutral",
   focus,
   onFocusChapter,
   onSelectStation,
@@ -18,6 +19,8 @@ export function WorldFallback({
   interactive = true,
 }: WorldHandlers & {
   chapters: WorldChapter[];
+  /** The same composition as the 3D world (city grid, network ring, cell cluster…). */
+  theme?: WorldTheme;
   focus: WorldFocus;
   /** Accessible name of a station button, e.g. "Photosynthesis — Mastered". */
   stationLabel: (chapter: WorldChapter, stationIndex: number) => string;
@@ -25,7 +28,7 @@ export function WorldFallback({
   /** false while it only stands in for the loading 3D scene. */
   interactive?: boolean;
 }) {
-  const layout = worldLayout(chapters);
+  const layout = worldLayout(chapters, theme);
   const b = worldBounds(layout);
   const pad = 2.2;
   const minX = b.minX - pad;
@@ -42,7 +45,8 @@ export function WorldFallback({
   return (
     // A stand-in (under the loading 3D scene) is decoration only: inert and hidden from assistive tech.
     <div className={className} inert={!interactive} aria-hidden={!interactive || undefined}>
-      <div className="relative mx-auto w-full" style={{ aspectRatio: `${w} / ${h}`, maxHeight: "100%" }}>
+      {/* Fits the screen whatever the world's shape (wide path, square city grid, ring…). */}
+      <div className="relative mx-auto max-w-full" style={{ aspectRatio: `${w} / ${h}`, width: `min(100%, calc((100dvh - 15rem) * ${(w / h).toFixed(3)}))` }}>
         <svg viewBox={`${minX} ${minZ} ${w} ${h}`} className="absolute inset-0 size-full" aria-hidden>
           {layout.slice(0, -1).map((l, i) => {
             const n = layout[i + 1];
@@ -70,13 +74,22 @@ export function WorldFallback({
             const dim = focus.chapterId !== null && focus.chapterId !== ch.id;
             return (
               <g key={ch.id} opacity={dim ? 0.45 : 1}>
-                <polygon
-                  points={hex(l.center[0], l.center[2], l.radius)}
-                  fill={locked ? "#1b342d" : "#2a463d"}
-                  stroke={focus.chapterId === ch.id ? palette.butter : palette.cream}
-                  strokeOpacity={focus.chapterId === ch.id ? 0.9 : 0.12}
-                  strokeWidth={0.08}
-                />
+                {(() => {
+                  // The footprint echoes the 3D world: city blocks and lab benches are rectangles,
+                  // network zones / cells / planes are round, the neutral path is hexagonal.
+                  const shape = {
+                    fill: locked ? "#1b342d" : "#2a463d",
+                    stroke: focus.chapterId === ch.id ? palette.butter : palette.cream,
+                    strokeOpacity: focus.chapterId === ch.id ? 0.9 : 0.12,
+                    strokeWidth: 0.08,
+                  };
+                  const [cx, , cz] = l.center;
+                  if (theme === "business" || theme === "math")
+                    return <rect x={cx - l.radius} y={cz - l.radius} width={l.radius * 2} height={l.radius * 2} rx={theme === "math" ? 0 : 0.6} {...shape} />;
+                  if (theme === "physics") return <rect x={cx - l.radius} y={cz - 1.3} width={l.radius * 2} height={2.6} rx={0.3} {...shape} />;
+                  if (theme === "neutral") return <polygon points={hex(cx, cz, l.radius)} {...shape} />;
+                  return <circle cx={cx} cy={cz} r={l.radius} {...shape} />;
+                })()}
                 <circle cx={l.center[0]} cy={l.center[2]} r={ringR} fill="none" stroke={palette.cream} strokeOpacity={0.12} strokeWidth={0.1} />
                 {share > 0 && (
                   <circle

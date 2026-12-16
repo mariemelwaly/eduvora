@@ -48,19 +48,35 @@ The HTML chips over the hero ("Chapter 3 · p. 14", "Concept found", …) belong
 (`components/landing/Hero.tsx`), not to this folder. They use physical `left`/`right` because the
 scene does not mirror in Arabic.
 
-## Learning World — `three/world/`
+## Learning World — `three/world/`: one world per subject
 
-Public entry: `import { WorldVisual } from "@/three/world"`; the HUD, details panel and routing live in
-`components/world/WorldExplorer.tsx` (this folder stays free of i18n and routing).
+Every course gets **its own world, designed from its grounded content** (`features/world/`):
 
-| Piece | What it is |
-|---|---|
-| Chapter | Hexagonal floating platform. Rim = progress arc (sage; butter when completed). Centre = beacon whose column grows with mastery; a padlock when locked |
-| Station | One concept: pedestal + glyph. Shape = concept type, colour = mastery (cream/butter/sage/coral). Suggested next = pulsing butter ring + light beam; locked = ghosted wireframe |
-| Bridge | Stepping tiles to the next chapter; lit (sage, travelling spark) when that chapter is open |
-| Camera | drei `CameraControls`: overview → chapter → station flights; portrait screens look down the path. The view offset follows the details panel so the subject stays visible |
-| Labels | Plain DOM in the same React tree, projected each frame (`LabelProjector`). **Don't use drei `<Html>`**: its per-label React roots throw on unmount with React 19 |
-| Fallback | `WorldFallback` is an interactive 2D map (same layout, states and handlers). Shown without WebGL, if WebGL crashes (error boundary), by choice ("Map"), and by default with reduced motion |
+1. `features/world/design.ts` reads the course's chapter/concept titles, summaries and (uploaded courses)
+   PDF passages, key points and card terms, and decides — deterministically, offline:
+   - the **theme** (`business`, `network`, `life`, `math`, `physics`) from the subject's EN/FR/AR terms in
+     `features/world/catalog.ts`; **`neutral`** when they are too few or too mixed (never pretend);
+   - each chapter's **district** and each concept's **object** from their own words;
+   - **links** where a concept's PDF passage names another concept.
+   Every choice keeps the PDF word that caused it; the explorer shows it ("a market stall — your PDF says « marché »").
+2. `three/world/WorldScene.tsx` is the **engine** shared by every world: camera flights, hit areas, hover/selection,
+   mastery halos, suggested-next beacon, projected DOM labels, locked/available/completed states.
+3. `three/world/themes/<theme>.tsx` is a **kit**: environment, district architecture, concept objects and link style.
+   `layout.ts` gives each theme its spatial composition (city grid, network ring, organic cluster, lattice, lab benches,
+   neutral path), shared with the 2D map (`WorldFallback`).
 
-Locked / available / completed come from `features/learning/path.ts` (`chapterStates`). Layout: `layout.ts` (`worldLayout`),
-shared by the scene and the map. Deep link: `routes.space.world(courseId, conceptId)` opens the world on a station.
+| Theme | Environment | Chapter = | Concepts = | Links = |
+|---|---|---|---|---|
+| business | daylight city, streets, filler buildings | city block with a landmark (market hall, factory, bank, HQ tower, plaza); locked = construction site | stall, billboard, crates, vault, chart, org chart, meeting, tower… | delivery vans; elevated tram line |
+| network | night grid floor, backbone core | zone with LED ring (OSI stack, racks, backbone, data center); locked = offline | router, switch, server, packet, layer stack, IP tag, fiber, cloud… | cables with moving packets |
+| life | inside living matter, drifting vesicles | membrane compartment (nucleus, energy, membrane) or living island (ecology); locked = dormant | nucleus, mitochondrion, chloroplast, ribosome, DNA helix, channel, tree… | filaments with vesicles |
+| math | star field, coordinate axes | graph-paper plane with polyhedron core; edges light with progress | dice, Venn sets, coins, balance, curve, vector, matrix… | graph edges |
+| physics | lab room, tiled floor | lab bench (track + rolling ball, drop tower, circuit board), gauge; locked = covered | cart, force vector, falling ball, battery, bulb, resistor, formula board… | wires with current |
+| neutral | night sky | hexagonal platform | glyph by concept type | stepping tiles |
+
+Rules: brand palette only (variants mixed with `mix()`), matte materials, no textures/fonts/HDRs (works offline),
+layout coordinates rounded (server and browser `Math.sin` differ in the last digit), and **no drei `<Html>`**
+(per-label React roots throw on unmount with React 19; labels are projected DOM).
+
+To add a subject: a catalogue entry (lexicon, districts, objects, defaults by concept type), a kit, a layout,
+and the names in `messages/*/lesson.json` → `world.themes|districts|objects`.

@@ -16,11 +16,14 @@ import {
   type WorldChapter,
   type WorldFocus,
   type WorldStation,
+  type WorldTheme,
   type WorldView,
 } from "@/three/world";
 import type { ConceptType } from "@/types/domain";
 
 export type ExplorerStation = WorldStation & {
+  /** The PDF word that made the concept look like its object (null: chosen by its concept type). */
+  objectEvidence: string | null;
   summary: string;
   type: ConceptType;
   masteryPercent: number;
@@ -28,7 +31,19 @@ export type ExplorerStation = WorldStation & {
   pages: string;
   href: string;
 };
-export type ExplorerChapter = Omit<WorldChapter, "stations"> & { stations: ExplorerStation[] };
+export type ExplorerChapter = Omit<WorldChapter, "stations"> & {
+  /** The PDF word that chose the chapter's environment. */
+  districtEvidence: string | null;
+  stations: ExplorerStation[];
+};
+
+/** The course's subject world, as designed from its PDF (features/world/design). */
+export type ExplorerWorld = {
+  theme: WorldTheme;
+  /** Words of the PDF the theme was built from. */
+  evidence: string[];
+  links: Array<{ from: string; to: string; evidence: string }>;
+};
 
 const tone: Record<WorldStation["status"], PillTone> = {
   not_started: "neutral",
@@ -50,11 +65,13 @@ const glyphColor: Record<WorldStation["status"], GlyphColor> = {
  */
 export function WorldExplorer({
   chapters,
+  world,
   hasLessons,
   initialStationId = null,
   label,
 }: {
   chapters: ExplorerChapter[];
+  world: ExplorerWorld;
   /** false for sample courses: stations lead to the course page instead of a lesson. */
   hasLessons: boolean;
   /** Open the world on this station (e.g. when coming back from its lesson). */
@@ -144,6 +161,8 @@ export function WorldExplorer({
       <div role="region" aria-label={label} className="absolute inset-0">
         <WorldVisual
           chapters={chapters}
+          theme={world.theme}
+          links={world.links}
           focus={focus}
           view={effectiveView}
           onFocusChapter={focusChapter}
@@ -183,6 +202,7 @@ export function WorldExplorer({
               </span>
             </button>
           )}
+          <WorldIdentity world={world} />
         </div>
 
         {can3d && (
@@ -224,6 +244,12 @@ export function WorldExplorer({
               chapter={selected.chapter}
               previousChapter={chapters[chapters.indexOf(selected.chapter) - 1] ?? null}
               hasLessons={hasLessons}
+              theme={world.theme}
+              related={world.links
+                .filter((l) => l.from === selected.station.id || l.to === selected.station.id)
+                .map((l) => ({ station: stationIndex.get(l.from === selected.station.id ? l.to : l.from)?.station, evidence: l.evidence }))
+                .filter((r): r is { station: ExplorerStation; evidence: string } => Boolean(r.station))}
+              onSelect={selectStation}
               onBack={() => focusChapter(chapter.id)}
               onGoToChapter={focusChapter}
               onStep={(d) => {
@@ -235,6 +261,7 @@ export function WorldExplorer({
           ) : (
             <ChapterPanel
               chapter={chapter}
+              theme={world.theme}
               previousChapter={chapters[ci - 1] ?? null}
               onSelect={selectStation}
               onGoToChapter={focusChapter}
@@ -336,11 +363,13 @@ function LockedNotice({ previous, onGoToChapter }: { previous: ExplorerChapter |
 
 function ChapterPanel({
   chapter,
+  theme,
   previousChapter,
   onSelect,
   onGoToChapter,
 }: {
   chapter: ExplorerChapter;
+  theme: WorldTheme;
   previousChapter: ExplorerChapter | null;
   onSelect: (id: string) => void;
   onGoToChapter: (id: string | null) => void;
@@ -360,6 +389,12 @@ function ChapterPanel({
         <h2 dir="auto" className="font-display text-xl leading-tight font-bold">
           {chapter.title}
         </h2>
+        {theme !== "neutral" && (
+          <p className="text-sm text-cream/70">
+            {t(`districts.${chapter.district}` as "districts.market")}
+            {chapter.districtEvidence && <> · {t("becauseWord", { word: chapter.districtEvidence })}</>}
+          </p>
+        )}
       </div>
       {!locked && (
         <div className="grid gap-1.5">
@@ -404,6 +439,9 @@ function StationPanel({
   chapter,
   previousChapter,
   hasLessons,
+  theme,
+  related,
+  onSelect,
   onBack,
   onGoToChapter,
   onStep,
@@ -412,6 +450,10 @@ function StationPanel({
   chapter: ExplorerChapter;
   previousChapter: ExplorerChapter | null;
   hasLessons: boolean;
+  theme: WorldTheme;
+  /** Concepts the PDF links to this one, with the sentence that links them. */
+  related: Array<{ station: ExplorerStation; evidence: string }>;
+  onSelect: (id: string) => void;
   onBack: () => void;
   onGoToChapter: (id: string) => void;
   onStep: (delta: 1 | -1) => void;
@@ -462,7 +504,9 @@ function StationPanel({
         <LockedNotice previous={previousChapter} onGoToChapter={onGoToChapter} />
       ) : (
         <div className="flex flex-wrap items-center gap-2">
-          <StatusPill tone={tone[station.status]}>{space(`mastery.${station.status}`)}</StatusPill>
+          <StatusPill tone={tone[station.status]} surface="dark">
+            {space(`mastery.${station.status}`)}
+          </StatusPill>
           {station.status !== "not_started" && (
             <span className="text-sm text-cream/75 tabular-nums">{space("percent", { value: String(station.masteryPercent) })}</span>
           )}
@@ -478,6 +522,29 @@ function StationPanel({
       <p className="text-xs text-cream/60">
         {t("sourceRef")}: <bdi>{station.pages}</bdi>
       </p>
+      {theme !== "neutral" && (
+        <p className="rounded-md bg-cream/[0.06] px-3 py-2 text-xs text-cream/75">
+          {t("shownAs", { object: t(`objects.${station.object}` as "objects.stall") })}{" "}
+          {station.objectEvidence ? t("becauseWord", { word: station.objectEvidence }) : t("byType")}
+        </p>
+      )}
+      {related.length > 0 && (
+        <div className="grid gap-1.5">
+          <p className="text-xs font-semibold tracking-[0.12em] text-sage uppercase">{t("linkedTitle")}</p>
+          <ul className="grid gap-1">
+            {related.map((r) => (
+              <li key={r.station.id}>
+                <button type="button" onClick={() => onSelect(r.station.id)} title={r.evidence} className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm hover:bg-cream/10">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-sage" />
+                  <span dir="auto" className="min-w-0 truncate">
+                    {r.station.title}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {!locked && (
         <Link href={station.href} className={buttonClasses({ variant: "accent", className: "w-full" })}>
@@ -485,6 +552,19 @@ function StationPanel({
           <ArrowIcon />
         </Link>
       )}
+    </div>
+  );
+}
+
+/** Which world this is, and the words of the PDF it was built from (or why it is neutral). */
+function WorldIdentity({ world }: { world: ExplorerWorld }) {
+  const t = useTranslations("lesson.world");
+  return (
+    <div className="mt-1 grid gap-1 border-t border-line-dark pt-2.5">
+      <p className="text-sm font-semibold text-cream">{t(`themes.${world.theme}` as "themes.business")}</p>
+      <p className="text-xs leading-relaxed text-cream/65">
+        {world.theme === "neutral" ? t("neutralNote") : t("builtFrom", { words: world.evidence.slice(0, 5).map((w) => `« ${w} »`).join(" · ") })}
+      </p>
     </div>
   );
 }

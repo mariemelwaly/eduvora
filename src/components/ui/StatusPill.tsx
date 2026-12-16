@@ -16,18 +16,21 @@ export function StatusPill({
   tone = "neutral",
   children,
   dot = true,
+  surface = "light",
   className,
 }: {
   tone?: PillTone;
   children: ReactNode;
   dot?: boolean;
+  /** "dark" on forest surfaces: the neutral pill turns light so it stays readable. */
+  surface?: "light" | "dark";
   className?: string;
 }) {
   return (
     <span
       className={cn(
         "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap",
-        tones[tone].pill,
+        surface === "dark" && tone === "neutral" ? "bg-cream/12 text-cream" : tones[tone].pill,
         className,
       )}
     >

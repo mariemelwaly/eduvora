@@ -1,0 +1,30 @@
+{
+ "file": "d8-networks-en.pdf",
+ "language": "en",
+ "pages": [
+  {
+   "page": 1,
+   "printedLabel": "1",
+   "text": "Chapter 1 Network Basics\nA computer network is a set of devices connected together to exchange data.\nA LAN (local area network) covers a small area such as a building, while a WAN (wide area network) connects networks across cities or countries.\n1.1 Network devices\nA switch is a device that connects computers inside the same local network and forwards frames using MAC addresses.\nA router is a device that connects different networks and forwards packets using IP addresses.\nA server is a computer that provides services, such as web pages or files, to clients.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 2,
+   "printedLabel": "2",
+   "text": "Chapter 2 The OSI Model\nThe OSI model is a reference model that describes network communication in seven layers. Each layer provides services to the layer above it.\nLayer | Name | Example\n7 | Application | HTTP\n4 | Transport | TCP\n3 | Network | IP\n2 | Data link | Ethernet\n1 | Physical | Cable\nTable 1 — Some layers of the OSI model.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 3,
+   "printedLabel": "3",
+   "text": "Chapter 3 IP Addressing\nAn IP address is a number that identifies a device on a network. An IPv4 address has 32 bits and is written as four numbers, such as 192.168.1.10.\nA subnet mask is a value that separates the network part of an address from the host part.\nExample 1\nHow many addresses does a /24 network contain?\nSolution: 2⁸ = 256 addresses, of which 254 can be used by hosts.",
+   "imageOnlyText": []
+  },
+  {
+   "page": 4,
+   "printedLabel": "4",
+   "text": "Chapter 4 Data Transmission\nA packet is a small unit of data sent across a network.\nTo send data to another host, a computer follows these steps:\n1. The data is split into packets.\n2. Each packet receives a header with the destination address.\n3. Routers forward the packets toward the destination.\n4. The receiver reassembles the packets in order.\nBandwidth is the maximum amount of data that a link can carry per second. Higher bandwidth leads to faster transfers.",
+   "imageOnlyText": []
+  }
+ ]
+}
