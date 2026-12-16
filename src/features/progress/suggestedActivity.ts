@@ -12,8 +12,10 @@ const byType: Record<ConceptType, ActivityKind> = {
   application: "scenario",
 };
 
-export function suggestedActivity(type: ConceptType, status: MasteryStatus | undefined): ActivityKind {
+export function suggestedActivity(type: ConceptType | null, status: MasteryStatus | undefined): ActivityKind {
   // A concept that is almost there gets a challenge to confirm mastery.
   if (status === "in_progress") return "challenge";
+  // Unknown type (backend concepts aren't classified yet): their lesson is a quiz, i.e. a challenge.
+  if (!type) return "challenge";
   return byType[type];
 }

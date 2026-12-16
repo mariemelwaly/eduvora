@@ -48,9 +48,18 @@ The HTML chips over the hero ("Chapter 3 · p. 14", "Concept found", …) belong
 (`components/landing/Hero.tsx`), not to this folder. They use physical `left`/`right` because the
 scene does not mirror in Arabic.
 
-## Next: the Learning World
+## The Learning World (`three/world/`) — first version
 
-Suggested home: `three/world/` with the same split (`index.ts`, `WorldVisual`, `WorldScene`, `WorldFallback`).
-Station ids and their glyph vocabulary are already defined in
-`components/landing/preview/stations.ts` (`discovery`, `visual`, `experiment`, `challenge`, `mastery`):
-reuse them so the 2D fallback and the 3D world stay in sync.
+Same split as the hero: `index.ts` → `WorldVisual` (picks 3D or fallback) → `WorldScene` (R3F) / `WorldFallback` (SVG).
+Used by `components/learn/LearningWorldView.tsx` on `/space/courses/[id]/world`.
+
+| Piece | What it is |
+|---|---|
+| Station | One per chapter: cream platform + coloured rim (butter when every concept is completed) |
+| Concept node | One floating glyph per concept; click → `onSelect(conceptId)`. Completed = butter + glowing halo |
+| Captions / tooltip | Plain DOM over the canvas, moved every frame from 3D positions (no drei `<Html>`: its extra React roots clashed with the app's `<Activity>` navigation) |
+| `FitCamera` | Pulls the camera back so every station fits the canvas width (phones included) |
+
+`layout.ts` holds the shared maths (station path, concept positions, glyph per station) so the 3D scene and the
+2D fallback stay identical. Glyphs/colours reuse `components/landing/preview/stations.ts` in journey order.
+Inputs are plain translated strings (`types.ts`): no i18n or routing in this folder.

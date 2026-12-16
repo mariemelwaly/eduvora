@@ -68,5 +68,11 @@
   },
   "percent": "{value} %",
   "pageSingle": "p. {page}",
-  "pageRange": "p. {from}–{to}"
+  "pageRange": "p. {from}–{to}",
+  "backendError": {
+    "title": "Impossible de joindre le serveur EDUVORA",
+    "body": "Vos cours viennent du backend EDUVORA. Vérifiez qu'il est démarré, puis réessayez.",
+    "retry": "Réessayer",
+    "generic": "Un problème est survenu lors du chargement de cette page. Réessayez."
+  }
 }

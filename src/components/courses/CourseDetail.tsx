@@ -78,18 +78,21 @@ export async function ReadyCourse({
   return (
     <div className="grid gap-8">
       <ScrollToHash />
-      {/* Honest note: the interactive learning experience is a later phase. */}
+      {/* Entry to the 3D Learning World and its lessons (focus mode). */}
       <section
-        aria-labelledby="later-title"
-        className="on-dark relative isolate flex gap-5 overflow-hidden rounded-lg bg-forest p-6 text-cream sm:p-7"
+        aria-labelledby="world-title"
+        className="on-dark relative isolate flex flex-wrap items-center gap-5 overflow-hidden rounded-lg bg-forest p-6 text-cream sm:p-7"
       >
         <GeoGlyph kind="torus" color="butter" className="size-10 shrink-0" />
-        <div className="grid gap-1.5">
-          <h2 id="later-title" className="font-display text-lg font-bold">
-            {t("laterTitle")}
+        <div className="grid flex-1 basis-64 gap-1.5">
+          <h2 id="world-title" className="font-display text-lg font-bold">
+            {t("worldTitle")}
           </h2>
-          <p className="max-w-2xl text-sm text-cream/80">{t("laterBody")}</p>
+          <p className="max-w-2xl text-sm text-cream/80">{t("worldBody")}</p>
         </div>
+        <ButtonLink href={routes.space.world(course.id)} variant="accent" arrow>
+          {t("worldCta")}
+        </ButtonLink>
       </section>
 
       <section aria-labelledby="structure-title" className="grid gap-5">
@@ -135,12 +138,27 @@ export async function ReadyCourse({
                           <div className="grid gap-1.5">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                               <ConceptTypeTag type={concept.type} />
-                              <span className="text-xs text-ink-muted">
-                                {t("source")}: <PageRef pages={concept.sourcePages} />
-                              </span>
+                              {concept.sourcePages && (
+                                <span className="text-xs text-ink-muted">
+                                  {t("source")}: <PageRef pages={concept.sourcePages} />
+                                </span>
+                              )}
                             </div>
                             <h4 className="font-semibold">{concept.title}</h4>
                             <p className="text-sm text-ink-muted">{concept.summary}</p>
+                            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
+                              <Link
+                                href={routes.space.lesson(course.id, concept.id)}
+                                className="inline-flex items-center gap-1.5 font-semibold text-forest underline-offset-4 hover:underline"
+                              >
+                                {t("openLesson")}
+                                <span className="sr-only">: {concept.title}</span>
+                                <ArrowIcon />
+                              </Link>
+                              {concept.quiz.length > 0 && (
+                                <span className="text-xs text-ink-muted">{t("quizCount", { count: concept.quiz.length })}</span>
+                              )}
+                            </p>
                           </div>
                           {progress && (
                             <div className="grid content-start gap-2">

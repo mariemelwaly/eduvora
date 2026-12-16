@@ -33,13 +33,36 @@
   },
   "pipeline": {
     "title": "What happens when you analyze",
-    "intro": "Once analysis is connected, EDUVORA will:",
+    "intro": "When you analyze a course, EDUVORA will:",
     "steps": {
-      "uploading": "Upload your PDF securely to your private space",
-      "extracting": "Extract the text, keeping every page number",
-      "identifying_chapters": "Identify the chapters of the course",
-      "analyzing_concepts": "Find the key concepts and their types",
-      "generating_activities": "Build the right activity for each concept"
+      "uploading": "Upload your PDF to secure storage",
+      "extracting": "Extract the text from every page",
+      "identifying_chapters": "Split the course into chapters",
+      "analyzing_concepts": "Find the key concepts and explain each one simply",
+      "generating_activities": "Write a short quiz for each concept"
     }
-  }
+  },
+  "loading": {
+    "title": "Analyzing your course…",
+    "body": "The AI is reading your PDF and writing chapters, lessons and quizzes. This usually takes 10–60 seconds. Please keep this page open.",
+    "elapsed": "Time elapsed: {seconds} s",
+    "slow": "Still working. The AI is busy right now, so EDUVORA retries automatically. This can take a few minutes.",
+    "cancel": "Cancel"
+  },
+  "success": "Your course is ready! Opening the learning world…",
+  "errorTitle": "The analysis didn't work",
+  "retry": "Try again",
+  "apiErrors": {
+    "no_file": "No file was received. Please choose your PDF again.",
+    "not_pdf": "This file isn't a PDF. Please choose a .pdf file.",
+    "invalid_pdf": "This PDF couldn't be opened. It may be damaged or password-protected.",
+    "file_too_large": "This file is larger than {size} MB.",
+    "no_text_found": "We couldn't find readable text in this PDF. It's probably a scan. Try a PDF with selectable text.",
+    "ai_busy": "The AI is very busy right now. Please wait a minute and try again.",
+    "not_found": "The EDUVORA server didn't recognize this request. Check that the backend is up to date.",
+    "internal": "Something went wrong on the EDUVORA server. Please try again.",
+    "network": "We couldn't reach the EDUVORA server. Check that the backend is running, then try again.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "cancelled": "Analysis cancelled. Your course wasn't added."
 }

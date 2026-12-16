@@ -68,5 +68,11 @@
   },
   "percent": "{value}%",
   "pageSingle": "p. {page}",
-  "pageRange": "pp. {from}–{to}"
+  "pageRange": "pp. {from}–{to}",
+  "backendError": {
+    "title": "We can't reach the EDUVORA server",
+    "body": "Your courses come from the EDUVORA backend. Make sure it is running, then try again.",
+    "retry": "Try again",
+    "generic": "Something went wrong while loading this page. Please try again."
+  }
 }

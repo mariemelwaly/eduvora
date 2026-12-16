@@ -18,6 +18,7 @@ export const namespaces = [
   "upload",
   "progress",
   "settings",
+  "learn",
 ] as const;
 export type Namespace = (typeof namespaces)[number];
 

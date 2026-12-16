@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { apiConfigured } from "@/config/api";
 import { enterDemo } from "@/features/session/actions";
 import { buttonClasses } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -11,12 +12,15 @@ import { cn } from "@/lib/cn";
 
 const points = ["notAuth", "sample", "notSaved", "expires"] as const;
 
+/** With the real backend configured, the same temporary session is a "guest" visit with real courses. */
+const mode = apiConfigured ? "guest" : "demo";
+
 /**
- * "Continue with Demo Account". Two steps on purpose: the visitor reads what a demo session is
+ * "Continue with Demo Account" (or "Continue as a guest" when the backend is configured). Two steps on purpose: the visitor reads what a demo session is
  * (not a sign-in, sample data, nothing saved, 2-hour limit) before the temporary session starts.
  */
 export function DemoAccessCard() {
-  const t = useTranslations("auth.demo");
+  const t = useTranslations("auth");
   const locale = useLocale();
   const [confirming, setConfirming] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -38,8 +42,8 @@ export function DemoAccessCard() {
           <div className="flex items-start gap-3">
             <GeoGlyph kind="sphere" color="butter" className="mt-0.5 size-7" />
             <div>
-              <h2 className="font-display text-lg font-bold">{t("title")}</h2>
-              <p className="mt-1 text-sm text-ink-muted">{t("body")}</p>
+              <h2 className="font-display text-lg font-bold">{t(`${mode}.title`)}</h2>
+              <p className="mt-1 text-sm text-ink-muted">{t(`${mode}.body`)}</p>
             </div>
           </div>
           <button
@@ -50,31 +54,31 @@ export function DemoAccessCard() {
             onClick={() => setConfirming(true)}
             className={buttonClasses({ variant: "outline", className: "w-full bg-paper" })}
           >
-            {t("button")}
+            {t(`${mode}.button`)}
           </button>
         </div>
       ) : (
         <div id={panelId} className="grid animate-rise gap-4">
           <h2 ref={headingRef} tabIndex={-1} className="font-display text-lg font-bold outline-none">
-            {t("confirmTitle")}
+            {t(`${mode}.confirmTitle`)}
           </h2>
           <ul className="grid gap-2.5 text-sm">
             {points.map((key) => (
               <li key={key} className="flex gap-2.5">
                 <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-forest" />
-                <span className={cn(key === "notAuth" && "font-semibold")}>{t(`points.${key}`)}</span>
+                <span className={cn(key === "notAuth" && "font-semibold")}>{t(`${mode}.points.${key}`)}</span>
               </li>
             ))}
           </ul>
           <form action={enterDemo} className="mt-1 flex flex-wrap gap-2">
             <input type="hidden" name="locale" value={locale} />
-            <SubmitButton label={t("confirm")} />
+            <SubmitButton label={t(`${mode}.confirm`)} />
             <button
               type="button"
               onClick={() => setConfirming(false)}
               className={buttonClasses({ variant: "ghost" })}
             >
-              {t("cancel")}
+              {t(`${mode}.cancel`)}
             </button>
           </form>
         </div>

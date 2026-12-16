@@ -32,7 +32,9 @@ export const masteryBar: Record<MasteryStatus, "forest" | "sage" | "butter" | "c
 
 const courseTone: Record<CourseStatus, PillTone> = { ready: "sage", processing: "butter", failed: "coral" };
 
-export async function ConceptTypeTag({ type }: { type: ConceptType }) {
+/** Renders nothing when the type is unknown (the current backend doesn't classify concepts). */
+export async function ConceptTypeTag({ type }: { type: ConceptType | null }) {
+  if (!type) return null;
   const t = await getTranslations("space.conceptTypes");
   const g = conceptGlyph[type];
   return (
@@ -53,8 +55,9 @@ export async function CourseStatusPill({ status }: { status: CourseStatus }) {
   return <StatusPill tone={courseTone[status]}>{t(status)}</StatusPill>;
 }
 
-/** "p. 12" / "pp. 12–14" in the right language, digits kept LTR. */
-export async function PageRef({ pages }: { pages: PageRange }) {
+/** "p. 12" / "pp. 12–14" in the right language, digits kept LTR. Nothing when pages are unknown. */
+export async function PageRef({ pages }: { pages: PageRange | null }) {
+  if (!pages) return null;
   const t = await getTranslations("space");
   const text =
     pages.from === pages.to

@@ -12,5 +12,7 @@ import { requireSession } from "./session/session";
 export const getLearningContext = cache(async () => {
   const session = await requireSession();
   const locale = (await getLocale()) as Locale;
-  return { session, locale, source: getDataSource(session, locale), isDemo: session.kind === "demo" };
+  const source = getDataSource(session, locale);
+  // "Demo" = sample data is shown (labels, banner). With the backend configured, data is real.
+  return { session, locale, source, isDemo: source.kind === "demo" };
 });

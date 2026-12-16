@@ -47,7 +47,12 @@
     "failedTitle": "Ce PDF n'a pas pu être analysé",
     "failedAt": "Arrêt à l'étape : {step}",
     "failedHint": "Les documents numérisés doivent contenir du texte sélectionnable. Essayez d'exporter le document d'origine en PDF, puis importez-le à nouveau.",
-    "failedCta": "Importer un autre fichier"
+    "failedCta": "Importer un autre fichier",
+    "worldTitle": "Explorez ce cours en 3D",
+    "worldBody": "Chaque chapitre est une station du monde d'apprentissage. Ouvrez un concept pour lire sa leçon et répondre à son quiz.",
+    "worldCta": "Entrer dans le monde d'apprentissage",
+    "openLesson": "Ouvrir la leçon",
+    "quizCount": "{count, plural, one {# question} other {# questions}}"
   },
   "notFound": {
     "title": "Ce cours est introuvable",

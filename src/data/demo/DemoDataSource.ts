@@ -61,6 +61,8 @@ export class DemoDataSource implements LearningDataSource {
           summary: this.concept(co.id).summary,
           type: co.type,
           sourcePages: co.pages,
+          // Sample data has no generated quizzes: lessons show an honest "no quiz" note.
+          quiz: [],
         })),
       })),
     };

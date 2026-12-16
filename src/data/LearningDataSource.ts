@@ -17,10 +17,11 @@ import type {
  *
  * Implementations:
  *   - DemoDataSource      (src/data/demo)      read-only sample data, Phase 2a
+ *   - ApiDataSource       (src/data/api)       the EDUVORA backend (backend/), real generated lessons
  *   - SupabaseDataSource  (src/data/supabase)  real data, Member 3, Phase 2b
  */
 export interface LearningDataSource {
-  readonly kind: "demo" | "supabase";
+  readonly kind: "demo" | "api" | "supabase";
 
   getProfile(): Promise<UserProfile>;
 

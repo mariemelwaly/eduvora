@@ -47,7 +47,12 @@
     "failedTitle": "This PDF couldn't be analyzed",
     "failedAt": "Stopped at: {step}",
     "failedHint": "Scanned documents need selectable text. Try exporting the original document as a PDF, then upload it again.",
-    "failedCta": "Upload a different file"
+    "failedCta": "Upload a different file",
+    "worldTitle": "Explore this course in 3D",
+    "worldBody": "Each chapter is a station in the learning world. Open a concept to read its lesson and take its quiz.",
+    "worldCta": "Enter the learning world",
+    "openLesson": "Open lesson",
+    "quizCount": "{count, plural, one {# question} other {# questions}}"
   },
   "notFound": {
     "title": "We couldn't find this course",

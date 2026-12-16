@@ -1,3 +1,5 @@
+import { apiConfigured } from "./api";
+
 /**
  * Upload rules — the ONLY place these values live.
  * UI copy, validation and (later) the backend all read from here.
@@ -14,7 +16,7 @@ export const uploadRules = {
 export const maxFileSizeBytes = uploadRules.maxFileSizeMB * 1024 * 1024;
 
 /**
- * Whether "Analyze course" can be used. Stays false until the real upload & processing
- * backend exists (Phase 2b). Never flip this to fake processing.
+ * Whether "Analyze course" can be used: only when the real backend is configured
+ * (NEXT_PUBLIC_API_URL, see src/config/api.ts). Never fake processing.
  */
-export const analysisAvailable = false;
+export const analysisAvailable = apiConfigured;

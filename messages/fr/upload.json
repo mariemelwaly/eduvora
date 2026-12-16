@@ -33,13 +33,36 @@
   },
   "pipeline": {
     "title": "Ce qui se passe lors de l'analyse",
-    "intro": "Une fois l'analyse connectée, EDUVORA va :",
+    "intro": "Quand vous analysez un cours, EDUVORA va :",
     "steps": {
-      "uploading": "Importer votre PDF en toute sécurité dans votre espace privé",
-      "extracting": "Extraire le texte en conservant chaque numéro de page",
-      "identifying_chapters": "Identifier les chapitres du cours",
-      "analyzing_concepts": "Repérer les concepts clés et leur type",
-      "generating_activities": "Créer l'activité adaptée à chaque concept"
+      "uploading": "Importer votre PDF dans un stockage sécurisé",
+      "extracting": "Extraire le texte de chaque page",
+      "identifying_chapters": "Découper le cours en chapitres",
+      "analyzing_concepts": "Repérer les concepts clés et les expliquer simplement",
+      "generating_activities": "Rédiger un court quiz pour chaque concept"
     }
-  }
+  },
+  "loading": {
+    "title": "Analyse de votre cours…",
+    "body": "L'IA lit votre PDF et rédige les chapitres, les leçons et les quiz. Cela prend en général 10 à 60 secondes. Gardez cette page ouverte.",
+    "elapsed": "Temps écoulé : {seconds} s",
+    "slow": "Toujours en cours. L'IA est très sollicitée en ce moment, alors EDUVORA réessaie automatiquement. Cela peut prendre quelques minutes.",
+    "cancel": "Annuler"
+  },
+  "success": "Votre cours est prêt ! Ouverture du monde d'apprentissage…",
+  "errorTitle": "L'analyse n'a pas abouti",
+  "retry": "Réessayer",
+  "apiErrors": {
+    "no_file": "Aucun fichier n'a été reçu. Choisissez à nouveau votre PDF.",
+    "not_pdf": "Ce fichier n'est pas un PDF. Choisissez un fichier .pdf.",
+    "invalid_pdf": "Impossible d'ouvrir ce PDF. Il est peut-être endommagé ou protégé par un mot de passe.",
+    "file_too_large": "Ce fichier dépasse {size} Mo.",
+    "no_text_found": "Aucun texte lisible n'a été trouvé dans ce PDF. C'est probablement un scan. Essayez un PDF dont le texte est sélectionnable.",
+    "ai_busy": "L'IA est très sollicitée en ce moment. Patientez une minute, puis réessayez.",
+    "not_found": "Le serveur EDUVORA n'a pas reconnu cette demande. Vérifiez que le backend est à jour.",
+    "internal": "Un problème est survenu sur le serveur EDUVORA. Réessayez.",
+    "network": "Impossible de joindre le serveur EDUVORA. Vérifiez que le backend est démarré, puis réessayez.",
+    "unknown": "Un problème est survenu. Réessayez."
+  },
+  "cancelled": "Analyse annulée. Votre cours n'a pas été ajouté."
 }
