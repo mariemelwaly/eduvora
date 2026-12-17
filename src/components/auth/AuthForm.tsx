@@ -11,6 +11,7 @@ type Mode = "signIn" | "signUp";
 /**
  * DESIGN-ONLY account form. Real authentication doesn't exist yet (Supabase, Phase 2b), so the
  * whole fieldset is disabled and a notice explains why. No credentials are collected or sent.
+ * The guest access card is shown first, because it is the only working way in for now.
  */
 export async function AuthForm({ mode }: { mode: Mode }) {
   const t = await getTranslations("auth");
@@ -24,6 +25,14 @@ export async function AuthForm({ mode }: { mode: Mode }) {
         <h1 className="text-display-md">{t(`${m}.title`)}</h1>
         <p className="text-ink-muted">{t(`${m}.subtitle`)}</p>
       </header>
+
+      <DemoAccessCard />
+
+      <div className="flex items-center gap-4 text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase">
+        <span aria-hidden className="h-px flex-1 bg-line" />
+        {t("or")}
+        <span aria-hidden className="h-px flex-1 bg-line" />
+      </div>
 
       <Notice tone="warning" icon={<InfoIcon />}>
         {t("unavailable")}
@@ -77,15 +86,6 @@ export async function AuthForm({ mode }: { mode: Mode }) {
           {t(`${m}.switchLink`)}
         </Link>
       </p>
-
-      <div className="flex items-center gap-4 text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase">
-        <span aria-hidden className="h-px flex-1 bg-line" />
-        {t("or")}
-        <span aria-hidden className="h-px flex-1 bg-line" />
-      </div>
-
-      <DemoAccessCard />
     </div>
   );
 }
-
