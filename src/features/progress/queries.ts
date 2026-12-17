@@ -56,3 +56,21 @@ export async function getProgressByCourse() {
       return { course, percent, items };
     });
 }
+
+/**
+ * Courses and their concepts, for the views that compute progress in the browser
+ * (the backend doesn't track progress yet: quiz results live in localStorage).
+ */
+export async function getLocalProgressCourses() {
+  const { concepts, courseTitles } = await getConceptIndex();
+  const list = [...concepts.values()];
+  return [...courseTitles]
+    .map(([id, title]) => ({
+      id,
+      title,
+      concepts: list
+        .filter((c) => c.courseId === id)
+        .map((c) => ({ id: c.id, title: c.title, summary: c.lesson?.bigIdea || c.summary, hasQuiz: c.quiz.length > 0 })),
+    }))
+    .filter((c) => c.concepts.length > 0);
+}

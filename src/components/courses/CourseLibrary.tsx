@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useDeferredValue, useId, useMemo, useState } from "react";
 import { routes } from "@/config/brand";
 import { Link } from "@/i18n/navigation";
+import { masteryOf, useAllCourseResults } from "@/features/learn/localProgress";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Select, TextInput } from "@/components/ui/Field";
 import { GeoGlyph, type GlyphKind } from "@/components/ui/GeoGlyph";
@@ -27,8 +28,24 @@ const cover: Array<{ kind: GlyphKind; bg: string }> = [
 const percentOf = (c: CourseSummary) => (c.conceptCount ? Math.round((c.masteredConceptCount / c.conceptCount) * 100) : 0);
 
 /** Searchable, sortable grid of course cards. Filtering is client-side over the user's own list. */
-export function CourseLibrary({ courses, isDemo }: { courses: LibraryCourse[]; isDemo: boolean }) {
+export function CourseLibrary({ courses: fromServer, isDemo }: { courses: LibraryCourse[]; isDemo: boolean }) {
   const t = useTranslations("courses");
+  // Real backend: it doesn't track progress yet, so "mastered" comes from this browser's quiz
+  // results (same data as the Learning World and My Progress). Demo: sample numbers unchanged.
+  const results = useAllCourseResults(isDemo ? [] : fromServer.map((c) => c.id));
+  const courses = useMemo(
+    () =>
+      isDemo
+        ? fromServer
+        : fromServer.map((c) => ({
+            ...c,
+            masteredConceptCount: Math.min(
+              c.conceptCount,
+              Object.values(results[c.id] ?? {}).filter((r) => masteryOf(r).status === "mastered").length,
+            ),
+          })),
+    [fromServer, isDemo, results],
+  );
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
   const deferred = useDeferredValue(query);

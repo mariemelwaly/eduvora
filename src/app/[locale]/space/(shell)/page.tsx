@@ -3,6 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { routes } from "@/config/brand";
 import { getCourses } from "@/features/courses/queries";
+import { getLearningContext } from "@/features/context";
+import { getLocalProgressCourses } from "@/features/progress/queries";
+import { ClientMessages } from "@/i18n/ClientMessages";
+import { LocalContinueCard, LocalOverviewCards } from "@/components/overview/LocalOverviewCards";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState, Skeleton } from "@/components/ui/Card";
 import { GeoGlyph } from "@/components/ui/GeoGlyph";
@@ -31,7 +35,7 @@ export default function OverviewPage() {
 }
 
 async function OverviewBody() {
-  const courses = await getCourses();
+  const [courses, { isDemo }] = await Promise.all([getCourses(), getLearningContext()]);
 
   if (courses.length === 0) {
     const t = await getTranslations("overview.empty");
@@ -52,17 +56,34 @@ async function OverviewBody() {
     );
   }
 
+  const localCourses = isDemo ? [] : await getLocalProgressCourses();
+
   return (
     <div className="grid gap-8">
       <Greeting />
       <div className="grid gap-5 lg:grid-cols-3">
-        <ContinueLearningCard />
+        {isDemo ? (
+          <ContinueLearningCard />
+        ) : (
+          <ClientMessages namespaces={["space", "overview"]}>
+            <LocalContinueCard courses={localCourses} />
+          </ClientMessages>
+        )}
         <QuickActions />
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <ProgressSnapshot />
-        <RecommendedNext />
-        <RecentActivity />
+        {isDemo ? (
+          <>
+            <ProgressSnapshot />
+            <RecommendedNext />
+            <RecentActivity />
+          </>
+        ) : (
+          // Real backend: progress comes from this browser's quiz results (like My Progress).
+          <ClientMessages namespaces={["space", "overview"]}>
+            <LocalOverviewCards courses={localCourses} />
+          </ClientMessages>
+        )}
       </div>
     </div>
   );
